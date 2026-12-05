@@ -1,0 +1,383 @@
+@import "tailwindcss";
+
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+@theme {
+  --color-sundun-dark: #1F1F1F;
+  --color-sundun-cream: #F8F7F4;
+  --color-sundun-gray: #8A8582;
+  --color-sundun-border: #E5E2DC;
+
+  --font-serif: 'Cormorant Garamond', serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-sundun-cream text-sundun-dark selection:bg-zinc-200;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Marquee animation for announcement bar */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+/* Language selector popup */
+@keyframes langOverlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes langOverlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes langPanelIn {
+  from { opacity: 0; transform: translateY(24px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes langPanelOut {
+  from { opacity: 1; transform: translateY(0) scale(1); }
+  to { opacity: 0; transform: translateY(-12px) scale(0.97); }
+}
+
+/* V2 Premium Design Animations */
+@keyframes v2-fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes v2-fadeSlideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes v2-fadeSlideLeft {
+  from { opacity: 0; transform: translateX(40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes v2-fadeSlideRight {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes v2-scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes v2-lineExpand {
+  from { width: 0; }
+  to { width: 48px; }
+}
+
+@keyframes v2-scrollIndicator {
+  0%, 100% { opacity: 0.4; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(8px); }
+}
+
+@keyframes v2-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes v2-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-v2-fadeIn {
+  animation: v2-fadeIn 1s ease 0.3s both;
+}
+
+.animate-v2-fadeSlideUp {
+  animation: v2-fadeSlideUp 1s ease 0.5s both;
+}
+
+.animate-v2-scrollIndicator {
+  animation: v2-scrollIndicator 2s ease-in-out infinite;
+}
+
+.animate-v2-lineExpand {
+  animation: v2-lineExpand 1s ease 0.6s both;
+}
+
+.animate-v2-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.06), transparent);
+  background-size: 200% 100%;
+  animation: v2-shimmer 3s ease-in-out infinite;
+}
+
+.animate-v2-float {
+  animation: v2-float 4s ease-in-out infinite;
+}
+
+/* CTA "Design Your Own" button animation */
+@keyframes v2-ctaPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255,255,255,0.4), 0 0 15px rgba(255,255,255,0.15);
+  }
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 0 0 8px rgba(255,255,255,0), 0 0 30px rgba(255,255,255,0.3);
+  }
+}
+
+.cta-design-btn {
+  background: white;
+  color: #1F1F1F;
+  border: 1px solid white;
+  animation: v2-ctaPulse 2.5s ease-in-out infinite;
+}
+
+.cta-design-btn:hover {
+  animation-play-state: paused;
+  transform: scale(1.05);
+  box-shadow: 0 0 40px rgba(255,255,255,0.5);
+}
+
+/* Parallax image container */
+.parallax-img {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* Smooth scroll for V2 */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Hide scrollbar utility */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #F8F7F4;
+}
+::-webkit-scrollbar-thumb {
+  background: #E5E2DC;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8A8582;
+}
+
+/* Image reveal animation */
+@keyframes v2-imageReveal {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.animate-v2-imageReveal {
+  animation: v2-imageReveal 1.2s cubic-bezier(0.77, 0, 0.175, 1) both;
+}
+
+/* Product card hover lift */
+.product-card-hover {
+  transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.5s ease;
+}
+.product-card-hover:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(31, 31, 31, 0.08);
+}
+
+/* Section divider */
+.section-divider {
+  position: relative;
+}
+.section-divider::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 60px;
+  background: linear-gradient(to bottom, #E5E2DC, transparent);
+}
+
+/* ── TipTap Rich Text Editor ─────────────────── */
+.tiptap-editor .tiptap {
+  outline: none;
+  min-height: 350px;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: #292524;
+}
+.tiptap-editor .tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  color: #a8a29e;
+  pointer-events: none;
+  height: 0;
+}
+.tiptap-editor .tiptap h1 { font-size: 2rem; font-weight: 700; margin: 1.5rem 0 0.75rem; line-height: 1.2; }
+.tiptap-editor .tiptap h2 { font-size: 1.5rem; font-weight: 600; margin: 1.25rem 0 0.5rem; line-height: 1.3; }
+.tiptap-editor .tiptap h3 { font-size: 1.25rem; font-weight: 600; margin: 1rem 0 0.5rem; line-height: 1.4; }
+.tiptap-editor .tiptap h4 { font-size: 1.1rem; font-weight: 600; margin: 0.75rem 0 0.4rem; line-height: 1.4; }
+.tiptap-editor .tiptap p { margin: 0.5rem 0; }
+.tiptap-editor .tiptap ul { list-style: disc; padding-left: 1.5rem; margin: 0.5rem 0; }
+.tiptap-editor .tiptap ol { list-style: decimal; padding-left: 1.5rem; margin: 0.5rem 0; }
+.tiptap-editor .tiptap li { margin: 0.2rem 0; }
+.tiptap-editor .tiptap blockquote {
+  border-left: 3px solid #d6d3d1;
+  padding: 0.5rem 0 0.5rem 1rem;
+  margin: 0.75rem 0;
+  color: #78716c;
+  font-style: italic;
+}
+.tiptap-editor .tiptap pre {
+  background: #1c1917;
+  color: #e7e5e4;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.8rem;
+  overflow-x: auto;
+  margin: 0.75rem 0;
+}
+.tiptap-editor .tiptap code {
+  background: #f5f5f4;
+  padding: 0.1rem 0.3rem;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85em;
+}
+.tiptap-editor .tiptap pre code { background: none; padding: 0; }
+.tiptap-editor .tiptap hr {
+  border: none;
+  border-top: 1px solid #e7e5e4;
+  margin: 1.5rem 0;
+}
+.tiptap-editor .tiptap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.5rem;
+  margin: 1rem auto;
+  display: block;
+}
+.tiptap-editor .tiptap a { color: #2563eb; text-decoration: underline; cursor: pointer; }
+.tiptap-editor .tiptap table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.75rem 0;
+}
+.tiptap-editor .tiptap th,
+.tiptap-editor .tiptap td {
+  border: 1px solid #d6d3d1;
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  min-width: 80px;
+}
+.tiptap-editor .tiptap th {
+  background: #fafaf9;
+  font-weight: 600;
+}
+.tiptap-editor .tiptap .selectedCell { background: #fef3c7; }
+.tiptap-editor .tiptap mark { padding: 0.1rem 0.2rem; border-radius: 0.15rem; }
+.tiptap-editor .tiptap iframe {
+  max-width: 100%;
+  border-radius: 0.5rem;
+  margin: 1rem auto;
+  display: block;
+}
+
+/* ── Public Blog Post Content ────────────────── */
+.blog-content {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.125rem;
+  line-height: 1.9;
+  color: rgba(31, 31, 31, 0.75);
+}
+.blog-content h1 { font-size: 2.25rem; font-weight: 300; color: #1F1F1F; margin: 2rem 0 1rem; line-height: 1.3; letter-spacing: 0.025em; }
+.blog-content h2 { font-size: 1.75rem; font-weight: 300; color: #1F1F1F; margin: 1.75rem 0 0.75rem; line-height: 1.3; letter-spacing: 0.025em; }
+.blog-content h3 { font-size: 1.375rem; font-weight: 400; color: #1F1F1F; margin: 1.5rem 0 0.5rem; line-height: 1.4; }
+.blog-content h4 { font-size: 1.125rem; font-weight: 500; color: #1F1F1F; margin: 1.25rem 0 0.5rem; }
+.blog-content p { margin: 1.25rem 0; }
+.blog-content ul { list-style: disc; padding-left: 1.5rem; margin: 1rem 0; }
+.blog-content ol { list-style: decimal; padding-left: 1.5rem; margin: 1rem 0; }
+.blog-content li { margin: 0.4rem 0; }
+.blog-content blockquote {
+  border-left: 2px solid #E5E2DC;
+  padding: 0.75rem 0 0.75rem 1.5rem;
+  margin: 1.5rem 0;
+  color: #8A8582;
+  font-style: italic;
+}
+.blog-content pre {
+  background: #1F1F1F;
+  color: #F8F7F4;
+  padding: 1.25rem;
+  border-radius: 0.375rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.875rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.blog-content code {
+  background: #EDEAE5;
+  padding: 0.15rem 0.4rem;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.85em;
+}
+.blog-content pre code { background: none; padding: 0; }
+.blog-content hr {
+  border: none;
+  border-top: 1px solid #E5E2DC;
+  margin: 2rem 0;
+}
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.25rem;
+  margin: 2rem auto;
+  display: block;
+}
+.blog-content a { color: #1F1F1F; text-decoration: underline; text-underline-offset: 3px; }
+.blog-content a:hover { color: #8A8582; }
+.blog-content table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 1.5rem 0;
+  font-family: 'DM Sans', system-ui, sans-serif;
+  font-size: 0.875rem;
+}
+.blog-content th,
+.blog-content td {
+  border: 1px solid #E5E2DC;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+.blog-content th {
+  background: #EDEAE5;
+  font-weight: 600;
+  color: #1F1F1F;
+}
+.blog-content mark { padding: 0.1rem 0.25rem; border-radius: 0.15rem; }
+.blog-content iframe {
+  max-width: 100%;
+  border-radius: 0.25rem;
+  margin: 2rem auto;
+  display: block;
+}
+.blog-content strong { color: #1F1F1F; font-weight: 600; }
+.blog-content em { font-style: italic; }

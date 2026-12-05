@@ -1,0 +1,183 @@
+/* Orqanix Adaptive Design Tokens v2 — Invisible Physics, Emil Motion & Responsive Overflow Engine
+ * NOTE: Colors, fonts, radii values, and layout aesthetics remain 100% bespoke per page/category.
+ */
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-glide: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 170ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-smooth: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --scale-press: 0.98;
+  --scale-enter: 0.96;
+  --padding-card: 24px;
+  --r-outer: 20px;
+  --p-outer: 8px;
+  --r-inner: calc(var(--r-outer) - var(--p-outer));
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Universal Flex & Grid Overflow Guard (prevents 390px horizontal clipping) */
+* {
+  min-width: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  max-width: 100%;
+  overflow-x: clip;
+  line-height: 1.55;
+  overflow-wrap: break-word;
+}
+
+img, svg, video, canvas, iframe {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Numeric & Typographic Precision */
+.tabular-nums,
+[data-metric],
+.price,
+.stat-value,
+td {
+  font-variant-numeric: tabular-nums;
+}
+
+.micro-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+/* Concentric Shell Helper (r_outer = r_inner + padding) */
+.concentric-outer {
+  border-radius: var(--r-outer);
+  padding: var(--p-outer);
+}
+
+.concentric-inner {
+  border-radius: calc(var(--r-outer) - var(--p-outer));
+}
+
+/* Multi-Tab Full-Page View Switching ([data-view]) */
+[data-view-panel] {
+  display: none;
+  animation: apexViewEnter var(--transition-smooth) both;
+}
+
+[data-view-panel].active,
+[data-view-panel][data-active="true"] {
+  display: block;
+}
+
+/* Emil Kowalski Motion (<300ms, never scale from 0) */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes revealUp {
+  0% { opacity: 0; transform: translate3d(0, 14px, 0) scale(var(--scale-enter)); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+@keyframes apexViewEnter {
+  0% { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.985); }
+  100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+
+.animate-reveal,
+.reveal-on-scroll.is-visible {
+  animation: revealUp 240ms var(--ease-glide) both;
+}
+
+.delay-1 { animation-delay: 50ms; }
+.delay-2 { animation-delay: 100ms; }
+.delay-3 { animation-delay: 150ms; }
+
+/* Responsive 44x44px Burger & Mobile Overflow Safeguards (<= 900px and <= 520px) */
+.burger-btn {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform var(--transition-fast), opacity var(--transition-fast);
+}
+
+.burger-btn:active {
+  transform: scale(var(--scale-press));
+}
+
+@media (max-width: 900px) {
+  .nav-links,
+  .desktop-nav {
+    display: none !important;
+  }
+  .burger-btn {
+    display: inline-flex !important;
+  }
+  table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+@media (max-width: 520px) {
+  .container,
+  main,
+  section,
+  header,
+  footer {
+    max-width: 100vw;
+  }
+  .brand-logo {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+  .brand-version {
+    display: none !important;
+  }
+  .hero-eyebrow,
+  .badge,
+  .pill,
+  .micro-label,
+  button,
+  .btn,
+  .btn-primary,
+  .btn-secondary {
+    white-space: normal !important;
+    max-width: 100%;
+  }
+  .header-inner,
+  .site-header .container {
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
