@@ -148,7 +148,7 @@ export async function fetchSupabaseProducts({
       order: "sort_order.asc,created_at.desc"
     });
     if (filterCollection) {
-      params.set("collection", `eq.${filterCollection}`);
+      params.set("or", `(collection.eq.${filterCollection},collection.is.null)`);
     }
     const resp = await fetchImpl(`${cleanUrl}/rest/v1/products?${params.toString()}`, { headers });
     if (!resp.ok) {

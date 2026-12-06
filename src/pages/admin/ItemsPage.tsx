@@ -37,7 +37,7 @@ function formatPrice(price: number): string {
 // ─── Empty form state ───
 function emptyForm(): ProductCreate {
   return {
-    slug: '', name: '', collection: null, material: null, color: null,
+    slug: '', name: '', collection: 'kudra-berzs', material: null, color: null,
     price: 0, compare_at_price: null, sku: null, warehouse_location: null,
     stock_status: 'in_stock', description: [], details: [],
     images: [], image_alt_texts: {}, related_slugs: [],
@@ -861,6 +861,9 @@ export const ItemsPage = () => {
                           className="w-full rounded-lg border border-stone-200 px-3 py-2.5 text-sm focus:border-amber-400 outline-none"
                         >
                           <option value="">No Collection</option>
+                          {!availableCollections.some((c) => c.name === 'kudra-berzs') && (
+                            <option value="kudra-berzs">kudra-berzs</option>
+                          )}
                           {availableCollections.map((c) => (
                             <option key={c.id} value={c.name}>{c.name}</option>
                           ))}
