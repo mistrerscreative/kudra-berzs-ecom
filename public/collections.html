@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Collections — ORLUM · Winter 2026 &amp; Upcoming Editions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="design-tokens.css" />
+  <style>
+    :root {
+      --bg-light: #fbf9f6;
+      --bg-stone: #f3efe8;
+      --bg-dark: #000000;
+      --ink-dark: #14110e;
+      --ink-muted: #5a5248;
+      --ink-subtle: #8b8175;
+      --ink-ivory: #f7f3ec;
+      --accent: #c99252;
+      --line-light: rgba(20, 17, 14, 0.11);
+      --line-dark: rgba(247, 243, 236, 0.13);
+      --font: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1280px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      font-weight: 300;
+      background: var(--bg-light);
+      color: var(--ink-dark);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+
+    .container { width: 100%; max-width: var(--container); margin: 0 auto; padding: 0 36px; }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      background: rgba(251, 249, 246, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line-light);
+      color: var(--ink-dark);
+    }
+    .header-inner {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-wordmark { font-weight: 300; font-size: 1.08rem; letter-spacing: 0.34em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: 38px; }
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.65;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: opacity 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .nav-links a:hover, .nav-links a.active { opacity: 1; border-bottom-color: var(--accent); }
+    .header-cta {
+      font-size: 0.66rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border: 1px solid var(--ink-dark);
+      transition: background 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .header-cta:hover { background: var(--ink-dark); color: var(--ink-ivory); }
+    .burger-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .burger-btn svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+
+    .mobile-menu-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #0b0907;
+      color: var(--ink-ivory);
+      padding: 24px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease);
+    }
+    .mobile-menu-panel.open { opacity: 1; pointer-events: auto; }
+    .mobile-menu-top { display: flex; align-items: center; justify-content: space-between; }
+    .mobile-menu-links { display: flex; flex-direction: column; gap: 22px; }
+    .mobile-menu-links a {
+      font-size: 1.5rem;
+      font-weight: 200;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-menu-links a span { font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em; }
+    .mobile-menu-foot { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(247, 243, 236, 0.5); }
+
+    /* Intro */
+    .collections-intro {
+      padding: 136px 0 56px;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .intro-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .kicker {
+      font-size: 0.64rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .page-title {
+      font-weight: 200;
+      font-size: clamp(2.1rem, 3.8vw, 3.4rem);
+      line-height: 1.1;
+      letter-spacing: -0.015em;
+    }
+    .intro-note {
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
+      max-width: 440px;
+    }
+
+    /* Collection 01: Winter 2026 Current Banner */
+    .current-edition {
+      padding: 72px 0 96px;
+      border-bottom: 1px solid var(--line-light);
+    }
+    .edition-banner {
+      display: grid;
+      grid-template-columns: 1.2fr 0.85fr;
+      background: #0b0907;
+      color: var(--ink-ivory);
+      margin-bottom: 52px;
+      overflow: hidden;
+    }
+    .edition-banner-media {
+      position: relative;
+      min-height: 380px;
+      overflow: hidden;
+    }
+    .edition-banner-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1s var(--ease);
+    }
+    .edition-banner:hover .edition-banner-media img { transform: scale(1.04); }
+    .edition-banner-body {
+      padding: 48px 46px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.6rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border: 1px solid rgba(201, 146, 82, 0.45);
+      padding: 6px 12px;
+      width: fit-content;
+    }
+    .status-pill::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .edition-name {
+      font-weight: 200;
+      font-size: clamp(1.75rem, 2.6vw, 2.45rem);
+      line-height: 1.15;
+      margin: 16px 0 14px;
+    }
+    .edition-desc {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: rgba(247, 243, 236, 0.68);
+    }
+    .edition-meta {
+      display: flex;
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(247, 243, 236, 0.56);
+      flex-wrap: wrap;
+    }
+
+    /* Filters + Product Grid */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-light);
+      margin-bottom: 36px;
+    }
+    .filter-pills { display: flex; gap: 22px; flex-wrap: wrap; }
+    .filter-btn {
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 6px 0;
+      font-family: var(--font);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      cursor: pointer;
+      transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .filter-btn:hover, .filter-btn.active { color: var(--ink-dark); border-bottom-color: var(--accent); }
+    .filter-count { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-subtle); }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px 24px;
+    }
+    .piece-card { display: flex; flex-direction: column; }
+    .piece-thumb {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      background: #110e0b;
+      overflow: hidden;
+      margin-bottom: 14px;
+    }
+    .piece-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s var(--ease);
+    }
+    .piece-card:hover .piece-thumb img { transform: scale(1.045); }
+    .piece-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(11, 9, 7, 0.72);
+      color: var(--ink-ivory);
+      padding: 5px 10px;
+      font-size: 0.56rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+    }
+    .piece-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .piece-title { font-weight: 300; font-size: 0.96rem; letter-spacing: 0.02em; }
+    .piece-price { font-size: 0.84rem; font-weight: 400; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .piece-meta { font-size: 0.74rem; color: var(--ink-subtle); margin-bottom: 12px; }
+    .piece-link {
+      font-size: 0.64rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      border-bottom: 1px solid rgba(20, 17, 14, 0.25);
+      padding-bottom: 3px;
+      width: fit-content;
+      transition: border-color 0.25s var(--ease), color 0.25s var(--ease);
+    }
+    .piece-link:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* Future Collections: Coming Soon */
+    .upcoming-section {
+      padding: 96px 0;
+      background: var(--bg-dark);
+      color: var(--ink-ivory);
+    }
+    .upcoming-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      padding-bottom: 36px;
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 48px;
+    }
+    .upcoming-title { font-weight: 200; font-size: clamp(1.8rem, 3vw, 2.75rem); line-height: 1.15; }
+    .upcoming-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .future-card {
+      position: relative;
+      border: 1px solid var(--line-dark);
+      background: #090807;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: border-color 0.4s var(--ease);
+    }
+    .future-card:hover { border-color: rgba(201, 146, 82, 0.55); }
+    .future-media {
+      position: relative;
+      height: 300px;
+      background: #000;
+      overflow: hidden;
+    }
+    .future-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.88;
+      transition: transform 0.9s var(--ease), opacity 0.5s var(--ease);
+    }
+    .future-card:hover .future-media img { transform: scale(1.05); opacity: 1; }
+    .future-media.is-contain img { object-fit: contain; padding: 18px; }
+    .future-body {
+      padding: 32px 34px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 20px;
+    }
+    .soon-badge {
+      font-size: 0.58rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .future-name { font-weight: 200; font-size: 1.65rem; letter-spacing: 0.03em; margin: 10px 0 10px; }
+    .future-desc { font-size: 0.86rem; line-height: 1.72; color: rgba(247, 243, 236, 0.62); }
+    .waitlist-form {
+      display: flex;
+      gap: 10px;
+      padding-top: 18px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+    .waitlist-input {
+      flex: 1;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: var(--ink-ivory);
+      padding: 12px 14px;
+      font-family: var(--font);
+      font-size: 0.78rem;
+      font-weight: 300;
+      outline: none;
+    }
+    .waitlist-input:focus { border-color: var(--accent); }
+    .waitlist-btn {
+      padding: 12px 20px;
+      background: var(--accent);
+      color: #0b0907;
+      border: none;
+      font-family: var(--font);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.25s var(--ease);
+    }
+    .waitlist-btn:hover { opacity: 0.88; }
+    .waitlist-msg {
+      font-size: 0.76rem;
+      color: var(--accent);
+      min-height: 18px;
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 44px 0;
+      background: #0b0907;
+      border-top: 1px solid var(--line-dark);
+      color: rgba(247, 243, 236, 0.56);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+    .footer-logo { color: var(--ink-ivory); letter-spacing: 0.32em; font-size: 0.88rem; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--accent); }
+
+    @media (max-width: 960px) {
+      .nav-links, .header-cta { display: none; }
+      .burger-btn { display: inline-flex; }
+      .edition-banner, .upcoming-grid { grid-template-columns: 1fr; }
+      .catalog-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .container, .header-inner { padding: 0 22px; }
+      .edition-banner-body { padding: 30px 24px; }
+      .catalog-grid { grid-template-columns: 1fr; }
+      .waitlist-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body data-business-category="lighting-atelier" data-i18n-title="col.title">
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="kudra-landing.html" class="brand-wordmark">ORLUM</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="about.html" data-i18n="nav.about">About</a>
+        <a href="collections.html" class="active" data-i18n="nav.collections">Collections</a>
+        <a href="gifts.html" data-i18n="nav.gifts">Gifts</a>
+      </nav>
+      <a href="kudra-landing.html#trade" class="header-cta" data-i18n="nav.cta">Private Viewing</a>
+      <button type="button" class="burger-btn" id="burgerBtn" aria-label="Open menu" data-i18n-aria="nav.openMenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-menu-panel" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <a href="kudra-landing.html" class="brand-wordmark">ORLUM</a>
+      <button type="button" class="burger-btn" id="closeMobileBtn" aria-label="Close menu" data-i18n-aria="nav.closeMenu" style="display:inline-flex;">
+        <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="kudra-landing.html"><span data-i18n="nav.home" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Home</span> <span>00</span></a>
+      <a href="about.html"><span data-i18n="nav.about" style="color:inherit;font-size:inherit;letter-spacing:inherit;">About</span> <span>01</span></a>
+      <a href="collections.html"><span data-i18n="nav.collections" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Collections</span> <span>02</span></a>
+      <a href="gifts.html"><span data-i18n="nav.gifts" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Gifts</span> <span>03</span></a>
+    </nav>
+    <div class="mobile-menu-foot"><span data-i18n="mobile.foot">Riga · Latvia · atelier@orlum.lv</span></div>
+  </div>
+
+  <main>
+    <section class="collections-intro">
+      <div class="container">
+        <div class="intro-row">
+          <div>
+            <p class="kicker" data-i18n="col.kicker">Seasonal Archive &amp; Live Vault</p>
+            <h1 class="page-title" data-i18n="col.heading">Collections</h1>
+          </div>
+          <p class="intro-note" data-i18n="col.intro">
+            ORLUM releases strictly numbered seasonal editions as timber completes its 18-month natural cure in Riga. Once an edition is acquired, its silhouette never repeats.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collection 01: Winter 2026 (Current) -->
+    <section class="current-edition" id="winter-2026">
+      <div class="container">
+        <div class="edition-banner">
+          <div class="edition-banner-media">
+            <img src="images/editorial-hero-canopy.jpg" alt="ORLUM Winter 2026 suspended sculptural timber luminaire" />
+          </div>
+          <div class="edition-banner-body">
+            <div>
+              <span class="status-pill" data-i18n="col.pill">Collection 01 · Live Now</span>
+              <h2 class="edition-name" data-i18n-html="col.edName">Winter 2026<br />First Solstice Vault</h2>
+              <p class="edition-desc" data-i18n="col.edDesc">
+                Nine 1-of-1 luminaires harvested from wind-felled silver birch, bog oak, and Baltic ash across Gauja, Ķemeri, and Vidzeme. Each piece ships with its real-wood passport and stitched leather badge.
+              </p>
+            </div>
+            <div class="edition-meta">
+              <span data-i18n="col.meta1">09 Editions</span>
+              <span data-i18n="col.meta2">2700K CRI 97+</span>
+              <span data-i18n="col.meta3">48h Private Hold</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-pills" role="tablist" aria-label="Filter Winter 2026 pieces">
+            <button type="button" class="filter-btn active" data-cat="all" data-i18n="col.fAll">All</button>
+            <button type="button" class="filter-btn" data-cat="pendants" data-i18n="col.fHang">Hanging Lights</button>
+            <button type="button" class="filter-btn" data-cat="wall" data-i18n="col.fWall">Wall Installations</button>
+            <button type="button" class="filter-btn" data-cat="table" data-i18n="col.fTable">Table Art</button>
+          </div>
+          <span class="filter-count" id="editionCount">09 Pieces · Winter 2026</span>
+        </div>
+
+        <div class="catalog-grid" id="winterCatalogGrid"></div>
+      </div>
+    </section>
+
+    <!-- Future Collections: Coming Soon -->
+    <section class="upcoming-section" id="upcoming">
+      <div class="container">
+        <div class="upcoming-head">
+          <div>
+            <p class="kicker" data-i18n="col.upKicker">In Curing · Riga Studio</p>
+            <h2 class="upcoming-title" data-i18n="col.upTitle">Upcoming Collections</h2>
+          </div>
+          <p class="intro-note" style="color:rgba(247,243,236,0.58);" data-i18n="col.upNote">
+            Timber currently resting in our Riga studio. Join the private preview ledger to receive grain photographs 72 hours before public release.
+          </p>
+        </div>
+
+        <div class="upcoming-grid">
+          <article class="future-card">
+            <div class="future-media">
+              <img src="images/rarity-wood.jpg" alt="Rare swirling Latvian birch burl specimen with sculpted dark heartwood grain" loading="lazy" />
+            </div>
+            <div class="future-body">
+              <div>
+                <p class="soon-badge" data-i18n="col.c2Badge">Collection 02 · Autumn 2026 · Coming Soon</p>
+                <h3 class="future-name" data-i18n="col.c2Name">Burl</h3>
+                <p class="future-desc" data-i18n="col.c2Desc">
+                  Rare swirling birch and alder burl formations salvaged from ancient Vidzeme and Latgale woodlands. Sculpted to reveal labyrinthine grain rings with concealed 2700K warm illumination.
+                </p>
+              </div>
+              <div>
+                <form class="waitlist-form" data-waitlist="Autumn 2026 — Burl">
+                  <input type="email" class="waitlist-input" placeholder="Your email for 72h early access" data-i18n-placeholder="col.waitPh1" required />
+                  <button type="submit" class="waitlist-btn" data-i18n="col.notifyBtn">Notify Me</button>
+                </form>
+                <p class="waitlist-msg" aria-live="polite"></p>
+              </div>
+            </div>
+          </article>
+
+          <article class="future-card">
+            <div class="future-media">
+              <img src="images/collection-future-summer.jpg" alt="Moody teaser of charred Baltic ash monolith with vertical 2700K amber light slit" loading="lazy" />
+            </div>
+            <div class="future-body">
+              <div>
+                <p class="soon-badge" data-i18n="col.c3Badge">Collection 03 · Winter 2027 · Coming Soon</p>
+                <h3 class="future-name" data-i18n="col.c3Name">Ash &amp; Amber</h3>
+                <p class="future-desc" data-i18n="col.c3Desc">
+                  Six salt-weathered Baltic ash monoliths recovered near Cape Kolka &amp; Slītere. Deep charred fissures paired with flush 2700K amber optical slits.
+                </p>
+              </div>
+              <div>
+                <form class="waitlist-form" data-waitlist="Winter 2027 — Ash & Amber">
+                  <input type="email" class="waitlist-input" placeholder="Your email for private preview" data-i18n-placeholder="col.waitPh2" required />
+                  <button type="submit" class="waitlist-btn" data-i18n="col.notifyBtn">Notify Me</button>
+                </form>
+                <p class="waitlist-msg" aria-live="polite"></p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">ORLUM</span>
+      <div class="footer-links">
+        <a href="kudra-landing.html" data-i18n="nav.home">Home</a>
+        <a href="about.html" data-i18n="nav.about">About</a>
+        <a href="collections.html" data-i18n="nav.collections">Collections</a>
+        <a href="gifts.html" data-i18n="nav.gifts">Gifts</a>
+        <a href="#privacy" data-open-doc="privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="#terms" data-open-doc="terms" data-i18n="footer.terms">Terms</a>
+      </div>
+      <span data-i18n="footer.originShort">Riga · Latvia · © 2026</span>
+    </div>
+  </footer>
+
+  <script src="orqanix-category-pages.js"></script>
+  <script src="orlum-i18n.js"></script>
+  <script src="catalog-data.js"></script>
+  <script>
+    (function () {
+      const burger = document.getElementById("burgerBtn");
+      const closeBtn = document.getElementById("closeMobileBtn");
+      const menu = document.getElementById("mobileMenu");
+      const toggle = (open) => {
+        if (!menu) return;
+        menu.classList.toggle("open", open);
+        menu.setAttribute("aria-hidden", open ? "false" : "true");
+        if (burger) burger.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+      if (burger) burger.addEventListener("click", () => toggle(true));
+      if (closeBtn) closeBtn.addEventListener("click", () => toggle(false));
+
+      const FALLBACK = (window.ORLUM_CATALOG && Array.isArray(window.ORLUM_CATALOG.pieces))
+        ? window.ORLUM_CATALOG.pieces
+        : [
+            { id: "ceiling-s", name: "Daugava Mist Hanging Light · I", mount: "ceiling", timber: "Silver Birch & Baltic Ash", price: 1450, cardLot: "1 OF 1", img: "images/branch-ceiling-s-led.jpg" },
+            { id: "ceiling-m", name: "Gauja Ravine Hanging Light · II", mount: "ceiling", timber: "Dark Bog Oak & Birch", price: 2450, cardLot: "1 OF 1", img: "images/branch-ceiling-m-led.jpg" },
+            { id: "ceiling-xl", name: "Vidzeme Canopy Hanging Light · III", mount: "ceiling", timber: "Bog Oak, Birch & Ash", price: 4400, cardLot: "1 OF 1", img: "images/branch-ceiling-xl-edison.jpg" },
+            { id: "wall-s", name: "Sigulda Halo Wall Installation · IV", mount: "wall", timber: "Latvian Oak & Birch", price: 950, cardLot: "1 OF 1", img: "images/branch-wall-s-led.jpg" },
+            { id: "wall-m", name: "Jūrmala Drift Wall Installation · V", mount: "wall", timber: "Bog Oak & Coastal Ash", price: 1650, cardLot: "1 OF 1", img: "images/branch-wall-m-edison.jpg" },
+            { id: "wall-xl", name: "Cēsis Sanctuary Wall Installation · VI", mount: "wall", timber: "Ancient Oak & Curly Birch", price: 2600, cardLot: "1 OF 1", img: "images/branch-wall-xl-edison.jpg" },
+            { id: "table-s", name: "Pierīga Crown Table Art · VII", mount: "table", timber: "Birch & Oak Roots", price: 1250, cardLot: "1 OF 1", img: "images/branch-table-roots-s-led.jpg" },
+            { id: "table-m", name: "Ķemeri Arch Table Art · VIII", mount: "table", timber: "Peat Bog Oak Roots", price: 2100, cardLot: "1 OF 1", img: "images/branch-table-roots-m.jpg" },
+            { id: "table-xl", name: "Kurzeme Primeval Table Art · IX", mount: "table", timber: "Birch, Bog Oak & Ash", price: 3400, cardLot: "1 OF 1", img: "images/branch-table-roots-xl-edison.jpg" }
+          ];
+
+      let items = FALLBACK;
+      let activeCat = "all";
+      const grid = document.getElementById("winterCatalogGrid");
+      const countEl = document.getElementById("editionCount");
+      const tr = (k, v) => (window.ORLUM_I18N ? window.ORLUM_I18N.t(k, v) : k);
+
+      function formatEur(n) {
+        return "€" + Number(n || 0).toLocaleString("en-IE");
+      }
+
+      function matchesCategory(p, cat) {
+        if (cat === "all") return true;
+        if (cat === "pendants") return p.mount === "ceiling" || p.category === "pendants";
+        return p.mount === cat || p.category === cat;
+      }
+
+      function render() {
+        if (!grid) return;
+        const list = items.filter((p) => matchesCategory(p, activeCat));
+        if (countEl) countEl.textContent = String(list.length).padStart(2, "0") + " " + tr("col.countSuffix");
+        const viewLabel = tr("col.viewPiece");
+        grid.innerHTML = list.map((p) => {
+          const img = p.img || p.image || (Array.isArray(p.images) && p.images[0]) || "images/editorial-hero-canopy.jpg";
+          const href = "piece.html?id=" + encodeURIComponent(p.id);
+          return (
+            '<article class="piece-card">' +
+              '<a href="' + href + '" class="piece-thumb">' +
+                '<img src="' + img + '" alt="' + (p.name || "ORLUM luminaire") + '" loading="lazy" />' +
+                '<span class="piece-tag">' + (p.cardLot || p.edition || "1 of 1") + '</span>' +
+              '</a>' +
+              '<div class="piece-row">' +
+                '<h3 class="piece-title"><a href="' + href + '">' + (p.name || "") + '</a></h3>' +
+                '<span class="piece-price">' + formatEur(p.price) + '</span>' +
+              '</div>' +
+              '<p class="piece-meta">' + (p.timber || p.wood || "Latvian Timber") + ' · 2700K CRI 98</p>' +
+              '<a href="' + href + '" class="piece-link">' + viewLabel + '</a>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      window.addEventListener("orlum:langchange", render);
+
+      document.querySelectorAll(".filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat || "all";
+          document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+          render();
+        });
+      });
+
+      fetch("catalog.json?t=" + Date.now())
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          const arr = Array.isArray(data)
+            ? data
+            : (data && Array.isArray(data.pieces)
+              ? data.pieces
+              : (data && Array.isArray(data.products) ? data.products : null));
+          if (arr && arr.length) items = arr;
+          render();
+        })
+        .catch(() => render());
+
+      document.querySelectorAll(".waitlist-form").forEach((form) => {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const input = form.querySelector("input");
+          const msg = form.nextElementSibling;
+          const col = form.dataset.waitlist || "Upcoming Collection";
+          const email = input ? input.value.trim() : "";
+          if (!email) return;
+          if (msg) msg.textContent = tr("col.waitThanks", { email, edition: col });
+          if (input) input.value = "";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

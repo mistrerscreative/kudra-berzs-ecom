@@ -14,7 +14,7 @@ export default async function handler(req, res) {
 
   return res.status(200).json({
     ok: true,
-    brand: 'KŪDRA & BĒRZS · Latvia Mystery Forest',
+    brand: 'ORLUM · Sculptural Timber Lighting · Latvia',
     backend: 'Sundun-ecom (Supabase + Stripe + Nano Banana 2)',
     supabaseConfigured: hasSupabase,
     supabaseCollection: process.env.SUPABASE_COLLECTION || 'kudra-berzs',
