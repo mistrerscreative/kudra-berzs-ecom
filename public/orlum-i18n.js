@@ -2515,8 +2515,57 @@
         color: #0b0907;
         font-weight: 500;
       }
+      .mobile-basket-btn {
+        display: none;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        color: inherit;
+        text-decoration: none;
+      }
+      .mobile-basket-btn svg {
+        width: 20px;
+        height: 20px;
+        stroke: currentColor;
+        stroke-width: 1.35;
+        fill: none;
+      }
       @media (max-width: 960px) {
         .orlum-header-right .header-cta { display: none; }
+      }
+      @media (max-width: 900px) {
+        .site-header .orlum-lang-wrap { display: none !important; }
+        .site-header .orlum-header-right { display: contents !important; }
+        .site-header .orlum-header-right .header-cta { display: none !important; }
+        .site-header .header-inner {
+          display: grid !important;
+          grid-template-columns: 44px 1fr 44px !important;
+          align-items: center !important;
+          gap: 8px !important;
+        }
+        .site-header .header-tools { display: contents !important; }
+        .site-header .burger-btn {
+          display: inline-flex !important;
+          grid-column: 1 !important;
+          grid-row: 1 !important;
+          justify-self: start !important;
+        }
+        .site-header .brand-wordmark {
+          grid-column: 2 !important;
+          grid-row: 1 !important;
+          justify-self: center !important;
+          text-align: center !important;
+        }
+        .site-header #openCartBtn,
+        .site-header .mobile-basket-btn {
+          display: inline-flex !important;
+          grid-column: 3 !important;
+          grid-row: 1 !important;
+          justify-self: end !important;
+        }
+        .site-header #openWishlistBtn { display: none !important; }
       }
     `;
     document.head.appendChild(style);
