@@ -183,17 +183,17 @@ td {
 }
 
 /* ==========================================================================
-   ORLUM Luxury Motion System — fast, smooth, architectural reveals
+   ORLUM Luxury Motion System — visible, velvety, architectural reveals
    ========================================================================== */
 :root {
-  --orlum-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --orlum-dur: 460ms;
-  --orlum-dur-media: 500ms;
+  --orlum-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --orlum-dur: 820ms;
+  --orlum-dur-media: 900ms;
 }
 
 html.orlum-motion .orlum-anim {
   opacity: 0;
-  transform: translate3d(0, 14px, 0);
+  transform: translate3d(0, 38px, 0);
   transition:
     opacity var(--orlum-dur) var(--orlum-ease) var(--orlum-delay, 0ms),
     transform var(--orlum-dur) var(--orlum-ease) var(--orlum-delay, 0ms);
@@ -201,27 +201,33 @@ html.orlum-motion .orlum-anim {
 }
 
 html.orlum-motion .orlum-anim.orlum-anim--media {
-  transform: translate3d(0, 12px, 0) scale(0.988);
+  opacity: 0;
+  transform: translate3d(0, 44px, 0) scale(0.955);
+  filter: blur(4px);
   transition:
     opacity var(--orlum-dur-media) var(--orlum-ease) var(--orlum-delay, 0ms),
-    transform var(--orlum-dur-media) var(--orlum-ease) var(--orlum-delay, 0ms);
+    transform var(--orlum-dur-media) var(--orlum-ease) var(--orlum-delay, 0ms),
+    filter var(--orlum-dur-media) var(--orlum-ease) var(--orlum-delay, 0ms);
+  will-change: opacity, transform, filter;
 }
 
 html.orlum-motion .orlum-anim.is-in {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
 }
 
 html.orlum-motion .orlum-anim.is-settled {
   transform: none;
+  filter: none;
   will-change: auto;
 }
 
-/* Unify existing page reveal classes to the same crisp luxury cadence */
+/* Unify existing page reveal classes to the same luxury cadence */
 .reveal-on-scroll,
 .v2-reveal {
-  transition-duration: 460ms !important;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition-duration: 820ms !important;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
 
 @media (prefers-reduced-motion: reduce), print {
@@ -229,6 +235,7 @@ html.orlum-motion .orlum-anim.is-settled {
   html.orlum-motion .orlum-anim.orlum-anim--media {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
     will-change: auto !important;
   }
