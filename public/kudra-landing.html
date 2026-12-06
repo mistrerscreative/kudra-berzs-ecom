@@ -793,8 +793,8 @@
 
     .atmosphere-grid {
       display: grid;
-      grid-template-columns: 1.05fr 1.15fr 1fr;
-      height: clamp(400px, 50vh, 480px);
+      grid-template-columns: 1fr 1.15fr;
+      height: clamp(380px, 48vh, 460px);
       background: #000000;
     }
 
@@ -839,7 +839,6 @@
     .atmos-tall-col {
       position: relative;
       overflow: hidden;
-      border-right: 1px solid rgba(255, 255, 255, 0.06);
       height: 100%;
       min-height: 0;
       background: #000000;
@@ -2209,24 +2208,31 @@
       }
       .atmosphere-grid {
         grid-template-columns: 1fr;
+        height: auto;
       }
       .atmos-copy-col {
-        padding: 56px 24px 44px;
+        padding: 36px 20px 16px;
         border-right: none;
+      }
+      .atmos-kicker {
+        margin-bottom: 10px;
+      }
+      .atmos-title {
+        font-size: 1.75rem;
+        margin-bottom: 12px;
+      }
+      .atmos-text {
+        font-size: 0.84rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
       }
       .atmos-tall-col {
-        min-height: 360px;
+        height: 250px;
+        min-height: 250px;
         border-right: none;
       }
-      .atmos-stack-col {
-        grid-template-columns: 1fr;
-      }
-      .atmos-tile {
-        min-height: 230px;
-      }
-      .atmos-tile:first-child {
-        border-right: none;
-        border-bottom: 1px solid rgba(247, 243, 236, 0.08);
+      .atmos-tall-col img {
+        padding: 4px 16px 22px;
       }
       .story-section,
       .trade-section {
@@ -4021,16 +4027,7 @@
 
         <div class="atmos-tall-col">
           <img src="images/atmos-roots-black.jpg" alt="Root-standing silver birch table lamp on pure black studio background" />
-        </div>
-
-        <div class="atmos-stack-col">
-          <div class="atmos-tile">
-            <img src="images/atmos-tall-black.jpg" alt="Gauja Ravine Arch wooden pendant luminaire on pure black studio background" />
-          </div>
-          <div class="atmos-tile">
-            <img src="images/atmos-wall-black.jpg" alt="Sculptural Latvian timber wall sconce glowing on pure black studio background" />
-            <p class="atmos-corner-note" data-i18n-html="v1.atmos.note">Nine pieces<br />never repeated</p>
-          </div>
+          <p class="atmos-corner-note" data-i18n-html="v1.atmos.note">Nine pieces<br />never repeated</p>
         </div>
       </div>
     </section>
