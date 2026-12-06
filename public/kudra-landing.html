@@ -2320,22 +2320,101 @@
       inset: 0;
       overflow: hidden;
     }
-    .v2-hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
+    .v2-hero-stage {
+      position: absolute;
+      inset: 0;
       transform: scale(1.07);
       animation: v2KenBurns 18s var(--ease) forwards;
       will-change: transform;
+    }
+    .v2-hero-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      display: block;
+    }
+    .v2-hero-glow-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      z-index: 2;
+    }
+    .edison-bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      will-change: opacity, transform;
+    }
+    .edison-bulb--1 {
+      animation:
+        edisonIgnite 1.35s cubic-bezier(0.22, 1, 0.36, 1) 0.15s forwards,
+        edisonBreathe 5.2s ease-in-out 1.5s infinite;
+    }
+    .edison-bulb--2 {
+      animation:
+        edisonIgnite 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards,
+        edisonBreathe 6.0s ease-in-out 1.9s infinite;
+    }
+    .edison-bulb--3 {
+      animation:
+        edisonIgnite 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.28s forwards,
+        edisonBreathe 5.5s ease-in-out 1.6s infinite;
+    }
+    .edison-bulb--4 {
+      animation:
+        edisonIgnite 1.5s cubic-bezier(0.22, 1, 0.36, 1) 0.72s forwards,
+        edisonBreathe 6.4s ease-in-out 2.2s infinite;
+    }
+    .edison-bulb--5 {
+      animation:
+        edisonIgnite 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.56s forwards,
+        edisonBreathe 5.8s ease-in-out 2.0s infinite;
+    }
+    .edison-canopy {
+      transform-box: fill-box;
+      transform-origin: center;
+      opacity: 0;
+      animation:
+        edisonCanopyIgnite 1.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards,
+        edisonCanopyBreathe 7.2s ease-in-out 2.05s infinite;
+    }
+    @keyframes edisonIgnite {
+      0% { opacity: 0; transform: scale(0.68); }
+      38% { opacity: 0.78; transform: scale(1.04); }
+      52% { opacity: 0.56; transform: scale(0.97); }
+      78% { opacity: 1; transform: scale(1.09); }
+      100% { opacity: 0.9; transform: scale(1); }
+    }
+    @keyframes edisonBreathe {
+      0%, 100% { opacity: 0.9; transform: scale(1); }
+      45% { opacity: 0.52; transform: scale(0.91); }
+      72% { opacity: 1; transform: scale(1.08); }
+    }
+    @keyframes edisonCanopyIgnite {
+      0% { opacity: 0; }
+      100% { opacity: 0.72; }
+    }
+    @keyframes edisonCanopyBreathe {
+      0%, 100% { opacity: 0.72; }
+      50% { opacity: 0.42; }
     }
     @keyframes v2KenBurns {
       from { transform: scale(1.08); }
       to { transform: scale(1.0); }
     }
+    @media (prefers-reduced-motion: reduce) {
+      .v2-hero-stage { animation: none; transform: none; }
+      .edison-bulb { animation: none; opacity: 0.85; transform: none; }
+      .edison-canopy { animation: none; opacity: 0.65; }
+    }
     .v2-hero-scrim {
       position: absolute;
       inset: 0;
+      z-index: 1;
       background:
         linear-gradient(180deg, rgba(17, 14, 11, 0.52) 0%, rgba(17, 14, 11, 0.14) 38%, rgba(17, 14, 11, 0.80) 100%);
     }
@@ -3730,8 +3809,61 @@
     <!-- Section 1: Full-Bleed Atmospheric Hero (Unified V2 Hero) -->
     <section class="v2-hero" aria-label="Featured 1-of-1 luminaires">
       <div class="v2-hero-media">
-        <img src="images/editorial-hero-canopy.jpg" alt="ORLUM sculptural Latvian timber canopy luminaire" />
-        <div class="v2-hero-scrim"></div>
+        <div class="v2-hero-stage">
+          <img src="images/editorial-hero-canopy.jpg" alt="ORLUM sculptural Latvian timber canopy luminaire" />
+          <div class="v2-hero-scrim"></div>
+          <svg class="v2-hero-glow-svg" viewBox="0 0 1600 960" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <radialGradient id="orlumCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#fffaf0" stop-opacity="1" />
+                <stop offset="32%" stop-color="#ffd98a" stop-opacity="0.92" />
+                <stop offset="68%" stop-color="#ff9b2e" stop-opacity="0.38" />
+                <stop offset="100%" stop-color="#ff7a14" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="orlumHalo" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffbe5c" stop-opacity="0.62" />
+                <stop offset="38%" stop-color="#f2871f" stop-opacity="0.28" />
+                <stop offset="72%" stop-color="#c95b0c" stop-opacity="0.09" />
+                <stop offset="100%" stop-color="#8a3300" stop-opacity="0" />
+              </radialGradient>
+              <radialGradient id="orlumCanopy" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffc973" stop-opacity="0.58" />
+                <stop offset="45%" stop-color="#e8821e" stop-opacity="0.24" />
+                <stop offset="100%" stop-color="#b8520a" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <!-- Recessed warm birch canopy core glow -->
+            <g class="edison-canopy">
+              <ellipse cx="1090" cy="308" rx="235" ry="62" fill="url(#orlumCanopy)" />
+              <ellipse cx="965" cy="318" rx="95" ry="38" fill="url(#orlumCanopy)" />
+            </g>
+            <!-- Bulb 1 (leftmost: 773, 612) -->
+            <g class="edison-bulb edison-bulb--1">
+              <circle cx="773" cy="612" r="195" fill="url(#orlumHalo)" />
+              <circle cx="773" cy="612" r="52" fill="url(#orlumCore)" />
+            </g>
+            <!-- Bulb 2 (lowest center-left: 910, 686) -->
+            <g class="edison-bulb edison-bulb--2">
+              <circle cx="910" cy="686" r="205" fill="url(#orlumHalo)" />
+              <circle cx="910" cy="686" r="54" fill="url(#orlumCore)" />
+            </g>
+            <!-- Bulb 3 (center: 1027, 625) -->
+            <g class="edison-bulb edison-bulb--3">
+              <circle cx="1027" cy="625" r="195" fill="url(#orlumHalo)" />
+              <circle cx="1027" cy="625" r="52" fill="url(#orlumCore)" />
+            </g>
+            <!-- Bulb 4 (center-right upper: 1155, 577) -->
+            <g class="edison-bulb edison-bulb--4">
+              <circle cx="1155" cy="577" r="185" fill="url(#orlumHalo)" />
+              <circle cx="1155" cy="577" r="50" fill="url(#orlumCore)" />
+            </g>
+            <!-- Bulb 5 (rightmost: 1281, 620) -->
+            <g class="edison-bulb edison-bulb--5">
+              <circle cx="1281" cy="620" r="190" fill="url(#orlumHalo)" />
+              <circle cx="1281" cy="620" r="50" fill="url(#orlumCore)" />
+            </g>
+          </svg>
+        </div>
       </div>
       <div class="v2-hero-content">
         <div class="container v2-hero-grid">
