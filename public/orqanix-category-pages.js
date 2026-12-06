@@ -500,6 +500,9 @@
         color: #a87439;
         font-variant-numeric: tabular-nums;
         padding-top: 2px;
+        flex-shrink: 0;
+        white-space: nowrap;
+        min-width: 18px;
       }
       .odoc-atelier-card {
         background: #fbf9f6;
