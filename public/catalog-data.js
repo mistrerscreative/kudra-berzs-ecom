@@ -1,5 +1,5 @@
 window.ORLUM_CATALOG = {
-  "updatedAt": "2026-12-06T22:55:00Z",
+  "updatedAt": "2026-12-06T23:45:47Z",
   "pieces": [
     {
       "id": "ceiling-s",
@@ -46,8 +46,9 @@ window.ORLUM_CATALOG = {
       ],
       "desc": "Singular 75 cm winter-felled silver birch and primeval ash limb suspended on micro-aircraft cables, hand-hollowed to house a flush 2700K CRI 98 warm LED channel along the natural bark ridge.",
       "story": [
-        "Recovered after a late-November gale along the high limestone terraces of the Daugava valley, this slender 75 cm silver birch and primeval ash bough had already begun its quiet return to the forest floor. Carried out by hand to preserve every papery curl of white bark and moss seam, it rested for eighteen months in our Riga curing vault until its moisture settled to a gallery-stable 7%.",
-        "Rather than cutting the branch to fit a fixture, our joiners hand-chiseled an internal spine following the wood's own organic curvature. A flush optical-silicone 2700K LED ribbon disappears inside the cleft, so by day it reads as floating Baltic sculpture, and at dusk it pours an uninterrupted band of candlelight across dining oak or stone."
+        "Recovered by hand after a late-November gale along the high dolomite terraces of the Daugava valley, this slender 75 cm silver birch and primeval ash limb had already begun its quiet return to the forest floor. Carried out untouched to preserve every papery curl of white bark and moss seam, it rested for eighteen months in our Riga curing vault until its moisture settled to a gallery-stable 7%, then was sealed in cold-pressed Baltic linseed oil and raw beeswax.",
+        "Conceived strictly as a vertical architectural wall sculpture, Daugava Mist mounts flush against plaster, clay, smoked oak, or raw concrete on concealed lathe-turned brushed brass standoffs—transforming an intimate wall into a living Baltic relief without a single visible fastener.",
+        "Behind the bark spine, our joiners hand-chiseled an anodized aluminum thermal channel housing a continuous, dot-free 2700K CRI 98+ architectural optical-silicone LED ribbon (LED lent). Driven by a flicker-free European DALI / Triac dimming power supply rated for 50,000+ hours and wired with triple-braided unbleached Riga linen cord, it casts an uninterrupted warm halo wash across the wall."
       ],
       "origin": {
         "region": "Daugava Valley, Zemgale",
@@ -60,7 +61,7 @@ window.ORLUM_CATALOG = {
         "svgY": 254,
         "elevation": "42 m · Dolomite River Terrace",
         "ecosystem": "Old-growth silver birch, river ash & winter lichen canopy",
-        "forestImg": "images/atelier-woods-daugava.jpg",
+        "forestImg": "images/found-ceiling-s.jpg",
         "shortLabel": "Daugava Sanctuary",
         "labelDx": 14,
         "labelDy": 4,
@@ -114,7 +115,8 @@ window.ORLUM_CATALOG = {
       "bulbCount": 0,
       "ledLengthCm": 60,
       "cordLengthCm": 120,
-      "critique": "Curator Review: A single slender 75 cm winter-felled silver birch and ash bough with untouched papery bark, precision-milled underneath to embed a warm 2700K CRI 98 linear LED channel that appears to glow from within the living cleft."
+      "critique": "Curator Review: A single slender 75 cm winter-felled silver birch and ash bough with untouched papery bark, precision-milled underneath to embed a warm 2700K CRI 98 linear LED channel that appears to glow from within the living cleft.",
+      "foundImg": "images/found-ceiling-s.jpg"
     },
     {
       "id": "ceiling-m",
@@ -161,8 +163,9 @@ window.ORLUM_CATALOG = {
       ],
       "desc": "115 cm sweeping double-bough of millennial dark bog oak and white silver birch, cured for 18 months and inlaid with a continuous warm optical-silicone LED ribbon following the wild grain.",
       "story": [
-        "Deep within the sandstone ravines of the Gauja valley, sub-fossilized bog oak darkens in iron-rich peat for over two millennia while white silver birch crowns the upper slopes. Lot II unites both materials in a single 115 cm catenary arc—charcoal mineral darkness folded naturally beside pale Baltic birch.",
-        "Each bough was air-dried for eighteen months before our luthiers joined the twin curves with hidden mortised brass dowels and hand-forged iron pins. The continuous 100 cm optical-silicone LED seam traces the lower arch without a single visible joint, casting 1,550 lumens of gallery-grade 2700K warmth across a full dining table."
+        "Deep within the sandstone ravines of the Gauja valley, sub-fossilized bog oak darkens in iron-rich peat for over two millennia while white silver birch crowns the upper slopes. Recovered by hand after winter windfall and cured eighteen months in Riga to 7% equilibrium moisture, Lot II unites charcoal mineral darkness beside pale Baltic birch in a single 115 cm catenary arc.",
+        "Engineered exclusively as a ceiling-suspended pendant light, the twin boughs are joined with hidden mortised brass dowels and hand-forged iron pins, floating effortlessly over a dining table or stone island on ultra-fine 1.2 mm marine-grade stainless steel aircraft cables and a solid turned brushed-brass ceiling canopy.",
+        "Along the lower arch sits a hand-milled anodized aluminum heatsink channel fitted with a continuous 100 cm dot-free 2700K CRI 98+ architectural COB optical-silicone LED ribbon (LED lent). Powered by a museum-grade flicker-free European DALI / Triac dimming driver (50,000+ hr rated) and dressed in triple-braided unbleached Riga linen textile wiring, it delivers 1,550 lumens of gallery-grade warmth without glare or visible diodes."
       ],
       "origin": {
         "region": "Gauja National Valley, Vidzeme",
@@ -175,7 +178,7 @@ window.ORLUM_CATALOG = {
         "svgY": 190,
         "elevation": "78 m · Devonian Sandstone Ravine",
         "ecosystem": "Peat-preserved ancient oak hollows & silver birch escarpment",
-        "forestImg": "images/atelier-woods-vidzeme.jpg",
+        "forestImg": "images/found-ceiling-m.jpg",
         "shortLabel": "Gauja Ravine",
         "labelDx": 14,
         "labelDy": -6,
@@ -229,7 +232,8 @@ window.ORLUM_CATALOG = {
       "bulbCount": 0,
       "ledLengthCm": 100,
       "cordLengthCm": 150,
-      "critique": "Curator Review: Two naturally sweeping boughs—one sub-fossilized dark bog oak, one pale silver birch—follow a dramatic 115 cm catenary curve, housing an unbroken warm LED seam along the lower arch."
+      "critique": "Curator Review: Two naturally sweeping boughs—one sub-fossilized dark bog oak, one pale silver birch—follow a dramatic 115 cm catenary curve, housing an unbroken warm LED seam along the lower arch.",
+      "foundImg": "images/found-ceiling-m.jpg"
     },
     {
       "id": "ceiling-xl",
@@ -276,8 +280,9 @@ window.ORLUM_CATALOG = {
       ],
       "desc": "The flagship 165 cm annual masterwork. Three naturally intertwined primeval branches form a floating forest canopy with hidden upper-bark LED halo washing and five hand-blown vintage Edison filament bulbs.",
       "story": [
-        "Conceived as the singular flagship of the Winter 2026 Vault, Vidzeme Canopy spans 165 centimeters across a room like a suspended fragment of ancient woodland. Three naturally interlocked limbs—3,200-year bog oak, silver birch, and spalted Baltic ash—were selected from a single winter stormfall in the Vidzeme uplands and balanced over four weeks on rigging weights until they floated in effortless equilibrium.",
-        "Dual lighting circuits let the piece shift mood from architectural task lighting to intimate candlelight: an invisible 160 cm upper-bark LED halo washes the ceiling in warm indirect radiance, while five mouth-blown amber Edison filament bulbs descend on hand-knotted braided Riga linen cords."
+        "Conceived as the singular flagship of the Winter 2026 Vault, Vidzeme Canopy spans 165 centimeters like a suspended fragment of ancient woodland. Three naturally interlocked limbs—3,200-year bog oak, silver birch, and spalted Baltic ash—were recovered by hand from a single winter stormfall in the Vidzeme uplands, cured eighteen months in Riga, and balanced over four weeks on rigging weights.",
+        "Built strictly as a monumental ceiling chandelier suspended on marine-grade stainless aircraft cables and a turned brushed-brass canopy, it hovers in effortless equilibrium above grand dining halls, travertine pavilions, and architectural lofts.",
+        "Its dual-circuit lighting system pairs two tiers of European luxury illumination: five mouth-blown borosilicate amber ST64 vintage Edison filament bulbs (2200K candlelight spectrum, CRI 95+, dimmable) seated in solid lathe-turned brushed brass E27 sockets on hand-knotted triple-braided Riga linen cords, combined with a concealed 160 cm 2700K CRI 98+ optical-silicone LED ribbon (LED lent) recessed inside an anodized aluminum heatsink channel with a flicker-free 50,000+ hr European DALI / Triac dimming driver."
       ],
       "origin": {
         "region": "Vidzeme Highlands",
@@ -290,7 +295,7 @@ window.ORLUM_CATALOG = {
         "svgY": 179,
         "elevation": "114 m · Highland Ravine",
         "ecosystem": "Old-growth bog oak, silver birch & spalted ash canopy",
-        "forestImg": "images/atelier-woods-vidzeme.jpg",
+        "forestImg": "images/found-ceiling-xl.jpg",
         "shortLabel": "Vidzeme Sanctuary",
         "labelDx": 14,
         "labelDy": -6,
@@ -344,7 +349,8 @@ window.ORLUM_CATALOG = {
       "bulbCount": 5,
       "ledLengthCm": 160,
       "cordLengthCm": 180,
-      "critique": "Curator Review: The flagship 165 cm annual masterwork. Three naturally intertwined primeval branches form a floating forest canopy, combining hidden upper-bark LED halo washing with five hand-blown vintage Edison filament bulbs suspended on braided Riga linen cords."
+      "critique": "Curator Review: The flagship 165 cm annual masterwork. Three naturally intertwined primeval branches form a floating forest canopy, combining hidden upper-bark LED halo washing with five hand-blown vintage Edison filament bulbs suspended on braided Riga linen cords.",
+      "foundImg": "images/found-ceiling-xl.jpg"
     },
     {
       "id": "wall-s",
@@ -391,8 +397,9 @@ window.ORLUM_CATALOG = {
       ],
       "desc": "Mounted on turned solid Riga brass standoffs, this 45 cm oak and birch fragment floats 35 mm off the wall, casting a warm amber aura that reveals every lichen ridge and bark fissure.",
       "story": [
-        "Gathered from the misty sandstone cave ridges above Sigulda, this compact 45 cm oak and silver birch relief was chosen for its deep vertical bark fissures and untouched winter lichen patina.",
-        "Elevated 35 mm off the plaster on solid turned brass standoffs, its concealed rear LED channel grazes the wall behind it—turning an intimate hallway, bedside, or reading corner into a glowing relief sculpture."
+        "Gathered by hand from the misty sandstone cave ridges above Sigulda, this sculptural arched root-base oak and silver birch piece was chosen for its sweeping natural hollow, deep vertical bark fissures, and untouched winter lichen patina. Slow-cured for eighteen months in our Riga vault to 7% moisture, it is finished only with cold-pressed Baltic linseed oil and raw beeswax.",
+        "Designed exclusively as a freestanding table sculpture, its natural splayed roots rest with quiet architectural poise directly on a bedside nightstand, honed travertine console, smoked-oak side table, or gallery credenza—requiring no artificial metal plinth.",
+        "Tucked seamlessly inside the inner curve of the hollow sits a hand-milled anodized aluminum micro-channel holding a continuous, dot-free 2700K CRI 98+ optical-silicone COB LED ribbon (LED lent). Driven by a silent, flicker-free European dimming driver (50,000+ hr rated) and fitted with a triple-braided unbleached Riga linen cord and solid brushed-brass rotary dimmer, it radiates warm indirect candlelight from within the living grain."
       ],
       "origin": {
         "region": "Sigulda Ridge, Vidzeme",
@@ -405,7 +412,7 @@ window.ORLUM_CATALOG = {
         "svgY": 190,
         "elevation": "86 m · Sandstone Cave Ridge",
         "ecosystem": "Ancient oak & silver birch steep ridge woodland",
-        "forestImg": "images/atelier-woods-vidzeme.jpg",
+        "forestImg": "images/found-wall-s.jpg",
         "shortLabel": "Sigulda Ridge",
         "labelDx": 14,
         "labelDy": 4,
@@ -459,7 +466,8 @@ window.ORLUM_CATALOG = {
       "bulbCount": 0,
       "ledLengthCm": 40,
       "cordLengthCm": 0,
-      "critique": "Curator Review: Mounted on turned solid Riga brass standoffs, this 45 cm oak and birch fragment floats 35 mm off the wall, casting a warm amber aura that reveals every lichen ridge and bark fissure."
+      "critique": "Curator Review: Mounted on turned solid Riga brass standoffs, this 45 cm oak and birch fragment floats 35 mm off the wall, casting a warm amber aura that reveals every lichen ridge and bark fissure.",
+      "foundImg": "images/found-wall-s.jpg"
     },
     {
       "id": "wall-m",
@@ -506,8 +514,9 @@ window.ORLUM_CATALOG = {
       ],
       "desc": "A 70 cm wind-twisted coastal bog-oak and ash limb pairing indirect wall-grazing LED warmth with a single suspended vintage filament bulb knotted around the natural fork.",
       "story": [
-        "Shaped by decades of Baltic sea wind along the coastal pine and peat belt west of Riga, this 70 cm bog-oak and ash limb carries a sweeping natural fork that requires no artificial carving.",
-        "A single mouth-blown amber filament bulb hangs from a braided linen cord draped directly over the fork, balanced by a concealed rear 2700K LED halo that separates the dark timber silhouette from the wall."
+        "Shaped by decades of Baltic sea wind along the coastal pine and peat belt near Jūrmala, this multi-branch bog-oak and ash root sculpture was recovered by hand after a winter gale. Cured eighteen months in Riga to 7% moisture, its sweeping natural forks and weathered roots preserve every twist carved by coastal weather.",
+        "Built strictly as a freestanding table lamp, the piece stands firmly on its organic root base atop solid oak sideboards, travertine foyers, or smoked-oak consoles—acting as a miniature illuminated forest tree in the room.",
+        "Four mouth-blown borosilicate amber ST64 vintage Edison filament bulbs (2200K warm glow, CRI 95+, full-range dimmable) descend from solid lathe-turned brushed brass E27 holders wrapped in triple-braided unbleached Riga linen textile cords. Every conductor is routed internally through hand-drilled timber channels to a silent European flicker-free dimmer and solid brass switch."
       ],
       "origin": {
         "region": "Gulf of Riga Coast, Jūrmala",
@@ -520,7 +529,7 @@ window.ORLUM_CATALOG = {
         "svgY": 220,
         "elevation": "9 m · Coastal Dune & Peat Belt",
         "ecosystem": "Wind-sculpted coastal ash, maritime pine & peat hollows",
-        "forestImg": "images/atelier-woods-kemeri.jpg",
+        "forestImg": "images/found-wall-m.jpg",
         "shortLabel": "Jūrmala Coast",
         "labelDx": -14,
         "labelDy": -8,
@@ -574,7 +583,8 @@ window.ORLUM_CATALOG = {
       "bulbCount": 1,
       "ledLengthCm": 60,
       "cordLengthCm": 60,
-      "critique": "Curator Review: A 70 cm wind-twisted coastal bog-oak and ash limb pairing indirect wall-grazing LED warmth with a single suspended vintage filament bulb knotted around the natural fork."
+      "critique": "Curator Review: A 70 cm wind-twisted coastal bog-oak and ash limb pairing indirect wall-grazing LED warmth with a single suspended vintage filament bulb knotted around the natural fork.",
+      "foundImg": "images/found-wall-m.jpg"
     },
     {
       "id": "wall-xl",
@@ -621,8 +631,9 @@ window.ORLUM_CATALOG = {
       ],
       "desc": "Spanning 110 cm across the wall, this monumental three-forked oak and curly birch sculpture bathes the room in dual illumination: a continuous rear amber LED halo and three staggered vintage Edison filament bulbs.",
       "story": [
-        "Recovered from the wooded sandstone escarpment near Cēsis, this monumental 110 cm triple-forked ancient oak and figured curly birch bough commands an entire architectural wall like a museum relief.",
-        "Three hand-blown amber Edison bulbs descend at staggered musical intervals from braided linen cords, while a full-length 100 cm rear LED halo casts dramatic shadow topography across lime plaster or stone."
+        "Recovered by hand from the wooded sandstone escarpment near Cēsis, this monumental 110 cm gnarled ancient oak and figured curly birch limb was cured eighteen months in our Riga vault to 7% equilibrium moisture and hand-rubbed with cold-pressed Baltic linseed oil and beeswax so every ridge of bark remains tactile.",
+        "Engineered exclusively as an architectural horizontal wall installation, it mounts securely flush to plaster, clay, dark timber, or raw concrete via a bespoke blackened-steel rear backplate and forged iron anchors—commanding an entire wall like a museum relief.",
+        "Its layered lighting architecture unites three mouth-blown borosilicate amber ST64 Edison filament bulbs (2200K, CRI 95+, dimmable) in solid turned brushed-brass E27 sockets hung on triple-braided Riga linen cords with a full-length 100 cm recessed rear 2700K CRI 98+ optical-silicone LED ribbon (LED lent) in an anodized aluminum heatsink channel, powered by a 50,000+ hr flicker-free European DALI / Triac dimming driver."
       ],
       "origin": {
         "region": "Cēsis Escarpment, Vidzeme",
@@ -635,7 +646,7 @@ window.ORLUM_CATALOG = {
         "svgY": 164,
         "elevation": "102 m · Primeval Escarpment",
         "ecosystem": "Old-growth pedunculate oak & rare figured curly birch",
-        "forestImg": "images/atelier-woods-vidzeme.jpg",
+        "forestImg": "images/found-wall-xl.jpg",
         "shortLabel": "Cēsis Escarpment",
         "labelDx": 14,
         "labelDy": -4,
@@ -689,7 +700,8 @@ window.ORLUM_CATALOG = {
       "bulbCount": 3,
       "ledLengthCm": 100,
       "cordLengthCm": 100,
-      "critique": "Curator Review: Spanning 110 cm across the wall, this monumental three-forked oak and curly birch sculpture bathes the room in dual illumination: a continuous rear amber LED halo and three staggered vintage Edison filament bulbs."
+      "critique": "Curator Review: Spanning 110 cm across the wall, this monumental three-forked oak and curly birch sculpture bathes the room in dual illumination: a continuous rear amber LED halo and three staggered vintage Edison filament bulbs.",
+      "foundImg": "images/found-wall-xl.jpg"
     },
     {
       "id": "table-s",
@@ -736,8 +748,9 @@ window.ORLUM_CATALOG = {
       ],
       "desc": "Standing without any artificial plinth on its own three spreading forest roots, this 38 cm sculpture houses a warm glowing LED seam tucked deep inside the natural vertical wood split.",
       "story": [
-        "Uprooted naturally during a winter thaw in the mossy birch hollows south of Riga, this 38 cm root-crown required no metal base or stone plinth: its three spreading roots settle onto a desk or credenza with organic poise.",
-        "Inside the natural vertical frost-split, our joiners recessed a warm 2700K LED filament seam that illuminates the golden heartwood from within like glowing embers."
+        "Uprooted naturally during a winter thaw in the mossy birch hollows of Pierīga south of Riga, this elongated silver birch and weathered driftwood limb was carried out by hand and slow-cured for eighteen months in our Riga vault to a stable 7% moisture.",
+        "Uniquely versatile in the Vault, Pierīga Root-Crown is engineered for both ceiling suspension on ultra-thin 1.2 mm marine-grade stainless steel aircraft cables and flush horizontal wall mounting on concealed brushed-brass standoffs—adapting seamlessly above a dining table or across a textured plaster or concrete wall.",
+        "Inside its natural longitudinal frost-split, our joiners milled a precision anodized aluminum thermal channel housing a continuous, dot-free 2700K CRI 98+ architectural COB optical-silicone LED ribbon (LED lent). Paired with a flicker-free European DALI / Triac dimming driver (50,000+ hr rated) and triple-braided unbleached Riga linen wiring, the cleft glows like warm embers from within the wood."
       ],
       "origin": {
         "region": "Pierīga Forest Belt",
@@ -750,7 +763,7 @@ window.ORLUM_CATALOG = {
         "svgY": 258,
         "elevation": "18 m · Moss & Birch Hollow",
         "ecosystem": "Damp moss hollows, silver birch & young oak roots",
-        "forestImg": "images/atelier-woods-daugava.jpg",
+        "forestImg": "images/found-table-s.jpg",
         "shortLabel": "Pierīga Hollow",
         "labelDx": 14,
         "labelDy": 5,
@@ -804,7 +817,8 @@ window.ORLUM_CATALOG = {
       "bulbCount": 0,
       "ledLengthCm": 40,
       "cordLengthCm": 150,
-      "critique": "Curator Review: Standing without any artificial plinth on its own three spreading forest roots, this 38 cm sculpture houses a warm glowing LED seam tucked deep inside the natural vertical wood split."
+      "critique": "Curator Review: Standing without any artificial plinth on its own three spreading forest roots, this 38 cm sculpture houses a warm glowing LED seam tucked deep inside the natural vertical wood split.",
+      "foundImg": "images/found-table-s.jpg"
     },
     {
       "id": "table-m",
@@ -851,8 +865,9 @@ window.ORLUM_CATALOG = {
       ],
       "desc": "Rising 54 cm from an organic tripod of intertwined bog roots, the arched trunk cradles a single glowing vintage filament bulb suspended beneath an illuminated inner-bark LED seam.",
       "story": [
-        "Preserved at the edge of the 8,000-year-old Ķemeri raised peat bog, these intertwined bog-oak and birch roots hardened in sulfur-rich mineral water before surfacing after winter storms.",
-        "Standing 54 cm tall on its natural tripod arch, the sculpture shelters a single suspended amber Edison bulb inside its curve—combining warm bedside reading light with an inner-bark LED glow."
+        "Preserved at the edge of the 8,000-year-old Ķemeri raised peat bog, these intertwined sub-fossilized bog-oak and silver birch roots hardened in mineral-rich peat water before surfacing after winter storms. Recovered by hand and cured eighteen months in Riga to 7% moisture, the contrast between pale papery birch bark and dark peat-aged oak is completely natural.",
+        "Crafted strictly as a freestanding table lamp, the arched sculpture rests stably on its natural splayed tripod roots atop sideboards, travertine consoles, dark oak side tables, or loft credenzas with zero artificial base.",
+        "Beneath its arch hangs a single mouth-blown borosilicate amber ST64 vintage Edison filament bulb (2200K, CRI 95+, dimmable) in a solid lathe-turned brushed-brass E27 socket on triple-braided Riga linen cord, harmonized with a recessed inner-bark 2700K CRI 98+ optical-silicone LED ribbon (LED lent) in an aluminum thermal channel driven by a silent flicker-free European dimming module (50,000+ hr rated)."
       ],
       "origin": {
         "region": "Ķemeri National Bog, Zemgale",
@@ -865,7 +880,7 @@ window.ORLUM_CATALOG = {
         "svgY": 230,
         "elevation": "14 m · Raised Peat Bog Margin",
         "ecosystem": "Ancient sphagnum peat bog & twisted birch-oak margin",
-        "forestImg": "images/atelier-woods-kemeri.jpg",
+        "forestImg": "images/found-table-m.jpg",
         "shortLabel": "Ķemeri Peat Bog",
         "labelDx": -14,
         "labelDy": 6,
@@ -919,7 +934,8 @@ window.ORLUM_CATALOG = {
       "bulbCount": 1,
       "ledLengthCm": 40,
       "cordLengthCm": 150,
-      "critique": "Curator Review: Rising 54 cm from an organic tripod of intertwined bog roots, the arched trunk cradles a single glowing vintage filament bulb suspended beneath an illuminated inner-bark LED seam."
+      "critique": "Curator Review: Rising 54 cm from an organic tripod of intertwined bog roots, the arched trunk cradles a single glowing vintage filament bulb suspended beneath an illuminated inner-bark LED seam.",
+      "foundImg": "images/found-table-m.jpg"
     },
     {
       "id": "table-xl",
@@ -966,8 +982,9 @@ window.ORLUM_CATALOG = {
       ],
       "desc": "A 78 cm museum-grade table and console installation. Three distinct Latvian forest species twist upward from a wide, self-stabilizing root base, carrying three warm vintage Edison bulbs at staggered heights.",
       "story": [
-        "Closing the Winter 2026 nine-piece Vault, Kurzeme Primeval stands 78 cm tall—designed for grand consoles, gallery foyers, or architectural credenzas where light doubles as freestanding sculpture.",
-        "Birch, bog oak, and Baltic ash spiral upward from a broad natural root tripod, supporting three staggered hand-blown Edison filament bulbs and an 80 cm recessed trunk LED channel."
+        "Closing the Winter 2026 nine-piece Vault, Kurzeme Primeval was recovered by hand from the mossy old-growth woodlands of western Latvia. Its dramatic vertical rough-bark bog-oak slab and naturally projecting gnarled branch were slow-cured for eighteen months in our Riga vault to 7% moisture and sealed with cold-pressed Baltic linseed oil and raw beeswax.",
+        "Engineered exclusively as a vertical wall sconce installation, the sculptural bark plate mounts flush against limewash plaster, clay, dark smoked oak, or raw concrete on concealed forged steel and brushed-brass wall brackets—bringing primeval forest texture directly onto the architectural plane.",
+        "From its protruding limb hangs a mouth-blown borosilicate amber ST64 vintage Edison filament bulb (2200K warm spectrum, CRI 95+, dimmable) seated in a solid turned brushed-brass E27 socket on triple-braided unbleached Riga linen cord, framed by a concealed rear 2700K CRI 98+ optical-silicone LED ribbon (LED lent) in an anodized aluminum heatsink channel powered by a flicker-free 50,000+ hr European dimming driver."
       ],
       "origin": {
         "region": "Kurzeme Old-Growth Forest",
@@ -980,7 +997,7 @@ window.ORLUM_CATALOG = {
         "svgY": 218,
         "elevation": "54 m · Moraine Forest Ridge",
         "ecosystem": "Mixed primeval birch, bog oak & old-growth ash woodland",
-        "forestImg": "images/atelier-woods-slitere.jpg",
+        "forestImg": "images/found-table-xl.jpg",
         "shortLabel": "Kurzeme Old-Growth",
         "labelDx": -14,
         "labelDy": -8,
@@ -1034,7 +1051,8 @@ window.ORLUM_CATALOG = {
       "bulbCount": 3,
       "ledLengthCm": 80,
       "cordLengthCm": 180,
-      "critique": "Curator Review: A 78 cm museum-grade table and console installation. Three distinct Latvian forest species twist upward from a wide, self-stabilizing root base, carrying three warm vintage Edison bulbs at staggered heights."
+      "critique": "Curator Review: A 78 cm museum-grade table and console installation. Three distinct Latvian forest species twist upward from a wide, self-stabilizing root base, carrying three warm vintage Edison bulbs at staggered heights.",
+      "foundImg": "images/found-table-xl.jpg"
     }
   ]
 };
