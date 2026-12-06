@@ -57,8 +57,8 @@
     ".category-card, .portfolio-item, .vault-card, .piece-card, .future-card, .gift-piece-card, .element-card, .diptych-frame, .gallery-stage, .hero-media, .v2-hero-card";
 
   const COMBINED_SELECTOR = BLOCK_SELECTORS.join(", ");
-  const STAGGER_STEP_MS = 45;
-  const STAGGER_CAP_MS = 220;
+  const STAGGER_STEP_MS = 95;
+  const STAGGER_CAP_MS = 480;
 
   const observed = new WeakSet();
   let io = null;
@@ -77,13 +77,13 @@
     if (!el || el.classList.contains("is-in")) return;
     el.classList.add("is-in");
     const onEnd = (ev) => {
-      if (ev.target !== el) return;
+      if (ev.target !== el || ev.propertyName !== "transform") return;
       el.classList.add("is-settled");
       el.removeEventListener("transitionend", onEnd);
     };
     el.addEventListener("transitionend", onEnd);
-    // Guarantee settled state even if transitionend is skipped
-    window.setTimeout(() => el.classList.add("is-settled"), 680);
+    // Guarantee settled state after full duration + max stagger
+    window.setTimeout(() => el.classList.add("is-settled"), 1550);
   }
 
   function ensureObserver() {
@@ -97,7 +97,7 @@
           }
         });
       },
-      { threshold: 0.05, rootMargin: "0px 0px -28px 0px" }
+      { threshold: 0.12, rootMargin: "0px 0px -10% 0px" }
     );
     return io;
   }
@@ -110,11 +110,11 @@
     }
     scope.querySelectorAll(COMBINED_SELECTOR).forEach((el) => raw.push(el));
 
-    // Group newly found elements by parent to compute tight sibling stagger
+    // Group newly found elements by parent to compute rhythmic sibling stagger
     const byParent = new Map();
     raw.forEach((el) => {
       if (observed.has(el) || isExcluded(el)) return;
-      // Avoid double-animating a child whose direct ancestor is already animated (except explicit grid containers)
+      // Avoid double-animating a child whose direct ancestor is already animated
       if (el.parentElement && el.parentElement.classList.contains("orlum-anim")) return;
       observed.add(el);
 
@@ -138,11 +138,13 @@
           el.style.setProperty("--orlum-delay", delay + "ms");
         }
         const rect = el.getBoundingClientRect();
-        const inView = rect.height > 0 && rect.top < vh * 0.96 && rect.bottom > 0;
+        const inView = rect.height > 0 && rect.top < vh * 0.88 && rect.bottom > 0;
         if (inView || !observer) {
-          window.requestAnimationFrame(() => {
+          // Force initial hidden frame to paint before transitioning so above-the-fold reveals are clearly visible
+          void el.offsetWidth;
+          window.setTimeout(() => {
             window.requestAnimationFrame(() => reveal(el));
-          });
+          }, 80);
         } else {
           observer.observe(el);
         }
@@ -154,7 +156,7 @@
     const vh = window.innerHeight || 900;
     document.querySelectorAll(".orlum-anim:not(.is-in)").forEach((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top < vh * 1.02) {
+      if (rect.top < vh * 0.9 && rect.bottom > 0) {
         reveal(el);
       }
     });
