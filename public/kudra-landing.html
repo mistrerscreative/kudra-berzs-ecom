@@ -281,25 +281,39 @@
       margin: auto 0;
     }
 
-    .mobile-menu-links a {
+    .mobile-menu-links a,
+    .mobile-menu-links .mobile-menu-action {
       font-family: var(--font-serif);
       font-weight: 300;
       font-size: 2.15rem;
       letter-spacing: 0.06em;
       text-transform: uppercase;
       padding: 10px 0;
+      border: none;
       border-bottom: 1px solid rgba(247, 243, 236, 0.1);
+      background: transparent;
       color: var(--ink-ivory);
       display: flex;
       align-items: center;
       justify-content: space-between;
+      width: 100%;
+      text-align: left;
+      cursor: pointer;
     }
 
-    .mobile-menu-links a span {
+    .mobile-menu-links a span,
+    .mobile-menu-links .mobile-menu-action span {
       font-family: var(--font-sans);
       font-size: 0.68rem;
       letter-spacing: 0.18em;
       color: var(--ink-ivory-faint);
+    }
+
+    .mobile-menu-links .m-nav-text {
+      font-family: var(--font-serif);
+      font-size: inherit;
+      letter-spacing: inherit;
+      color: inherit;
     }
 
     .mobile-menu-foot {
@@ -3797,6 +3811,10 @@
       <a href="about.html" data-mobile-link><span class="m-nav-text" data-i18n="nav.about">About</span> <span>01</span></a>
       <a href="collections.html" data-mobile-link><span class="m-nav-text" data-i18n="nav.collections">Collections</span> <span>02</span></a>
       <a href="gifts.html" data-mobile-link><span class="m-nav-text" data-i18n="nav.gifts">Gifts</span> <span>03</span></a>
+      <button type="button" class="mobile-menu-action" id="mobileWishlistBtn" data-mobile-link>
+        <span class="m-nav-text">Favorites</span>
+        <span>♥ <em id="mobileWishCount" style="font-style:normal;">0</em></span>
+      </button>
       <a href="/admin" data-mobile-link><span data-i18n="nav.admin">Atelier Admin</span> <span>↗</span></a>
     </nav>
     <div class="mobile-menu-foot">
@@ -4744,6 +4762,8 @@
       function syncWishBadge() {
         wishCount.textContent = String(wishlist.length);
         wishCount.dataset.zero = wishlist.length === 0 ? "true" : "false";
+        const mWish = document.getElementById("mobileWishCount");
+        if (mWish) mWish.textContent = String(wishlist.length);
       }
       function toggleWishlist(id) {
         const idx = wishlist.indexOf(id);
@@ -5008,6 +5028,19 @@
       });
 
       document.getElementById("openCartBtn").addEventListener("click", openCart);
+      const mobileWishlistBtn = document.getElementById("mobileWishlistBtn");
+      if (mobileWishlistBtn) {
+        mobileWishlistBtn.addEventListener("click", () => {
+          const closeBtn = document.getElementById("closeMobileMenuBtn");
+          if (closeBtn) closeBtn.click();
+          document.getElementById("openWishlistBtn").click();
+        });
+      }
+      if (window.location.hash === "#cart") {
+        window.setTimeout(openCart, 120);
+      } else if (window.location.hash === "#saved") {
+        window.setTimeout(() => document.getElementById("openWishlistBtn").click(), 180);
+      }
       document.getElementById("openPortfolioTradeBtn").addEventListener("click", openCart);
       document.getElementById("closeCartBtn").addEventListener("click", closeCart);
       drawerBackdrop.addEventListener("click", closeCart);
