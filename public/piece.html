@@ -1403,8 +1403,10 @@
           ecosystem: "Primeval Baltic woodland",
           forestImg: "images/atelier-woods-daugava.jpg"
         };
-        document.getElementById("forestThumbImg").src = o.forestImg || "images/atelier-woods-daugava.jpg";
-        document.getElementById("forestThumbCap").textContent = o.sanctuary + " · " + o.region;
+        const foundImgEl = document.getElementById("forestThumbImg");
+        foundImgEl.src = piece.foundImg || o.forestImg || "images/atelier-woods-daugava.jpg";
+        foundImgEl.alt = piece.name + " — raw timber found by hand in " + o.sanctuary;
+        document.getElementById("forestThumbCap").textContent = "Found by hand in the woods · " + o.sanctuary + " · " + o.region;
 
         document.getElementById("originTitle").textContent = o.sanctuary;
         document.getElementById("mapCoordsTag").textContent = o.lat.toFixed(2) + "°N · " + o.lng.toFixed(2) + "°E";
