@@ -309,6 +309,243 @@
     }
     /* Featured Vault Pieces for Gifting */
     .gift-vault-section { padding: 88px 0; background: var(--bg-stone); border-bottom: 1px solid var(--line-light); }
+
+    /* Bespoke Brass Plaque Studio */
+    .plaque-section {
+      padding: 96px 0;
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .plaque-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 60px;
+      align-items: start;
+      margin-top: 40px;
+    }
+    .plaque-visual-stack { display: flex; flex-direction: column; gap: 22px; }
+    .plaque-photo {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #14110e;
+      border: 1px solid var(--line-light);
+    }
+    .plaque-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .plaque-stage {
+      padding: 28px;
+      background:
+        repeating-linear-gradient(92deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 9px),
+        linear-gradient(135deg, #211c17 0%, #15110e 55%, #1c1713 100%);
+      border: 1px solid rgba(196, 154, 108, 0.28);
+    }
+    .plaque-stage-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.6rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(247, 243, 236, 0.56);
+      margin-bottom: 18px;
+    }
+    .brass-plate {
+      position: relative;
+      padding: 28px 34px;
+      min-height: 152px;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px),
+        linear-gradient(125deg, #d7b77e 0%, #b99357 42%, #dfc38d 72%, #a67f44 100%);
+      box-shadow: inset 0 1px 0 rgba(255,248,228,0.55), inset 0 -1px 2px rgba(45,30,10,0.45), 0 10px 26px rgba(0,0,0,0.45);
+      color: #2b1f0f;
+      transition: background 0.35s var(--ease), color 0.35s var(--ease);
+    }
+    .brass-plate.finish-bronze {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px),
+        linear-gradient(125deg, #9a7449 0%, #755331 45%, #a88257 76%, #624324 100%);
+      color: #1f140a;
+    }
+    .brass-plate.finish-blackened {
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px),
+        linear-gradient(125deg, #3b352f 0%, #24201c 48%, #473f36 80%, #1d1916 100%);
+      color: #d8be8f;
+      box-shadow: inset 0 1px 0 rgba(216,190,143,0.22), 0 10px 26px rgba(0,0,0,0.55);
+    }
+    .brass-pin {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #554c43, #171411);
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.25), 0 1px 2px rgba(0,0,0,0.45);
+    }
+    .brass-pin.tl { top: 10px; left: 10px; }
+    .brass-pin.tr { top: 10px; right: 10px; }
+    .brass-pin.bl { bottom: 10px; left: 10px; }
+    .brass-pin.br { bottom: 10px; right: 10px; }
+    .brass-art {
+      flex: 0 0 64px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid currentColor;
+      padding-right: 18px;
+      opacity: 0.85;
+    }
+    .brass-art.is-hidden { display: none; }
+    .brass-art svg { width: 46px; height: 46px; stroke: currentColor; fill: none; stroke-width: 1.25; }
+    .brass-art img {
+      max-width: 52px;
+      max-height: 52px;
+      object-fit: contain;
+      filter: grayscale(100%) contrast(155%);
+      mix-blend-mode: multiply;
+    }
+    .brass-plate.finish-blackened .brass-art img {
+      filter: grayscale(100%) invert(100%) sepia(35%) saturate(180%) brightness(95%);
+      mix-blend-mode: screen;
+    }
+    .brass-copy { min-width: 0; flex: 1; }
+    .brass-line1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.08rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .brass-line2 {
+      margin-top: 7px;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      opacity: 0.82;
+      word-break: break-word;
+    }
+    .brass-serial {
+      margin-top: 12px;
+      font-size: 0.56rem;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      opacity: 0.64;
+    }
+    .plaque-controls {
+      background: var(--bg-stone);
+      border: 1px solid var(--line-light);
+      padding: 34px;
+    }
+    .plaque-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .plaque-pill {
+      padding: 8px 13px;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid var(--line-light);
+      background: var(--bg-light);
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s var(--ease);
+    }
+    .plaque-pill:hover { border-color: var(--ink-dark); color: var(--ink-dark); }
+    .plaque-pill.active {
+      background: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: var(--ink-ivory);
+    }
+    .upload-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px dashed var(--line-light);
+      background: var(--bg-light);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+    .upload-box:hover { border-color: var(--accent); color: var(--ink-dark); }
+    .upload-box input { display: none; }
+
+    /* Leather-Belted Crate & Unboxing Ritual */
+    .unboxing-section {
+      padding: 100px 0;
+      background: #120f0c;
+      color: var(--ink-ivory);
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .unboxing-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 64px;
+      align-items: center;
+      margin-top: 40px;
+    }
+    .unboxing-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 1px solid rgba(247, 243, 236, 0.12);
+      background: #0b0907;
+    }
+    .unboxing-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .unboxing-caption {
+      margin-top: 12px;
+      font-size: 0.64rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(247, 243, 236, 0.52);
+    }
+    .unboxing-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid rgba(247, 243, 236, 0.12);
+    }
+    .unboxing-item {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      gap: 16px;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(247, 243, 236, 0.12);
+    }
+    .unboxing-num {
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      color: var(--accent);
+      padding-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .unboxing-item h3 {
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--ink-ivory);
+      margin-bottom: 6px;
+      letter-spacing: 0.03em;
+    }
+    .unboxing-item p {
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: rgba(247, 243, 236, 0.68);
+      margin: 0;
+    }
+    .unboxing-item a {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    @media (max-width: 960px) {
+      .plaque-grid, .unboxing-grid { grid-template-columns: 1fr; gap: 36px; }
+    }
     .gift-vault-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
     .gift-vault-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
     .gift-piece-card {
@@ -451,6 +688,151 @@
               <button type="button" class="tier-select" data-pick-gift="Gifted Luminaire + Private Brass Engraving" data-i18n="gifts.select">Select →</button>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="plaque-section" id="brass-engraving">
+      <div class="container">
+        <p class="kicker">Bespoke Atelier Personalization</p>
+        <h2 class="hero-title" style="margin-bottom:0;">Custom Brass Plaque &amp; Illustration Engraving.</h2>
+        <p class="hero-lead" style="margin-top:16px;margin-bottom:0;max-width:62ch;">
+          Every gifted ORLUM luminaire can carry a solid 2 mm brushed-brass dedication plaque flush-inlaid into the timber or presentation crate—deep-engraved with your inscription, coordinates, family crest, or any custom line-art illustration.
+        </p>
+
+        <div class="plaque-grid">
+          <div class="plaque-visual-stack">
+            <div class="plaque-stage">
+              <div class="plaque-stage-label">
+                <span>Live Plaque Preview · Flush Bog-Oak Inlay</span>
+                <span id="plaqueFinishLabel">Brushed Satin Brass</span>
+              </div>
+              <div class="brass-plate" id="brassPlatePreview">
+                <span class="brass-pin tl" aria-hidden="true"></span>
+                <span class="brass-pin tr" aria-hidden="true"></span>
+                <span class="brass-pin bl" aria-hidden="true"></span>
+                <span class="brass-pin br" aria-hidden="true"></span>
+                <div class="brass-art" id="brassArtSlot" aria-hidden="true"></div>
+                <div class="brass-copy">
+                  <div class="brass-line1" id="brassPreviewLine1">FOR ANNA &amp; MARCUS</div>
+                  <div class="brass-line2" id="brassPreviewLine2">RIGA · 56.95°N 24.11°E · 2026</div>
+                  <div class="brass-serial">ORLUM ATELIER · EDITION 1 OF 1</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="plaque-photo">
+              <img src="images/gifts-brass-plate.jpg" alt="Macro view of solid brushed-brass engraved plaque inset into dark bog oak with oak leaf botanical illustration and blackened corner pins" loading="lazy" />
+            </div>
+          </div>
+
+          <div class="plaque-controls">
+            <div class="field">
+              <label>Brass Finish</label>
+              <div class="plaque-pills" id="finishPills" role="group" aria-label="Choose brass finish">
+                <button type="button" class="plaque-pill active" data-finish="satin">Brushed Satin Brass</button>
+                <button type="button" class="plaque-pill" data-finish="bronze">Aged Antique Bronze</button>
+                <button type="button" class="plaque-pill" data-finish="blackened">Blackened Patina</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Engraved Illustration or Emblem</label>
+              <div class="plaque-pills" id="motifPills" role="group" aria-label="Choose engraved motif">
+                <button type="button" class="plaque-pill active" data-motif="oak">Baltic Oak Leaf</button>
+                <button type="button" class="plaque-pill" data-motif="compass">Forest Coordinates</button>
+                <button type="button" class="plaque-pill" data-motif="crest">Heritage Crest</button>
+                <button type="button" class="plaque-pill" data-motif="star">North Star</button>
+                <button type="button" class="plaque-pill" data-motif="none">Text Only</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="customArtworkInput">Or Upload Your Own Illustration / Monogram</label>
+              <label class="upload-box" for="customArtworkInput">
+                <span id="customArtworkName">Upload SVG, PNG, or JPG line art (optional)</span>
+                <span style="font-size:0.64rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);">Browse ↑</span>
+                <input id="customArtworkInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
+              </label>
+            </div>
+
+            <div class="field">
+              <label for="engravingLine1">Primary Inscription</label>
+              <input id="engravingLine1" type="text" maxlength="42" value="FOR ANNA &amp; MARCUS" placeholder="e.g. For Anna &amp; Marcus" />
+            </div>
+
+            <div class="field">
+              <label for="engravingLine2">Date, Place, or Coordinates</label>
+              <input id="engravingLine2" type="text" maxlength="46" value="RIGA · 56.95°N 24.11°E · 2026" placeholder="e.g. Housewarming · Stockholm 2026" />
+            </div>
+
+            <div class="field">
+              <label>Placement</label>
+              <div class="plaque-pills" id="placementPills" role="group" aria-label="Choose plaque placement">
+                <button type="button" class="plaque-pill active" data-place="Flush-inlaid on the timber luminaire">On the Timber Piece</button>
+                <button type="button" class="plaque-pill" data-place="Inside the smoked-oak presentation crate lid">Inside Crate Lid</button>
+                <button type="button" class="plaque-pill" data-place="Both luminaire and presentation crate">Both (+€90)</button>
+              </div>
+            </div>
+
+            <button type="button" class="btn-dark" id="applyPlaqueBtn" style="width:100%;margin-top:8px;">
+              Attach Engraving to Gift Request →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="unboxing-section" id="unboxing-ritual">
+      <div class="container">
+        <p class="kicker" style="color:var(--accent);">The Unboxing Ritual · Riga Atelier Packaging</p>
+        <h2 class="hero-title" style="color:var(--ink-ivory);margin-bottom:0;">Leather-Belted Smoked Oak &amp; Archival Dossier.</h2>
+
+        <div class="unboxing-grid">
+          <div>
+            <div class="unboxing-media">
+              <img src="images/gifts-leather-crate.jpg" alt="ORLUM smoked-oak presentation box secured with full-grain espresso saddle-leather belts and brushed brass buckles, opened to reveal custom charcoal foam cradling the lamp, Origin Passport, Installation Manual, and wax-sealed Founder Thank-You Letter" loading="lazy" />
+            </div>
+            <p class="unboxing-caption">Hand-built Riga smoked-oak crate · Full-grain saddle leather belts · Custom-milled charcoal foam</p>
+          </div>
+
+          <ol class="unboxing-list">
+            <li class="unboxing-item">
+              <span class="unboxing-num">01</span>
+              <div>
+                <h3>Full-Grain Saddle Leather Belts &amp; Brass Buckles</h3>
+                <p>Two heavy vegetable-tanned espresso leather straps with hand-stitched keepers and solid brushed-brass buckles bind the smoked-oak presentation box and secure the internal foam cradle—crafted to be kept for archival storage or future moves.</p>
+              </div>
+            </li>
+            <li class="unboxing-item">
+              <span class="unboxing-num">02</span>
+              <div>
+                <h3>Custom-Milled Charcoal Protective Foam</h3>
+                <p>Every 1-of-1 sculpture sits inside precision-cut high-density charcoal acoustic-velvet foam shaped to the exact silhouette of its branches, roots, and brass canopy—zero movement in EU or global air transit.</p>
+              </div>
+            </li>
+            <li class="unboxing-item">
+              <span class="unboxing-num">03</span>
+              <div>
+                <h3>Blockchain-Verified Origin Pass</h3>
+                <p>Our trifold smoked-oak and waxed-linen provenance passport recording exact Latvian forest GPS coordinates, harvest date, timber species, and permanent on-chain ownership verification (<a href="passport.html">explore Origin Pass</a>).</p>
+              </div>
+            </li>
+            <li class="unboxing-item">
+              <span class="unboxing-num">04</span>
+              <div>
+                <h3>Linen-Bound Installation &amp; Care Manual</h3>
+                <p>An illustrated architectural booklet covering wall standoff, ceiling aircraft-cable, or table setup, European DALI/Triac dimming schematics, 110–240V wiring notes, and cold-pressed beeswax timber care.</p>
+              </div>
+            </li>
+            <li class="unboxing-item">
+              <span class="unboxing-num">05</span>
+              <div>
+                <h3>Wax-Sealed Thank-You Letter from the Founder</h3>
+                <p>Personally signed in Riga on 350gsm blind-debossed cotton paper and sealed in bronze atelier wax—expressing gratitude from the studio and carrying your optional private dedication message.</p>
+              </div>
+            </li>
+          </ol>
         </div>
       </div>
     </section>
@@ -607,6 +989,135 @@
           if (target) target.scrollIntoView({ behavior: "smooth" });
         });
       });
+
+      // Live Bespoke Brass Plaque Studio
+      const MOTIFS = {
+        oak: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43V11M24 11c-4 1-7 4-6 8-3 1-5 4-3 7-3 2-3 6 0 8 3 2 6 1 9 2 3-1 6 0 9-2 3-2 3-6 0-8 2-3 0-6-3-7 1-4-2-7-6-8z"/><path d="M24 22l-5-3M24 28l6-3M24 33l-6-2"/></svg>',
+        compass: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6"/><polygon points="24,11 28,24 24,37 20,24"/></svg>',
+        crest: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 10h28v15c0 9-6 15-14 18-8-3-14-9-14-18V10z"/><path d="M17 18h14M24 18v15M19 26h10"/></svg>',
+        star: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l3.5 14.5L42 24l-14.5 3.5L24 42l-3.5-14.5L6 24l14.5-3.5z"/><circle cx="24" cy="24" r="2.2"/></svg>'
+      };
+      const FINISH_NAMES = {
+        satin: "Brushed Satin Brass",
+        bronze: "Aged Antique Bronze",
+        blackened: "Blackened Patina Brass"
+      };
+      const plateEl = document.getElementById("brassPlatePreview");
+      const artSlot = document.getElementById("brassArtSlot");
+      const finishLabelEl = document.getElementById("plaqueFinishLabel");
+      const line1Input = document.getElementById("engravingLine1");
+      const line2Input = document.getElementById("engravingLine2");
+      const line1Prev = document.getElementById("brassPreviewLine1");
+      const line2Prev = document.getElementById("brassPreviewLine2");
+      const uploadInput = document.getElementById("customArtworkInput");
+      const uploadNameEl = document.getElementById("customArtworkName");
+
+      const plaqueState = {
+        finish: "satin",
+        motif: "oak",
+        customFile: "",
+        customDataUrl: "",
+        placement: "Flush-inlaid on the timber luminaire"
+      };
+
+      const renderPlaque = () => {
+        if (!plateEl || !artSlot) return;
+        plateEl.classList.remove("finish-bronze", "finish-blackened");
+        if (plaqueState.finish === "bronze") plateEl.classList.add("finish-bronze");
+        if (plaqueState.finish === "blackened") plateEl.classList.add("finish-blackened");
+        if (finishLabelEl) finishLabelEl.textContent = FINISH_NAMES[plaqueState.finish] || "Brushed Satin Brass";
+
+        if (plaqueState.customDataUrl) {
+          artSlot.classList.remove("is-hidden");
+          artSlot.innerHTML = "";
+          const img = document.createElement("img");
+          img.src = plaqueState.customDataUrl;
+          img.alt = "Custom uploaded engraving artwork";
+          artSlot.appendChild(img);
+        } else if (plaqueState.motif === "none") {
+          artSlot.classList.add("is-hidden");
+          artSlot.innerHTML = "";
+        } else {
+          artSlot.classList.remove("is-hidden");
+          artSlot.innerHTML = MOTIFS[plaqueState.motif] || MOTIFS.oak;
+        }
+
+        if (line1Prev && line1Input) line1Prev.textContent = (line1Input.value.trim() || "YOUR DEDICATION").toUpperCase();
+        if (line2Prev && line2Input) line2Prev.textContent = (line2Input.value.trim() || "RIGA · 2026").toUpperCase();
+      };
+
+      document.querySelectorAll("#finishPills [data-finish]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#finishPills .plaque-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          plaqueState.finish = btn.dataset.finish;
+          renderPlaque();
+        });
+      });
+
+      document.querySelectorAll("#motifPills [data-motif]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#motifPills .plaque-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          plaqueState.motif = btn.dataset.motif;
+          plaqueState.customDataUrl = "";
+          plaqueState.customFile = "";
+          if (uploadNameEl) uploadNameEl.textContent = "Upload SVG, PNG, or JPG line art (optional)";
+          if (uploadInput) uploadInput.value = "";
+          renderPlaque();
+        });
+      });
+
+      document.querySelectorAll("#placementPills [data-place]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#placementPills .plaque-pill").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          plaqueState.placement = btn.dataset.place;
+        });
+      });
+
+      if (uploadInput) {
+        uploadInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            plaqueState.customDataUrl = String(reader.result || "");
+            plaqueState.customFile = file.name;
+            if (uploadNameEl) uploadNameEl.textContent = "Uploaded: " + file.name;
+            document.querySelectorAll("#motifPills .plaque-pill").forEach((b) => b.classList.remove("active"));
+            renderPlaque();
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      if (line1Input) line1Input.addEventListener("input", renderPlaque);
+      if (line2Input) line2Input.addEventListener("input", renderPlaque);
+      renderPlaque();
+
+      const applyPlaqueBtn = document.getElementById("applyPlaqueBtn");
+      const noteEl = document.getElementById("giftNote");
+      if (applyPlaqueBtn) {
+        applyPlaqueBtn.addEventListener("click", () => {
+          if (selectEl) selectEl.value = "Gifted Luminaire + Private Brass Engraving";
+          const artworkLabel = plaqueState.customFile
+            ? "Custom uploaded illustration (" + plaqueState.customFile + ")"
+            : (plaqueState.motif === "none" ? "Text only" : plaqueState.motif + " motif");
+          const spec = [
+            "Brass Plaque Specification:",
+            "- Finish: " + (FINISH_NAMES[plaqueState.finish] || plaqueState.finish),
+            "- Illustration: " + artworkLabel,
+            "- Line 1: " + (line1Input ? line1Input.value.trim() : ""),
+            "- Line 2: " + (line2Input ? line2Input.value.trim() : ""),
+            "- Placement: " + plaqueState.placement,
+            "- Packaging: Leather-belted smoked-oak crate, custom charcoal foam, Origin Pass, Installation Manual & Founder Letter"
+          ].join("\n");
+          if (noteEl) noteEl.value = spec;
+          const target = document.getElementById("gift-request");
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        });
+      }
 
       const form = document.getElementById("giftForm");
       const confirmEl = document.getElementById("giftConfirm");
