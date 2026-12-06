@@ -108,7 +108,7 @@ export const AdminSidebar = () => {
           </svg>
         </div>
         <div className="flex flex-col">
-          <span className="text-[14px] font-bold tracking-tight text-amber-50">KŪDRA &amp; BĒRZS</span>
+          <span className="text-[14px] font-bold tracking-tight text-amber-50">ORLUM</span>
           <a
             href="/"
             className="text-[10px] font-medium uppercase tracking-widest text-amber-400/75 hover:text-amber-200"
