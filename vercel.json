@@ -9,12 +9,8 @@
   },
   "rewrites": [
     {
-      "source": "/",
-      "destination": "/kudra-landing.html"
-    },
-    {
-      "source": "/((?!api/|images/|assets/|design-tokens\\.css|orqanix-category-pages\\.js|catalog\\.json|supabase-bridge\\.js|kudra-landing\\.html).*)",
-      "destination": "/index.html"
+      "source": "/((?!api/|images/|assets/|design-tokens\\.css|orqanix-category-pages\\.js|catalog\\.json|supabase-bridge\\.js|kudra-landing\\.html|app\\.html).*)",
+      "destination": "/app.html"
     }
   ]
 }

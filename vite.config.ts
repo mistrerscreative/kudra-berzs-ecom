@@ -1,3 +1,5 @@
+import fs from 'node:fs'
+import path from 'node:path'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -33,16 +35,19 @@ async function readJsonBody(req: IncomingMessage): Promise<Record<string, unknow
 }
 
 function kudraUnifiedServerPlugin(envVars: Record<string, string>): Plugin {
-  // Make .env / .env.local keys available to local serverless handlers
   for (const [k, v] of Object.entries(envVars)) {
     if (v && !process.env[k]) process.env[k] = v
   }
 
-  const handleApi = async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
+  const handleReq = async (req: IncomingMessage, res: ServerResponse, next: () => void) => {
     const pathname = (req.url || '/').split('?')[0]
     if (pathname === '/' || pathname === '') {
       const qs = req.url?.includes('?') ? req.url.slice(req.url.indexOf('?')) : ''
       req.url = '/kudra-landing.html' + qs
+      return next()
+    }
+    if (pathname.startsWith('/admin') || pathname.startsWith('/v2') || pathname === '/account' || pathname === '/constructor') {
+      req.url = '/app.html'
       return next()
     }
     if (!pathname.startsWith('/api/')) return next()
@@ -73,13 +78,22 @@ function kudraUnifiedServerPlugin(envVars: Record<string, string>): Plugin {
     name: 'kudra-unified-server',
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
-        void handleApi(req, res, next)
+        void handleReq(req, res, next)
       })
     },
     configurePreviewServer(server) {
       server.middlewares.use((req, res, next) => {
-        void handleApi(req, res, next)
+        void handleReq(req, res, next)
       })
+    },
+    closeBundle() {
+      // Make dist/index.html the KŪDRA & BĒRZS Latvia Mystery Forest landing page on Vercel CDN,
+      // while dist/app.html serves the merged Sundun-ecom Admin & Storefront SPA (/admin/*, /v2/*).
+      const src = path.resolve(process.cwd(), 'public/kudra-landing.html')
+      const dst = path.resolve(process.cwd(), 'dist/index.html')
+      if (fs.existsSync(src) && fs.existsSync(path.dirname(dst))) {
+        fs.copyFileSync(src, dst)
+      }
     },
   }
 }
@@ -88,6 +102,11 @@ export default defineConfig(({ mode }) => {
   const envVars = loadEnv(mode, process.cwd(), '')
   return {
     base: '/',
+    build: {
+      rollupOptions: {
+        input: path.resolve(process.cwd(), 'app.html'),
+      },
+    },
     plugins: [kudraUnifiedServerPlugin(envVars), react(), tailwindcss()],
   }
 })
