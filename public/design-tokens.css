@@ -181,3 +181,55 @@ td {
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   ORLUM Luxury Motion System — fast, smooth, architectural reveals
+   ========================================================================== */
+:root {
+  --orlum-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --orlum-dur: 460ms;
+  --orlum-dur-media: 500ms;
+}
+
+html.orlum-motion .orlum-anim {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity var(--orlum-dur) var(--orlum-ease) var(--orlum-delay, 0ms),
+    transform var(--orlum-dur) var(--orlum-ease) var(--orlum-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+html.orlum-motion .orlum-anim.orlum-anim--media {
+  transform: translate3d(0, 12px, 0) scale(0.988);
+  transition:
+    opacity var(--orlum-dur-media) var(--orlum-ease) var(--orlum-delay, 0ms),
+    transform var(--orlum-dur-media) var(--orlum-ease) var(--orlum-delay, 0ms);
+}
+
+html.orlum-motion .orlum-anim.is-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+html.orlum-motion .orlum-anim.is-settled {
+  transform: none;
+  will-change: auto;
+}
+
+/* Unify existing page reveal classes to the same crisp luxury cadence */
+.reveal-on-scroll,
+.v2-reveal {
+  transition-duration: 460ms !important;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  html.orlum-motion .orlum-anim,
+  html.orlum-motion .orlum-anim.orlum-anim--media {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}
