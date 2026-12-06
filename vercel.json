@@ -9,7 +9,7 @@
   },
   "rewrites": [
     {
-      "source": "/((?!api/|images/|assets/|design-tokens\\.css|orqanix-category-pages\\.js|catalog\\.json|catalog-data\\.js|orlum-i18n\\.js|orlum-motion\\.js|supabase-bridge\\.js|kudra-landing\\.html|about\\.html|collections\\.html|gifts\\.html|piece\\.html|app\\.html).*)",
+      "source": "/((?!api/|images/|assets/|design-tokens\\.css|orqanix-category-pages\\.js|catalog\\.json|catalog-data\\.js|orlum-i18n\\.js|orlum-motion\\.js|supabase-bridge\\.js|kudra-landing\\.html|about\\.html|collections\\.html|gifts\\.html|passport\\.html|piece\\.html|app\\.html).*)",
       "destination": "/app.html"
     }
   ]
