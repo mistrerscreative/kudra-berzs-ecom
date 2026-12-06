@@ -1,0 +1,1768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Origin Pass &amp; Blockchain Provenance — ORLUM · Latvia</title>
+  <meta name="description" content="Every 1-of-1 ORLUM timber luminaire is accompanied by a cotton trifold Origin Pass and a permanent ERC-721 blockchain provenance record from Latvian forest recovery to Riga craft." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="design-tokens.css" />
+  <style>
+    :root {
+      --bg-light: #fbf9f6;
+      --bg-stone: #f3efe8;
+      --bg-dark: #000000;
+      --bg-obsidian: #0b0907;
+      --bg-obsidian-soft: #14110d;
+      --ink-dark: #14110e;
+      --ink-muted: #5a5248;
+      --ink-subtle: #8b8175;
+      --ink-ivory: #f7f3ec;
+      --accent: #c99252;
+      --accent-soft: rgba(201, 146, 82, 0.16);
+      --verified: #6ea87d;
+      --line-light: rgba(20, 17, 14, 0.11);
+      --line-dark: rgba(247, 243, 236, 0.13);
+      --font: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --container: 1280px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      font-weight: 300;
+      background: var(--bg-light);
+      color: var(--ink-dark);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 36px;
+    }
+
+    /* ── Header ── */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 60;
+      height: 76px;
+      display: flex;
+      align-items: center;
+      background: rgba(11, 9, 7, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--ink-ivory);
+      transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+    }
+    .site-header.scrolled {
+      background: rgba(251, 249, 246, 0.94);
+      color: var(--ink-dark);
+      border-bottom-color: var(--line-light);
+    }
+    .header-inner {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand-wordmark {
+      font-weight: 300;
+      font-size: 1.08rem;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 34px;
+    }
+    .nav-links a {
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      padding: 6px 0;
+      border-bottom: 1px solid transparent;
+      transition: opacity 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .nav-links a:hover,
+    .nav-links a.active {
+      opacity: 1;
+      border-bottom-color: var(--accent);
+    }
+    .header-cta {
+      font-size: 0.66rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border: 1px solid currentColor;
+      opacity: 0.85;
+      transition: opacity 0.25s var(--ease), background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .header-cta:hover {
+      opacity: 1;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0b0907;
+    }
+    .burger-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: inherit;
+      cursor: pointer;
+    }
+    .burger-btn svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+
+    /* Mobile Menu */
+    .mobile-menu-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: #0b0907;
+      color: var(--ink-ivory);
+      padding: 24px 28px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s var(--ease);
+    }
+    .mobile-menu-panel.open { opacity: 1; pointer-events: auto; }
+    .mobile-menu-top { display: flex; align-items: center; justify-content: space-between; }
+    .mobile-menu-links { display: flex; flex-direction: column; gap: 20px; }
+    .mobile-menu-links a {
+      font-size: 1.4rem;
+      font-weight: 200;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .mobile-menu-links a span { font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em; }
+    .mobile-menu-foot {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(247, 243, 236, 0.5);
+    }
+
+    /* ── Typography Helpers ── */
+    .kicker {
+      font-size: 0.64rem;
+      font-weight: 400;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .kicker-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px rgba(201, 146, 82, 0.85);
+      animation: goldPulse 2.8s ease-in-out infinite;
+    }
+    @keyframes goldPulse {
+      0%, 100% { opacity: 0.55; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+    .section-title {
+      font-weight: 200;
+      font-size: clamp(1.85rem, 3.1vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.012em;
+      color: var(--ink-dark);
+    }
+    .section-dark .section-title { color: var(--ink-ivory); }
+    .body-copy {
+      font-size: 0.94rem;
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--ink-muted);
+    }
+    .section-dark .body-copy { color: rgba(247, 243, 236, 0.72); }
+    .body-copy + .body-copy { margin-top: 16px; }
+
+    /* ── Buttons ── */
+    .btn-row { display: inline-flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+    .btn-gold {
+      padding: 15px 30px;
+      background: var(--accent);
+      color: #0b0907;
+      border: 1px solid var(--accent);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+    }
+    .btn-gold:hover { background: #dbab72; border-color: #dbab72; transform: translateY(-1px); }
+    .btn-outline-light {
+      padding: 15px 30px;
+      border: 1px solid rgba(247, 243, 236, 0.36);
+      color: var(--ink-ivory);
+      background: transparent;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.3s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    .btn-outline-light:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-dark {
+      padding: 15px 30px;
+      background: var(--ink-dark);
+      color: var(--ink-ivory);
+      border: 1px solid var(--ink-dark);
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+    }
+    .btn-dark:hover { background: var(--accent); border-color: var(--accent); color: #0b0907; }
+    .btn-ghost {
+      padding: 15px 30px;
+      border: 1px solid var(--ink-dark);
+      color: var(--ink-dark);
+      background: transparent;
+      font-size: 0.68rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    .btn-ghost:hover { background: var(--ink-dark); color: var(--ink-ivory); }
+
+    /* ── Hero ── */
+    .pass-hero {
+      position: relative;
+      min-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      background: var(--bg-obsidian);
+      color: var(--ink-ivory);
+      overflow: hidden;
+      padding: 140px 0 0;
+    }
+    .pass-hero-bg {
+      position: absolute;
+      inset: 0;
+    }
+    .pass-hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% 52%;
+      opacity: 0.66;
+      transform: scale(1.03);
+      animation: heroDrift 20s ease-in-out infinite alternate;
+    }
+    .pass-hero-bg::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 70% at 72% 46%, rgba(201, 146, 82, 0.14) 0%, rgba(11, 9, 7, 0) 65%),
+        linear-gradient(90deg, rgba(11, 9, 7, 0.92) 0%, rgba(11, 9, 7, 0.72) 45%, rgba(11, 9, 7, 0.34) 100%),
+        linear-gradient(180deg, rgba(11, 9, 7, 0.48) 0%, rgba(11, 9, 7, 0.15) 42%, rgba(11, 9, 7, 0.94) 100%);
+    }
+    @keyframes heroDrift {
+      from { transform: scale(1.02); }
+      to { transform: scale(1.08); }
+    }
+    .pass-hero-body {
+      position: relative;
+      z-index: 2;
+      padding-bottom: 64px;
+    }
+    .hero-title {
+      font-weight: 200;
+      font-size: clamp(2.2rem, 4.7vw, 4.25rem);
+      line-height: 1.07;
+      letter-spacing: -0.015em;
+      max-width: 780px;
+      margin-bottom: 22px;
+    }
+    .hero-sub {
+      font-size: 0.98rem;
+      font-weight: 300;
+      line-height: 1.8;
+      color: rgba(247, 243, 236, 0.8);
+      max-width: 560px;
+      margin-bottom: 36px;
+    }
+    .hero-ribbon {
+      position: relative;
+      z-index: 2;
+      border-top: 1px solid var(--line-dark);
+      background: rgba(11, 9, 7, 0.72);
+      backdrop-filter: blur(10px);
+    }
+    .hero-ribbon-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    .ribbon-item {
+      padding: 20px 24px 20px 0;
+      border-right: 1px solid var(--line-dark);
+    }
+    .ribbon-item:not(:first-child) { padding-left: 24px; }
+    .ribbon-item:last-child { border-right: none; padding-right: 0; }
+    .ribbon-label {
+      font-size: 0.58rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 5px;
+    }
+    .ribbon-val {
+      font-size: 0.82rem;
+      font-weight: 300;
+      color: var(--ink-ivory);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Sections ── */
+    .section-light {
+      padding: 108px 0;
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .section-stone {
+      padding: 108px 0;
+      background: var(--bg-stone);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .section-dark {
+      padding: 112px 0;
+      background: var(--bg-obsidian);
+      color: var(--ink-ivory);
+      border-bottom: 1px solid var(--line-dark);
+    }
+
+    /* ── Section 01: Interactive Trifold Anatomy ── */
+    .section-head-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.95fr;
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 56px;
+    }
+    .anatomy-stage {
+      display: grid;
+      grid-template-columns: 1.32fr 0.88fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .anatomy-frame {
+      position: relative;
+      background: #ece6dc;
+      border: 1px solid var(--line-light);
+      overflow: hidden;
+    }
+    .anatomy-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: transform 1.1s var(--ease);
+    }
+    .anatomy-frame:hover img {
+      transform: scale(1.018);
+    }
+    /* Delicate champagne-gold foil sheen sweeping across the trifold */
+    .anatomy-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 36%, rgba(246, 224, 186, 0.22) 48%, rgba(255, 255, 255, 0.14) 52%, transparent 64%);
+      transform: translateX(-115%);
+      animation: foilSweep 7.5s var(--ease) infinite;
+    }
+    @keyframes foilSweep {
+      0%, 52% { transform: translateX(-115%); }
+      78%, 100% { transform: translateX(125%); }
+    }
+    /* Interactive hotspot pins over the 3 trifold panels */
+    .hotspot-pin {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(11, 9, 7, 0.82);
+      color: var(--ink-ivory);
+      border: 1px solid rgba(201, 146, 82, 0.85);
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transform: translate(-50%, -50%);
+      transition: transform 0.35s var(--ease), background 0.3s var(--ease), color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+      z-index: 3;
+    }
+    .hotspot-pin::after {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 146, 82, 0.45);
+      animation: pinRing 2.6s ease-out infinite;
+      pointer-events: none;
+    }
+    @keyframes pinRing {
+      0% { transform: scale(0.88); opacity: 0.85; }
+      100% { transform: scale(1.45); opacity: 0; }
+    }
+    .hotspot-pin:hover,
+    .hotspot-pin.is-active {
+      background: var(--accent);
+      color: #0b0907;
+      transform: translate(-50%, -50%) scale(1.12);
+      box-shadow: 0 8px 24px rgba(11, 9, 7, 0.35);
+    }
+    .hotspot-1 { left: 25%; top: 44%; }
+    .hotspot-2 { left: 48%; top: 53%; }
+    .hotspot-3 { left: 73%; top: 48%; }
+
+    .anatomy-caption-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 20px;
+      background: var(--bg-light);
+      border-top: 1px solid var(--line-light);
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+    .anatomy-caption-bar strong { color: var(--ink-dark); font-weight: 500; }
+
+    /* Inspector panel */
+    .anatomy-inspector {
+      border-top: 1px solid var(--ink-dark);
+    }
+    .anatomy-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .anatomy-tab {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 16px 8px;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    .anatomy-tab-num {
+      display: block;
+      font-size: 0.58rem;
+      letter-spacing: 0.24em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .anatomy-tab-title {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      transition: color 0.25s var(--ease);
+    }
+    .anatomy-tab:hover .anatomy-tab-title,
+    .anatomy-tab.is-active .anatomy-tab-title {
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+    .anatomy-tab.is-active {
+      border-bottom-color: var(--accent);
+    }
+    .anatomy-detail {
+      padding: 28px 0 0;
+      animation: panelFade 0.45s var(--ease);
+    }
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .anatomy-detail-heading {
+      font-weight: 300;
+      font-size: 1.4rem;
+      line-height: 1.28;
+      margin-bottom: 12px;
+      color: var(--ink-dark);
+    }
+    .anatomy-detail-copy {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: var(--ink-muted);
+      margin-bottom: 24px;
+    }
+    .anatomy-specs {
+      list-style: none;
+      border-top: 1px solid var(--line-light);
+    }
+    .anatomy-specs li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line-light);
+      font-size: 0.82rem;
+    }
+    .anatomy-specs .sp-k {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+    .anatomy-specs .sp-v {
+      font-weight: 400;
+      color: var(--ink-dark);
+      text-align: right;
+    }
+
+    /* ── Section 02: Luminaire & Passport Editorial Gallery ── */
+    .pairing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 36px;
+    }
+    .pairing-card {
+      background: var(--bg-light);
+      border: 1px solid var(--line-light);
+      display: flex;
+      flex-direction: column;
+    }
+    .pairing-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #eae4da;
+    }
+    .pairing-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 1.15s var(--ease);
+    }
+    .pairing-card:hover .pairing-media img {
+      transform: scale(1.04);
+    }
+    .pairing-tag {
+      position: absolute;
+      top: 18px;
+      left: 18px;
+      padding: 7px 12px;
+      background: rgba(11, 9, 7, 0.78);
+      backdrop-filter: blur(8px);
+      color: var(--ink-ivory);
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border: 1px solid rgba(201, 146, 82, 0.4);
+    }
+    .pairing-body {
+      padding: 30px 32px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+    .pairing-kicker {
+      font-size: 0.6rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .pairing-title {
+      font-weight: 300;
+      font-size: 1.32rem;
+      line-height: 1.25;
+      color: var(--ink-dark);
+    }
+    .pairing-text {
+      font-size: 0.87rem;
+      line-height: 1.78;
+      color: var(--ink-muted);
+    }
+    .pairing-meta {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line-light);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.66rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+    }
+
+    /* ── Section 03: Why Blockchain Pillars (Dark) ── */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 60px;
+    }
+    .pillar-card {
+      padding: 36px 32px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--line-dark);
+      transition: border-color 0.35s var(--ease), transform 0.45s var(--ease);
+    }
+    .pillar-card:hover {
+      border-color: rgba(201, 146, 82, 0.55);
+      transform: translateY(-4px);
+    }
+    .pillar-num {
+      font-size: 0.64rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .pillar-title {
+      font-weight: 300;
+      font-size: 1.28rem;
+      line-height: 1.3;
+      color: var(--ink-ivory);
+      margin-bottom: 14px;
+    }
+    .pillar-desc {
+      font-size: 0.86rem;
+      line-height: 1.82;
+      color: rgba(247, 243, 236, 0.68);
+    }
+
+    /* ── Section 04: 4-Step Verification Timeline ── */
+    .chain-track {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+      margin-top: 56px;
+    }
+    .chain-track::before {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: var(--line-light);
+    }
+    .chain-track::after {
+      content: "";
+      position: absolute;
+      top: 22px;
+      left: 0;
+      height: 1px;
+      width: 0;
+      background: linear-gradient(90deg, var(--accent), rgba(201, 146, 82, 0.25));
+      transition: width 1.4s var(--ease);
+    }
+    .chain-track.is-in::after,
+    .chain-track.is-visible::after {
+      width: 100%;
+    }
+    .chain-step {
+      position: relative;
+      padding-top: 48px;
+    }
+    .chain-node {
+      position: absolute;
+      top: 11px;
+      left: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--bg-light);
+      border: 1px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 2;
+    }
+    .chain-node::after {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+    .chain-tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    .chain-title {
+      font-weight: 400;
+      font-size: 1.05rem;
+      color: var(--ink-dark);
+      margin-bottom: 10px;
+    }
+    .chain-desc {
+      font-size: 0.85rem;
+      line-height: 1.78;
+      color: var(--ink-muted);
+    }
+    .no-wallet-note {
+      margin-top: 48px;
+      padding: 24px 28px;
+      background: var(--bg-stone);
+      border-left: 2px solid var(--accent);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .no-wallet-note p {
+      font-size: 0.86rem;
+      line-height: 1.7;
+      color: var(--ink-muted);
+      max-width: 760px;
+    }
+    .no-wallet-note strong { color: var(--ink-dark); font-weight: 500; }
+
+    /* ── Section 05: Live Interactive Pass Verifier ── */
+    .verify-grid {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .verify-form-box {
+      background: var(--bg-light);
+      border: 1px solid var(--line-light);
+      padding: 36px 32px;
+    }
+    .verify-input-row {
+      display: flex;
+      gap: 10px;
+      margin: 22px 0 18px;
+    }
+    .verify-input {
+      flex: 1;
+      height: 48px;
+      padding: 0 16px;
+      border: 1px solid rgba(20, 17, 14, 0.22);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-dark);
+      outline: none;
+      transition: border-color 0.25s var(--ease);
+    }
+    .verify-input:focus { border-color: var(--accent); }
+    .verify-samples-label {
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-subtle);
+      margin-bottom: 10px;
+    }
+    .verify-samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .sample-chip {
+      padding: 8px 13px;
+      border: 1px solid var(--line-light);
+      background: var(--bg-stone);
+      color: var(--ink-dark);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+    }
+    .sample-chip:hover,
+    .sample-chip.is-active {
+      border-color: var(--accent);
+      background: rgba(201, 146, 82, 0.14);
+    }
+
+    /* Verified On-Chain Certificate Card */
+    .cert-card {
+      background: var(--bg-obsidian);
+      color: var(--ink-ivory);
+      border: 1px solid rgba(201, 146, 82, 0.35);
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+      transition: opacity 0.35s var(--ease), transform 0.45s var(--ease);
+    }
+    .cert-card.is-scanning {
+      opacity: 0.55;
+      transform: scale(0.992);
+    }
+    .cert-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(201, 146, 82, 0.14), transparent 55%);
+      pointer-events: none;
+    }
+    .cert-top {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 24px;
+    }
+    .cert-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.64rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #a6d6b1;
+    }
+    .cert-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--verified);
+      box-shadow: 0 0 12px rgba(110, 168, 125, 0.9);
+      animation: goldPulse 2.4s ease-in-out infinite;
+    }
+    .cert-status.is-error { color: #e29587; }
+    .cert-status.is-error .cert-status-dot { background: #e29587; box-shadow: none; animation: none; }
+    .cert-standard {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      padding: 5px 10px;
+      border: 1px solid rgba(201, 146, 82, 0.4);
+    }
+    .cert-main {
+      position: relative;
+      display: grid;
+      grid-template-columns: 112px 1fr;
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .cert-thumb {
+      width: 112px;
+      height: 112px;
+      object-fit: cover;
+      border: 1px solid var(--line-dark);
+      background: #17130f;
+    }
+    .cert-serial {
+      font-size: 0.64rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .cert-name {
+      font-weight: 300;
+      font-size: 1.38rem;
+      line-height: 1.22;
+      margin-bottom: 6px;
+    }
+    .cert-edition {
+      font-size: 0.78rem;
+      color: rgba(247, 243, 236, 0.68);
+    }
+    .cert-ledger {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 24px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line-dark);
+      border-bottom: 1px solid var(--line-dark);
+      margin-bottom: 22px;
+    }
+    .cert-field-k {
+      font-size: 0.58rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(247, 243, 236, 0.5);
+      margin-bottom: 4px;
+    }
+    .cert-field-v {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: var(--ink-ivory);
+      font-variant-numeric: tabular-nums;
+    }
+    .cert-hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+    }
+    .cert-foot {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .cert-custody {
+      font-size: 0.72rem;
+      color: rgba(247, 243, 236, 0.7);
+    }
+    .cert-link {
+      font-size: 0.66rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(201, 146, 82, 0.45);
+      padding-bottom: 3px;
+      transition: color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .cert-link:hover { color: var(--ink-ivory); border-color: var(--ink-ivory); }
+
+    /* ── Section 06: FAQ Accordion ── */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .faq-list {
+      border-top: 1px solid var(--line-light);
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--line-light);
+    }
+    .faq-trigger {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 22px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--ink-dark);
+      cursor: pointer;
+    }
+    .faq-plus {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      position: relative;
+      color: var(--accent);
+    }
+    .faq-plus::before,
+    .faq-plus::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background: currentColor;
+      transition: transform 0.35s var(--ease), opacity 0.3s var(--ease);
+    }
+    .faq-plus::before { width: 14px; height: 1px; transform: translate(-50%, -50%); }
+    .faq-plus::after { width: 1px; height: 14px; transform: translate(-50%, -50%); }
+    .faq-item.open .faq-plus::after { transform: translate(-50%, -50%) rotate(90deg); opacity: 0; }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.42s var(--ease);
+    }
+    .faq-item.open .faq-panel { grid-template-rows: 1fr; }
+    .faq-panel-inner {
+      overflow: hidden;
+    }
+    .faq-panel-inner p {
+      padding-bottom: 22px;
+      font-size: 0.88rem;
+      line-height: 1.82;
+      color: var(--ink-muted);
+      max-width: 620px;
+    }
+
+    /* ── Closing CTA ── */
+    .closing-band {
+      padding: 92px 0;
+      background: var(--bg-stone);
+      text-align: center;
+    }
+    .closing-title {
+      font-weight: 200;
+      font-size: clamp(1.75rem, 2.9vw, 2.55rem);
+      margin-bottom: 14px;
+    }
+    .closing-sub {
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+      margin-bottom: 32px;
+      max-width: 540px;
+      margin-inline: auto;
+    }
+
+    /* ── Footer ── */
+    .site-footer {
+      padding: 44px 0;
+      background: #0b0907;
+      color: rgba(247, 243, 236, 0.56);
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-logo { color: var(--ink-ivory); letter-spacing: 0.32em; font-size: 0.88rem; }
+    .footer-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--accent); }
+
+    /* ── Responsive ── */
+    @media (max-width: 1024px) {
+      .anatomy-stage, .verify-grid, .faq-grid, .section-head-split {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .chain-track { grid-template-columns: repeat(2, 1fr); }
+      .chain-track::before, .chain-track::after { display: none; }
+    }
+    @media (max-width: 900px) {
+      .nav-links, .header-cta { display: none; }
+      .burger-btn { display: inline-flex; }
+      .hero-ribbon-grid { grid-template-columns: repeat(2, 1fr); }
+      .ribbon-item { border-right: none; padding: 16px 12px 16px 0; border-bottom: 1px solid var(--line-dark); }
+      .ribbon-item:not(:first-child) { padding-left: 0; }
+      .pairing-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container, .header-inner { padding: 0 22px; }
+      .pass-hero { min-height: 78vh; padding-top: 112px; }
+      .section-light, .section-stone, .section-dark { padding: 72px 0; }
+      .chain-track { grid-template-columns: 1fr; gap: 24px; }
+      .verify-input-row { flex-direction: column; }
+      .cert-main { grid-template-columns: 82px 1fr; gap: 16px; }
+      .cert-thumb { width: 82px; height: 82px; }
+      .cert-ledger { grid-template-columns: 1fr; }
+      .anatomy-caption-bar { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .hotspot-pin { width: 28px; height: 28px; font-size: 0.58rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pass-hero-bg img, .anatomy-sheen, .hotspot-pin::after, .kicker-dot, .cert-status-dot { animation: none; }
+      .chain-track::after { transition: none; width: 100%; }
+    }
+  </style>
+</head>
+<body data-business-category="lighting-atelier">
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="kudra-landing.html" class="brand-wordmark">ORLUM</a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="about.html" data-i18n="nav.about">About</a>
+        <a href="collections.html" data-i18n="nav.collections">Collections</a>
+        <a href="passport.html" class="active" data-i18n="nav.passport">Passport</a>
+        <a href="gifts.html" data-i18n="nav.gifts">Gifts</a>
+      </nav>
+      <a href="kudra-landing.html#trade" class="header-cta" data-i18n="nav.cta">Private Viewing</a>
+      <button type="button" class="burger-btn" id="burgerBtn" aria-label="Open menu" data-i18n-aria="nav.openMenu" aria-expanded="false">
+        <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+      </button>
+      <a href="kudra-landing.html#cart" class="mobile-basket-btn" aria-label="Open acquisition portfolio" title="Basket">
+        <svg viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <div class="mobile-menu-panel" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-top">
+      <a href="kudra-landing.html" class="brand-wordmark">ORLUM</a>
+      <button type="button" class="burger-btn" id="closeMobileBtn" aria-label="Close menu" data-i18n-aria="nav.closeMenu" style="display:inline-flex;">
+        <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+      </button>
+    </div>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation">
+      <a href="kudra-landing.html"><span data-i18n="nav.home" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Home</span> <span>00</span></a>
+      <a href="about.html"><span data-i18n="nav.about" style="color:inherit;font-size:inherit;letter-spacing:inherit;">About</span> <span>01</span></a>
+      <a href="collections.html"><span data-i18n="nav.collections" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Collections</span> <span>02</span></a>
+      <a href="passport.html"><span data-i18n="nav.passport" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Passport</span> <span>03</span></a>
+      <a href="gifts.html"><span data-i18n="nav.gifts" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Gifts</span> <span>04</span></a>
+      <a href="kudra-landing.html#saved"><span style="color:inherit;font-size:inherit;letter-spacing:inherit;">Favorites</span> <span>♥</span></a>
+    </nav>
+    <div class="mobile-menu-foot"><span data-i18n="mobile.foot">Riga · Latvia · atelier@orlum.lv</span></div>
+  </div>
+
+  <main>
+    <!-- ══ HERO ══ -->
+    <section class="pass-hero">
+      <div class="pass-hero-bg">
+        <img src="images/passport-atelier-coffer.jpg" alt="ORLUM cotton trifold Origin Pass resting beside a smoked-oak collector coffer and braided linen cord under warm tungsten glow" />
+      </div>
+      <div class="container pass-hero-body">
+        <p class="kicker"><span class="kicker-dot" aria-hidden="true"></span>Origin Pass · ERC-721 Provenance</p>
+        <h1 class="hero-title">One Forest. One Sculpture.<br />One Immutable Record.</h1>
+        <p class="hero-sub">
+          Every ORLUM luminaire leaves our Riga atelier paired with a hand-folded cotton rag Origin Pass and a permanent blockchain NFT certificate — uniting tactile Baltic craft with cryptographic proof of 1-of-1 authenticity.
+        </p>
+        <div class="btn-row">
+          <a href="#anatomy" class="btn-gold">Inspect the Trifold</a>
+          <a href="#verify" class="btn-outline-light">Verify a Pass</a>
+        </div>
+      </div>
+      <div class="hero-ribbon">
+        <div class="container hero-ribbon-grid">
+          <div class="ribbon-item">
+            <p class="ribbon-label">Physical Medium</p>
+            <p class="ribbon-val">3-Panel Cotton Rag · Foil &amp; Emboss</p>
+          </div>
+          <div class="ribbon-item">
+            <p class="ribbon-label">Digital Standard</p>
+            <p class="ribbon-val">ERC-721 · 1-of-1 Immutable Token</p>
+          </div>
+          <div class="ribbon-item">
+            <p class="ribbon-label">Origin Traceability</p>
+            <p class="ribbon-val">Exact Latvian Forest GPS · 57.15°N</p>
+          </div>
+          <div class="ribbon-item">
+            <p class="ribbon-label">Collector Access</p>
+            <p class="ribbon-val">Instant QR Scan · No Crypto Needed</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 01: INTERACTIVE TRIFOLD ANATOMY ══ -->
+    <section class="section-light" id="anatomy">
+      <div class="container">
+        <div class="section-head-split reveal-on-scroll">
+          <div>
+            <p class="kicker">01 · Anatomy of the Origin Pass</p>
+            <h2 class="section-title">Three Folds of Tactile Archive.<br />One Permanent Digital Seal.</h2>
+          </div>
+          <p class="body-copy">
+            Printed on archival ivory cotton stock with rounded collector corners, warm champagne-gold foil, and a blind-embossed Riga Atelier seal. Select any fold on the trifold below to inspect what is recorded for every sculpture.
+          </p>
+        </div>
+
+        <div class="anatomy-stage">
+          <div class="anatomy-frame reveal-on-scroll">
+            <img src="images/passport-wood-leather.jpg" alt="Standing 3-panel ORLUM cotton trifold Origin Pass and Blockchain NFT Certificate showing harvest woods, Daugava Mist I lamp, Gauja 57.15°N Latvia map, and ERC-721 gold QR verification" />
+            <div class="anatomy-sheen" aria-hidden="true"></div>
+            <button type="button" class="hotspot-pin hotspot-1 is-active" data-fold="0" aria-label="Inspect Fold 01: Harvest Origin">01</button>
+            <button type="button" class="hotspot-pin hotspot-2" data-fold="1" aria-label="Inspect Fold 02: The 1-of-1 Piece">02</button>
+            <button type="button" class="hotspot-pin hotspot-3" data-fold="2" aria-label="Inspect Fold 03: On-Chain NFT Seal">03</button>
+            <div class="anatomy-caption-bar">
+              <span><strong>DAUGAVA MIST I</strong> · Token #OR-2026-01</span>
+              <span>Cotton Rag Trifold · Embossed Riga Atelier</span>
+            </div>
+          </div>
+
+          <div class="anatomy-inspector reveal-on-scroll">
+            <div class="anatomy-tabs" role="tablist" aria-label="Origin Pass panels">
+              <button type="button" class="anatomy-tab is-active" role="tab" aria-selected="true" data-fold="0">
+                <span class="anatomy-tab-num">FOLD 01</span>
+                <span class="anatomy-tab-title">Harvest</span>
+              </button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-fold="1">
+                <span class="anatomy-tab-num">FOLD 02</span>
+                <span class="anatomy-tab-title">The Piece</span>
+              </button>
+              <button type="button" class="anatomy-tab" role="tab" aria-selected="false" data-fold="2">
+                <span class="anatomy-tab-num">FOLD 03</span>
+                <span class="anatomy-tab-title">NFT Seal</span>
+              </button>
+            </div>
+            <div class="anatomy-detail" id="anatomyDetail" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 02: LUMINAIRE + PASSPORT GALLERY ══ -->
+    <section class="section-stone" id="gallery">
+      <div class="container">
+        <div class="section-head-split reveal-on-scroll">
+          <div>
+            <p class="kicker">02 · Luminaire &amp; Dossier Together</p>
+            <h2 class="section-title">Designed to Stand Beside<br />the Work Itself.</h2>
+          </div>
+          <p class="body-copy">
+            Unlike folded paper manuals tucked away in a drawer, the Origin Pass stands cleanly on a console, credenza, or bookshelf alongside its luminaire — turning provenance into a quiet physical artifact in your interior.
+          </p>
+        </div>
+
+        <div class="pairing-grid">
+          <article class="pairing-card reveal-on-scroll">
+            <div class="pairing-media">
+              <img src="images/passport-interior-table.jpg" alt="ORLUM silver-birch root table lamp glowing on a honed travertine console beside its standing cotton trifold Origin Pass" loading="lazy" />
+              <span class="pairing-tag">In Interior · Nordic Travertine</span>
+            </div>
+            <div class="pairing-body">
+              <p class="pairing-kicker">Sculpture &amp; Provenance in Space</p>
+              <h3 class="pairing-title">Collected in Quiet Architecture</h3>
+              <p class="pairing-text">
+                Paired beside a sculptural birch-root luminaire on honed travertine, the standing trifold catches warm 2400K tungsten light while keeping the forest recovery map and QR seal immediately accessible to guests or curators.
+              </p>
+              <div class="pairing-meta">
+                <span>Roots Table XL · 2400K Edison</span>
+                <span>Token #OR-2026-04</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="pairing-card reveal-on-scroll">
+            <div class="pairing-media">
+              <img src="images/passport-studio-cutout.jpg" alt="Clean gallery studio composition of an ORLUM birch branch wall lamp paired with its standing trifold Origin Pass and embossed leather tag" loading="lazy" />
+              <span class="pairing-tag">Archival Study · Studio Edition</span>
+            </div>
+            <div class="pairing-body">
+              <p class="pairing-kicker">Delivered as a Single Set</p>
+              <h3 class="pairing-title">Pass, Leather Tag &amp; Verified Token</h3>
+              <p class="pairing-text">
+                Every luminaire ships in an ISPM-15 timber crate with its numbered trifold Origin Pass, an embossed dark espresso saddle-leather 1-of-1 tag attached to the cord, and an active ERC-721 provenance link.
+              </p>
+              <div class="pairing-meta">
+                <span>Wall Canopy XL · Belgian Linen</span>
+                <span>Token #OR-2026-07</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 03: WHY BLOCKCHAIN PROVENANCE (DARK) ══ -->
+    <section class="section-dark" id="why">
+      <div class="container">
+        <div class="section-head-split reveal-on-scroll">
+          <div>
+            <p class="kicker">03 · Why Blockchain Verification</p>
+            <h2 class="section-title">Craft Belongs to Nature.<br />Proof Belongs to Permanence.</h2>
+          </div>
+          <p class="body-copy">
+            Paper certificates can fade, be misplaced, or be imitated. Anchoring each luminaire's biography to a public blockchain turns your piece's Latvian origin and Riga craftsmanship into an unalterable collector record that outlives trends and platforms.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-card reveal-on-scroll">
+            <p class="pillar-num">01 · Scarcity</p>
+            <h3 class="pillar-title">Mathematical 1-of-1 Proof</h3>
+            <p class="pillar-desc">
+              No two fallen forest boughs share the same silhouette. Minting a single ERC-721 token per sculpture cryptographically proves that exactly one edition exists in the world — never mass-produced, never silently reissued.
+            </p>
+          </article>
+          <article class="pillar-card reveal-on-scroll">
+            <p class="pillar-num">02 · Archival Integrity</p>
+            <h3 class="pillar-title">Tamper-Proof Collector Record</h3>
+            <p class="pillar-desc">
+              GPS recovery coordinates, 18-month Riga kiln-free curing logs, studio photography, and European electrical makers (Tridonic, Creative-Cables, Tala) are hashed on-chain for insurers, galleries, and future appraisals.
+            </p>
+          </article>
+          <article class="pillar-card reveal-on-scroll">
+            <p class="pillar-num">03 · Continuity</p>
+            <h3 class="pillar-title">Seamless Heirloom Transfer</h3>
+            <p class="pillar-desc">
+              When an ORLUM piece is gifted, moved to a new residence, or acquired by a second collector decades from now, its entire verified lineage transfers cleanly — preserving provenance without lost paper receipts.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 04: HOW WE VERIFY (4-STEP TIMELINE) ══ -->
+    <section class="section-light" id="how">
+      <div class="container">
+        <div class="section-head-split reveal-on-scroll">
+          <div>
+            <p class="kicker">04 · From Forest Floor to On-Chain</p>
+            <h2 class="section-title">How Every Piece Is Verified<br />in Four Quiet Steps.</h2>
+          </div>
+          <p class="body-copy">
+            Blockchain works invisibly in the background like fine Swiss joinery — engineered for certainty, never for complexity. Here is how a storm-felled limb becomes a verified heirloom.
+          </p>
+        </div>
+
+        <div class="chain-track reveal-on-scroll">
+          <article class="chain-step">
+            <span class="chain-node" aria-hidden="true"></span>
+            <p class="chain-tag">Step 01 · Sanctuary</p>
+            <h3 class="chain-title">Forest GPS Logging</h3>
+            <p class="chain-desc">
+              Our foresters log exact latitude, longitude, sanctuary zone, and recovery date the moment a wind-felled bough is salvaged — photographed in situ before leaving the woods.
+            </p>
+          </article>
+          <article class="chain-step">
+            <span class="chain-node" aria-hidden="true"></span>
+            <p class="chain-tag">Step 02 · Riga Studio</p>
+            <h3 class="chain-title">18-Month Craft Ledger</h3>
+            <p class="chain-desc">
+              Across eighteen months of quiet curing, hand-hollowing, beeswax sealing, and CE electrical testing, every craftsman note and component maker is compiled into the archival dossier.
+            </p>
+          </article>
+          <article class="chain-step">
+            <span class="chain-node" aria-hidden="true"></span>
+            <p class="chain-tag">Step 03 · Registry</p>
+            <h3 class="chain-title">ERC-721 On-Chain Mint</h3>
+            <p class="chain-desc">
+              Before crating, the completed dossier is cryptographically anchored as a unique ERC-721 NFT token and bound to the gold QR code printed onto the cotton trifold Origin Pass.
+            </p>
+          </article>
+          <article class="chain-step">
+            <span class="chain-node" aria-hidden="true"></span>
+            <p class="chain-tag">Step 04 · Collector</p>
+            <h3 class="chain-title">Instant Camera Scan</h3>
+            <p class="chain-desc">
+              Point any smartphone camera at the gold QR seal on your Origin Pass to view live authenticity, harvest coordinates, and custody history — or optionally claim self-custody anytime.
+            </p>
+          </article>
+        </div>
+
+        <div class="no-wallet-note reveal-on-scroll">
+          <p>
+            <strong>Zero crypto complexity required.</strong> You never need a cryptocurrency wallet, tokens, or browser extensions to acquire an ORLUM sculpture or verify its Origin Pass. Self-custody wallet transfer is entirely optional for collectors who prefer it.
+          </p>
+          <a href="#verify" class="btn-dark">Try Live Verification</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 05: INTERACTIVE PASS VERIFIER ══ -->
+    <section class="section-stone" id="verify">
+      <div class="container">
+        <div class="section-head-split reveal-on-scroll">
+          <div>
+            <p class="kicker">05 · Live Registry Preview</p>
+            <h2 class="section-title">Experience an Instant<br />Origin Pass Verification.</h2>
+          </div>
+          <p class="body-copy">
+            Test how collectors, interior architects, and insurers inspect an ORLUM luminaire in seconds. Select a Vault token below or enter a serial number to view its verified digital certificate.
+          </p>
+        </div>
+
+        <div class="verify-grid">
+          <div class="verify-form-box reveal-on-scroll">
+            <p class="kicker" style="margin-bottom:10px;">Token Lookup</p>
+            <h3 style="font-weight:300;font-size:1.3rem;margin-bottom:8px;">Enter Origin Pass Serial</h3>
+            <p class="body-copy" style="font-size:0.84rem;">
+              Every trifold pass carries a unique serial printed above its gold QR seal (for example, <strong>#OR-2026-01</strong>).
+            </p>
+            <form class="verify-input-row" id="verifyForm">
+              <input type="text" class="verify-input" id="verifyInput" value="#OR-2026-01" placeholder="#OR-2026-01" aria-label="Origin Pass serial number" />
+              <button type="submit" class="btn-dark">Verify Pass</button>
+            </form>
+            <p class="verify-samples-label">Try a Vault Edition</p>
+            <div class="verify-samples" id="sampleChips">
+              <button type="button" class="sample-chip is-active" data-serial="#OR-2026-01">#OR-2026-01 · Daugava Mist I</button>
+              <button type="button" class="sample-chip" data-serial="#OR-2026-04">#OR-2026-04 · Gauja Roots XL</button>
+              <button type="button" class="sample-chip" data-serial="#OR-2026-07">#OR-2026-07 · Kemeri Wall XL</button>
+            </div>
+          </div>
+
+          <div class="cert-card reveal-on-scroll" id="certCard" aria-live="polite">
+            <div class="cert-top">
+              <span class="cert-status" id="certStatus"><span class="cert-status-dot"></span><span>Verified On-Chain · 1 of 1</span></span>
+              <span class="cert-standard" id="certStandard">ERC-721</span>
+            </div>
+            <div class="cert-main">
+              <img class="cert-thumb" id="certThumb" src="images/branch-ceiling-s-led.jpg" alt="Verified luminaire thumbnail" />
+              <div>
+                <p class="cert-serial" id="certSerial">TOKEN #OR-2026-01 · LOT I / IX</p>
+                <h3 class="cert-name" id="certName">Daugava Mist Hanging Light · I</h3>
+                <p class="cert-edition" id="certEdition">140-Yr Silver Birch &amp; Primeval Ash · 2700K CRI 98</p>
+              </div>
+            </div>
+            <div class="cert-ledger" id="certLedger">
+              <div>
+                <p class="cert-field-k">Harvest Sanctuary</p>
+                <p class="cert-field-v" id="certOrigin">Gauja National Park, Latvia</p>
+              </div>
+              <div>
+                <p class="cert-field-k">Forest Coordinates</p>
+                <p class="cert-field-v" id="certCoords">57.150° N · 24.850° E</p>
+              </div>
+              <div>
+                <p class="cert-field-k">Recovered &amp; Cured</p>
+                <p class="cert-field-v" id="certCured">Nov 2025 · 18 Months (7% Eq.)</p>
+              </div>
+              <div>
+                <p class="cert-field-k">Archival Hash</p>
+                <p class="cert-field-v cert-hash" id="certHash">0x7f4c…8b21 · Anchored</p>
+              </div>
+            </div>
+            <div class="cert-foot">
+              <span class="cert-custody" id="certCustody">Custody: Riga Atelier Vault · Available for Private Hold</span>
+              <a href="piece.html?id=ceiling-s" class="cert-link" id="certLink">Inspect Full Piece →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ SECTION 06: COLLECTOR FAQ ══ -->
+    <section class="section-light" id="faq">
+      <div class="container">
+        <div class="faq-grid">
+          <div class="reveal-on-scroll">
+            <p class="kicker">06 · Collector Questions</p>
+            <h2 class="section-title" style="margin-bottom:18px;">Quiet Technology,<br />Transparent Answers.</h2>
+            <p class="body-copy">
+              Have a bespoke inquiry for a museum, hospitality project, or private collection? Our Riga atelier answers every provenance request directly.
+            </p>
+          </div>
+          <div class="faq-list reveal-on-scroll">
+            <div class="faq-item open">
+              <button type="button" class="faq-trigger" aria-expanded="true">
+                <span>Do I need a cryptocurrency wallet to own an ORLUM piece?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>No. Every luminaire is purchased through standard EUR bank transfer or invoice, and scanning the gold QR code on your cotton Origin Pass opens the verified certificate in any standard mobile browser. If you do use an Ethereum-compatible wallet, you may optionally claim self-custody of the ERC-721 token at any time.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>What if the physical cotton Origin Pass is ever lost or damaged?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>Your luminaire's provenance lives permanently on-chain and in our Riga archival ledger. Verified owners can request a freshly embossed archival cotton replacement pass linked to the exact same ERC-721 token.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>Is my personal name or home address published on the blockchain?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>Never. The public on-chain record stores only the luminaire's artwork biography: forest sanctuary coordinates, curing log, electrical specifications, studio photographs, and edition status. Collector identities remain strictly private under GDPR.</p>
+                </div>
+              </div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span>How does provenance transfer if I gift or pass down a luminaire?</span>
+                <span class="faq-plus" aria-hidden="true"></span>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p>Simply hand over the physical Origin Pass and notify our Riga concierge — or transfer the ERC-721 token directly from your wallet. The piece's full forest-to-studio history moves seamlessly to the new custodian.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══ CLOSING CTA ══ -->
+    <section class="closing-band">
+      <div class="container reveal-on-scroll">
+        <p class="kicker">Winter 2026 Vault</p>
+        <h2 class="closing-title">Every Edition Leaves Riga With Its Pass.</h2>
+        <p class="closing-sub">Explore the nine singular sculptures currently in our Vault, or reserve a tactile material coffer before commissioning.</p>
+        <div class="btn-row">
+          <a href="collections.html" class="btn-dark">View Collections</a>
+          <a href="gifts.html" class="btn-ghost">Sample Coffer &amp; Gifts</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-logo">ORLUM</span>
+      <div class="footer-links">
+        <a href="kudra-landing.html" data-i18n="nav.home">Home</a>
+        <a href="about.html" data-i18n="nav.about">About</a>
+        <a href="collections.html" data-i18n="nav.collections">Collections</a>
+        <a href="passport.html" data-i18n="nav.passport">Passport</a>
+        <a href="gifts.html" data-i18n="nav.gifts">Gifts</a>
+        <a href="#privacy" data-open-doc="privacy" data-i18n="footer.privacy">Privacy</a>
+        <a href="#terms" data-open-doc="terms" data-i18n="footer.terms">Terms</a>
+      </div>
+      <span data-i18n="footer.originShort">Riga · Latvia · © 2026</span>
+    </div>
+  </footer>
+
+  <script src="orqanix-category-pages.js"></script>
+  <script src="orlum-i18n.js"></script>
+  <script src="orlum-motion.js" defer></script>
+  <script>
+    (function () {
+      /* Header scroll state */
+      const header = document.getElementById("siteHeader");
+      const onScroll = () => header && header.classList.toggle("scrolled", window.scrollY > 40);
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* Mobile menu */
+      const burger = document.getElementById("burgerBtn");
+      const closeBtn = document.getElementById("closeMobileBtn");
+      const menu = document.getElementById("mobileMenu");
+      const toggleMenu = (open) => {
+        if (!menu) return;
+        menu.classList.toggle("open", open);
+        menu.setAttribute("aria-hidden", open ? "false" : "true");
+        if (burger) burger.setAttribute("aria-expanded", open ? "true" : "false");
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+      if (burger) burger.addEventListener("click", () => toggleMenu(true));
+      if (closeBtn) closeBtn.addEventListener("click", () => toggleMenu(false));
+
+      /* ── Interactive Trifold Anatomy ── */
+      const FOLDS = [
+        {
+          heading: "Left Fold — Forest Recovery & Sanctuary Origin",
+          copy: "Documents the exact Latvian woodland where the storm-felled limb was discovered, pairing a field photograph of the woods with its harvest timestamp and edition barcode.",
+          specs: [
+            ["Route Stamp", "Gauja → Riga Atelier"],
+            ["Field Archive", "In-situ Latvian woodland photograph"],
+            ["Recovery Rule", "100% wind-felled · zero live felling"],
+            ["Edition Barcode", "Archival lot & studio intake stamp"]
+          ]
+        },
+        {
+          heading: "Center Fold — The 1-of-1 Luminaire Portrait",
+          copy: "Frames the finished sculpture against dark velvet light alongside its title, timber species, beeswax surface treatment, and a concise provenance narrative.",
+          specs: [
+            ["Edition Title", "Daugava Mist I · 1 of 1"],
+            ["Timber & Finish", "Silver birch · raw Baltic beeswax"],
+            ["Curing Standard", "18 months natural Riga vault · 7% eq."],
+            ["Electrical Craft", "2700K CRI 98 · Tridonic & Belgian linen"]
+          ]
+        },
+        {
+          heading: "Right Fold — Exact Gauja Map & On-Chain NFT Seal",
+          copy: "Pinpoints the harvest coordinates on an engraved outline of Latvia (57.15°N) above the unique champagne-gold QR code, ERC-721 token identifier, and blind-embossed Riga Atelier seal.",
+          specs: [
+            ["Map Coordinate Pin", "Gauja National Park · 57.15°N"],
+            ["Blockchain Standard", "ERC-721 Non-Fungible Provenance"],
+            ["Token Reference", "#OR-2026-01 · Scan to Verify"],
+            ["Atelier Mark", "Blind-embossed Riga Atelier wax seal"]
+          ]
+        }
+      ];
+
+      const detailEl = document.getElementById("anatomyDetail");
+      const foldTabs = document.querySelectorAll(".anatomy-tab");
+      const foldPins = document.querySelectorAll(".hotspot-pin");
+
+      function renderFold(idx) {
+        const fold = FOLDS[idx] || FOLDS[0];
+        foldTabs.forEach((t, i) => {
+          const active = i === idx;
+          t.classList.toggle("is-active", active);
+          t.setAttribute("aria-selected", active ? "true" : "false");
+        });
+        foldPins.forEach((p, i) => p.classList.toggle("is-active", i === idx));
+        if (!detailEl) return;
+        detailEl.style.animation = "none";
+        void detailEl.offsetWidth;
+        detailEl.style.animation = "";
+        detailEl.innerHTML =
+          '<h3 class="anatomy-detail-heading">' + fold.heading + "</h3>" +
+          '<p class="anatomy-detail-copy">' + fold.copy + "</p>" +
+          '<ul class="anatomy-specs">' +
+          fold.specs.map(([k, v]) => '<li><span class="sp-k">' + k + '</span><span class="sp-v">' + v + "</span></li>").join("") +
+          "</ul>";
+      }
+
+      foldTabs.forEach((btn) => btn.addEventListener("click", () => renderFold(Number(btn.dataset.fold))));
+      foldPins.forEach((btn) => btn.addEventListener("click", () => renderFold(Number(btn.dataset.fold))));
+      renderFold(0);
+
+      /* ── Live Pass Verification Preview ── */
+      const REGISTRY = {
+        "#OR-2026-01": {
+          serial: "TOKEN #OR-2026-01 · LOT I / IX",
+          name: "Daugava Mist Hanging Light · I",
+          edition: "140-Yr Silver Birch & Primeval Ash · 2700K CRI 98",
+          thumb: "images/branch-ceiling-s-led.jpg",
+          origin: "Gauja & Daugava Valley, Latvia",
+          coords: "57.150° N · 24.850° E",
+          cured: "Nov 2025 · 18 Months (7% Eq.)",
+          hash: "0x7f4c…8b21 · Anchored",
+          custody: "Custody: Riga Atelier Vault · Available for Private Hold",
+          href: "piece.html?id=ceiling-s"
+        },
+        "#OR-2026-04": {
+          serial: "TOKEN #OR-2026-04 · LOT IV / IX",
+          name: "Gauja Sculptural Roots Lamp · XL",
+          edition: "Wind-Felled Silver Birch Roots · 2400K Edison Filament",
+          thumb: "images/branch-table-roots-xl-edison.jpg",
+          origin: "Gauja National Park, Vidzeme",
+          coords: "57.162° N · 24.841° E",
+          cured: "Oct 2025 · 20 Months (6.8% Eq.)",
+          hash: "0x3a91…c40e · Anchored",
+          custody: "Custody: Riga Atelier Vault · Available for Private Hold",
+          href: "piece.html?id=table-xl"
+        },
+        "#OR-2026-07": {
+          serial: "TOKEN #OR-2026-07 · LOT VII / IX",
+          name: "Kemeri Birch Wall Canopy · XL",
+          edition: "Primeval Birch Bough · Belgian Linen Cord · 2400K",
+          thumb: "images/branch-wall-xl-edison.jpg",
+          origin: "Kemeri Bog Margin, Kurzeme",
+          coords: "56.949° N · 23.489° E",
+          cured: "Dec 2025 · 18 Months (7.1% Eq.)",
+          hash: "0x9d12…f07a · Anchored",
+          custody: "Custody: Riga Atelier Vault · Available for Private Hold",
+          href: "piece.html?id=wall-xl"
+        }
+      };
+
+      const verifyForm = document.getElementById("verifyForm");
+      const verifyInput = document.getElementById("verifyInput");
+      const sampleChips = document.querySelectorAll(".sample-chip");
+      const certCard = document.getElementById("certCard");
+      const certStatus = document.getElementById("certStatus");
+      const certThumb = document.getElementById("certThumb");
+      const certSerial = document.getElementById("certSerial");
+      const certName = document.getElementById("certName");
+      const certEdition = document.getElementById("certEdition");
+      const certOrigin = document.getElementById("certOrigin");
+      const certCoords = document.getElementById("certCoords");
+      const certCured = document.getElementById("certCured");
+      const certHash = document.getElementById("certHash");
+      const certCustody = document.getElementById("certCustody");
+      const certLink = document.getElementById("certLink");
+
+      function lookupPass(raw) {
+        const normalized = String(raw || "").trim().toUpperCase();
+        const key = normalized.startsWith("#") ? normalized : "#" + normalized;
+        sampleChips.forEach((c) => c.classList.toggle("is-active", c.dataset.serial === key));
+
+        certCard.classList.add("is-scanning");
+        setTimeout(() => {
+          const item = REGISTRY[key];
+          if (item) {
+            certStatus.classList.remove("is-error");
+            certStatus.innerHTML = '<span class="cert-status-dot"></span><span>Verified On-Chain · 1 of 1</span>';
+            certThumb.src = item.thumb;
+            certThumb.style.visibility = "visible";
+            certSerial.textContent = item.serial;
+            certName.textContent = item.name;
+            certEdition.textContent = item.edition;
+            certOrigin.textContent = item.origin;
+            certCoords.textContent = item.coords;
+            certCured.textContent = item.cured;
+            certHash.textContent = item.hash;
+            certCustody.textContent = item.custody;
+            certLink.href = item.href;
+            certLink.style.display = "";
+          } else {
+            certStatus.classList.add("is-error");
+            certStatus.innerHTML = '<span class="cert-status-dot"></span><span>Token Not Found in Vault Preview</span>';
+            certThumb.style.visibility = "hidden";
+            certSerial.textContent = key || "UNSPECIFIED SERIAL";
+            certName.textContent = "No Matching Origin Pass Found";
+            certEdition.textContent = "Check the token number above your gold QR seal, or try #OR-2026-01, #OR-2026-04, or #OR-2026-07.";
+            certOrigin.textContent = "—";
+            certCoords.textContent = "—";
+            certCured.textContent = "—";
+            certHash.textContent = "Unverified";
+            certCustody.textContent = "Atelier Support: atelier@orlum.lv";
+            certLink.style.display = "none";
+          }
+          certCard.classList.remove("is-scanning");
+        }, 280);
+      }
+
+      if (verifyForm) {
+        verifyForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          lookupPass(verifyInput.value);
+        });
+      }
+      sampleChips.forEach((chip) => {
+        chip.addEventListener("click", () => {
+          verifyInput.value = chip.dataset.serial;
+          lookupPass(chip.dataset.serial);
+        });
+      });
+
+      /* ── FAQ Accordion ── */
+      document.querySelectorAll(".faq-trigger").forEach((trigger) => {
+        trigger.addEventListener("click", () => {
+          const item = trigger.closest(".faq-item");
+          const isOpen = item.classList.contains("open");
+          document.querySelectorAll(".faq-item").forEach((el) => {
+            el.classList.remove("open");
+            const btn = el.querySelector(".faq-trigger");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          });
+          if (!isOpen) {
+            item.classList.add("open");
+            trigger.setAttribute("aria-expanded", "true");
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

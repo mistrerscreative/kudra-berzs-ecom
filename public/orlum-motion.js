@@ -13,6 +13,8 @@
     ".v2-hero-copy",
     ".v2-hero-card",
     ".page-hero-content",
+    ".pass-hero-body",
+    ".ribbon-item",
     ".collections-intro .container",
     ".gifts-hero-grid > *",
     ".dossier-gallery",
@@ -20,6 +22,7 @@
     // Section headers & bars
     ".section-bar",
     ".section-head",
+    ".section-head-split",
     ".edition-head",
     ".story-top",
     ".elements-head",
@@ -41,6 +44,16 @@
     ".faq-item",
     ".v2-piece-row",
     ".related-card",
+    ".anatomy-frame",
+    ".anatomy-inspector",
+    ".pairing-card",
+    ".pillar-card",
+    ".chain-track",
+    ".chain-step",
+    ".no-wallet-note",
+    ".verify-form-box",
+    ".cert-card",
+    ".closing-band .container",
     // Split / narrative / provenance / trade / footer blocks
     ".atmosphere-grid > *",
     ".story-grid > *",
@@ -54,7 +67,7 @@
   ];
 
   const MEDIA_SELECTORS =
-    ".category-card, .portfolio-item, .vault-card, .piece-card, .future-card, .gift-piece-card, .element-card, .diptych-frame, .gallery-stage, .hero-media, .v2-hero-card";
+    ".category-card, .portfolio-item, .vault-card, .piece-card, .future-card, .gift-piece-card, .element-card, .diptych-frame, .gallery-stage, .hero-media, .v2-hero-card, .anatomy-frame, .pairing-card, .cert-card";
 
   const COMBINED_SELECTOR = BLOCK_SELECTORS.join(", ");
   const STAGGER_STEP_MS = 95;
