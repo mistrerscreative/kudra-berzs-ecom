@@ -31,6 +31,7 @@ const EcommerceCheckoutPage = lazy(() => import('./pages/v2/EcommerceCheckoutPag
 const DesignGalleryPage = lazy(() => import('./pages/v2/DesignGalleryPage').then(m => ({ default: m.DesignGalleryPage })))
 const BlogPostPage = lazy(() => import('./pages/v2/BlogPostPage').then(m => ({ default: m.BlogPostPage })))
 const OurStoryPage = lazy(() => import('./pages/v2/OurStoryPage').then(m => ({ default: m.OurStoryPage })))
+const AuctionPage = lazy(() => import('./pages/v2/AuctionPage').then(m => ({ default: m.AuctionPage })))
 
 // Legal pages
 const PrivacyPage = lazy(() => import('./pages/v2/PrivacyPage').then(m => ({ default: m.PrivacyPage })))
@@ -98,6 +99,9 @@ const LanguagesPage = lazy(() =>
 const PagesPage = lazy(() =>
   import('./pages/admin/PagesPage').then((m) => ({ default: m.PagesPage }))
 )
+const AdminAuctionsPage = lazy(() =>
+  import('./pages/admin/AuctionsPage').then((m) => ({ default: m.AuctionsPage }))
+)
 const NotFoundPage = lazy(() =>
   import('./pages/NotFoundPage').then((m) => ({ default: m.NotFoundPage }))
 )
@@ -139,6 +143,10 @@ const router = createBrowserRouter([
     ],
   },
   {
+    path: '/auction',
+    element: wrap(AuctionPage),
+  },
+  {
     path: '/admin/login',
     element: wrap(AdminLoginPage),
   },
@@ -158,6 +166,7 @@ const router = createBrowserRouter([
       { path: 'invoices', element: wrap(InvoicesPage, 'admin') },
       { path: 'viewings', element: wrap(PrivateViewingsPage, 'admin') },
       { path: 'items', element: wrap(ItemsPage, 'admin') },
+      { path: 'auctions', element: wrap(AdminAuctionsPage, 'admin') },
       { path: 'collections', element: wrap(CollectionsPage, 'admin') },
       { path: 'purchases', element: wrap(PurchasesPage, 'admin') },
       { path: 'blog', element: wrap(BlogPage, 'admin') },

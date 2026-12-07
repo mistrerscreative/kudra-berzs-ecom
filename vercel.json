@@ -5,6 +5,9 @@
     },
     "api/catalog.js": {
       "maxDuration": 30
+    },
+    "api/auction.js": {
+      "maxDuration": 15
     }
   },
   "rewrites": [
