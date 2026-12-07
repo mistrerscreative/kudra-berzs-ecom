@@ -149,14 +149,17 @@
     .crumbs {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 6px 10px;
       font-size: 0.65rem;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--ink-subtle);
+      min-width: 0;
     }
+    .crumbs a { white-space: nowrap; flex-shrink: 0; }
     .crumbs a:hover { color: var(--ink); }
-    .crumbs .crumb-current { color: var(--ink); }
+    .crumbs .crumb-current { color: var(--ink); min-width: 0; }
     .lot-pager {
       display: flex;
       align-items: center;
@@ -245,9 +248,13 @@
       text-transform: uppercase;
       color: var(--ink-subtle);
     }
-    .stage-foot-left { display: flex; align-items: center; gap: 10px; }
+    .stage-foot-left { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; }
     .stage-foot-left strong { color: var(--ink); font-weight: 400; }
-    .stage-foot-right { display: flex; align-items: center; gap: 18px; font-variant-numeric: tabular-nums; }
+    .stage-foot-right { display: flex; align-items: center; gap: 16px; font-variant-numeric: tabular-nums; flex-shrink: 0; }
+    @media (hover: none), (max-width: 768px) {
+      .stage-arrow { opacity: 0.9; }
+      .stage-foot { flex-wrap: wrap; gap: 8px 14px; }
+    }
     .expand-link {
       background: none;
       border: none;
