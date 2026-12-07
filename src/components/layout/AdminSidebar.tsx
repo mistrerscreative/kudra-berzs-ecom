@@ -98,28 +98,28 @@ export const AdminSidebar = () => {
 
   return (
     <aside
-      className={`flex h-screen flex-col overflow-hidden border-r border-amber-900/20 bg-gradient-to-b from-amber-950 via-amber-950 to-amber-900 transition-all duration-300 ease-in-out max-md:fixed max-md:inset-y-0 max-md:left-0 max-md:z-40 max-md:shadow-2xl`}
+      className="fixed inset-y-0 left-0 z-40 flex h-[100dvh] flex-col overflow-hidden border-r border-zinc-800 bg-[#0a0a0a] text-white transition-all duration-300 ease-in-out max-md:shadow-2xl"
       style={{ width: sidebarOpen ? 256 : 0 }}
     >
       {/* ── Brand ─────────────────────────────────────────────────── */}
-      <div className="flex h-16 shrink-0 items-center gap-3 overflow-hidden whitespace-nowrap px-6">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-amber-700/40">
-          <svg className="h-4.5 w-4.5 text-amber-300" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+      <div className="flex h-14 shrink-0 items-center gap-3 overflow-hidden whitespace-nowrap px-5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/15 bg-white text-[#0a0a0a]">
+          <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" strokeWidth={1.6} stroke="currentColor">
             <path strokeLinecap="round" strokeLinejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
           </svg>
         </div>
         <div className="flex flex-col">
-          <span className="text-[14px] font-bold tracking-tight text-amber-50">ORLUM</span>
+          <span className="text-[13px] font-semibold tracking-[0.22em] text-white">ORLUM</span>
           <a
             href="/"
-            className="text-[10px] font-medium uppercase tracking-widest text-amber-400/75 hover:text-amber-200"
+            className="text-[10px] font-medium uppercase tracking-widest text-zinc-400 transition-colors hover:text-white"
           >
             Atelier Admin · View Site ↗
           </a>
         </div>
       </div>
 
-      <div className="mx-5 border-t border-amber-800/40" />
+      <div className="mx-4 border-t border-zinc-800" />
 
       {/* ── Navigation with categories ──────────────────────────── */}
       <nav className="mt-2 flex-1 space-y-1 overflow-hidden overflow-y-auto px-3 pb-2">
@@ -128,22 +128,17 @@ export const AdminSidebar = () => {
           <Link
             to="/admin"
             onClick={() => { if (window.innerWidth < 768) setSidebarOpen(false) }}
-            className={`group relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 ${
+            className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
               location.pathname === '/admin'
-                ? 'bg-amber-800/50 text-amber-50 shadow-sm shadow-amber-900/30'
-                : 'text-amber-300/70 hover:bg-amber-800/25 hover:text-amber-100'
+                ? 'bg-white text-[#0a0a0a]'
+                : 'text-zinc-400 hover:bg-white/10 hover:text-white'
             }`}
           >
-            <div
-              className={`absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full transition-all duration-300 ${
-                location.pathname === '/admin' ? 'scale-y-100 bg-amber-400' : 'scale-y-0 bg-transparent'
-              }`}
-            />
             <IconDashboard
-              className={`h-[18px] w-[18px] shrink-0 transition-all duration-200 ${
+              className={`h-[18px] w-[18px] shrink-0 transition-colors ${
                 location.pathname === '/admin'
-                  ? 'text-amber-300'
-                  : 'text-amber-500/60 group-hover:text-amber-300/80'
+                  ? 'text-[#0a0a0a]'
+                  : 'text-zinc-500 group-hover:text-white'
               }`}
             />
             <span className="overflow-hidden whitespace-nowrap">Dashboard</span>
@@ -158,7 +153,7 @@ export const AdminSidebar = () => {
 
           return (
             <div key={category.label} className="pt-3 first:pt-1">
-              <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-widest text-amber-500/50">
+              <p className="mb-1.5 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-zinc-500">
                 {category.label}
               </p>
               {visibleItems.map((item) => {
@@ -168,32 +163,28 @@ export const AdminSidebar = () => {
                     key={item.path}
                     to={item.path}
                     onClick={() => { if (window.innerWidth < 768) setSidebarOpen(false) }}
-                    className={`group relative flex items-center gap-3 rounded-xl px-3 py-2 text-[13px] font-medium transition-all duration-200 ${
+                    className={`group relative flex items-center gap-3 rounded-lg px-3 py-2 text-[13px] font-medium transition-colors duration-150 ${
                       active
-                        ? 'bg-amber-800/50 text-amber-50 shadow-sm shadow-amber-900/30'
-                        : 'text-amber-300/70 hover:bg-amber-800/25 hover:text-amber-100'
+                        ? 'bg-white text-[#0a0a0a]'
+                        : 'text-zinc-400 hover:bg-white/10 hover:text-white'
                     }`}
                   >
-                    <div
-                      className={`absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full transition-all duration-300 ${
-                        active ? 'scale-y-100 bg-amber-400' : 'scale-y-0 bg-transparent'
-                      }`}
-                    />
                     <item.Icon
-                      className={`h-[18px] w-[18px] shrink-0 transition-all duration-200 ${
+                      className={`h-[18px] w-[18px] shrink-0 transition-colors ${
                         active
-                          ? 'text-amber-300'
-                          : 'text-amber-500/60 group-hover:text-amber-300/80'
+                          ? 'text-[#0a0a0a]'
+                          : 'text-zinc-500 group-hover:text-white'
                       }`}
                     />
                     <span className="overflow-hidden whitespace-nowrap flex-1">{item.label}</span>
                     {item.badgeKey && badgeCounts[item.badgeKey] > 0 && (
-                      <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500 px-1.5 text-[10px] font-bold text-white">
+                      <span
+                        className={`flex h-5 min-w-[20px] items-center justify-center rounded-full px-1.5 text-[10px] font-bold ${
+                          active ? 'bg-[#0a0a0a] text-white' : 'bg-white text-[#0a0a0a]'
+                        }`}
+                      >
                         {badgeCounts[item.badgeKey]}
                       </span>
-                    )}
-                    {active && (
-                      <div className="absolute inset-0 -z-10 rounded-xl bg-amber-600/10 blur-sm" />
                     )}
                   </Link>
                 )
@@ -203,7 +194,7 @@ export const AdminSidebar = () => {
         })}
       </nav>
 
-      <div className="mx-5 border-t border-amber-800/40" />
+      <div className="mx-4 border-t border-zinc-800" />
 
       {/* ── User Profile + Logout ─────────────────────────────────── */}
       <div className="overflow-hidden px-3 py-4">
@@ -211,16 +202,16 @@ export const AdminSidebar = () => {
           <Link
             to="/admin/my-account"
             onClick={() => { if (window.innerWidth < 768) setSidebarOpen(false) }}
-            className="mb-3 flex items-center gap-3 rounded-xl bg-amber-800/20 px-3 py-2.5 transition-colors hover:bg-amber-800/35"
+            className="mb-2 flex items-center gap-3 rounded-lg border border-zinc-800 bg-zinc-900/80 px-3 py-2.5 transition-colors hover:border-zinc-700 hover:bg-zinc-900"
           >
-            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-700/50 text-xs font-bold text-amber-200">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-[#0a0a0a]">
               {initials}
             </div>
             <div className="min-w-0 flex-1">
-              <p className="truncate text-[13px] font-medium text-amber-100">
+              <p className="truncate text-[13px] font-medium text-white">
                 {user.name || user.email.split('@')[0]}
               </p>
-              <p className="truncate text-[11px] text-amber-400/50">{user.email}</p>
+              <p className="truncate text-[11px] text-zinc-400">{user.email}</p>
             </div>
           </Link>
         )}
@@ -228,9 +219,9 @@ export const AdminSidebar = () => {
         <button
           type="button"
           onClick={async () => { await logout(); navigate('/admin/login') }}
-          className="group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-[13px] font-medium text-amber-400/60 transition-all duration-200 hover:bg-red-900/20 hover:text-red-300"
+          className="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-[13px] font-medium text-zinc-400 transition-colors hover:bg-white/10 hover:text-white"
         >
-          <IconLogout className="h-[18px] w-[18px] shrink-0 transition-all duration-200 group-hover:text-red-400" />
+          <IconLogout className="h-[18px] w-[18px] shrink-0 text-zinc-500 transition-colors group-hover:text-white" />
           <span className="overflow-hidden whitespace-nowrap">Log out</span>
         </button>
       </div>
