@@ -10,12 +10,22 @@ export function LanguageSelector() {
   const gridRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
+    const path = window.location.pathname
+    // Never block ORLUM /account or /auction flows with a fullscreen popup; sync from orlum_lang silently
+    if (path.startsWith('/account') || path.startsWith('/auction')) {
+      const orlumLang = (localStorage.getItem('orlum_lang') || 'en').toLowerCase()
+      const matched = LANGUAGES.find((l) => l.code === orlumLang)?.code ?? 'en'
+      if (!localStorage.getItem(STORAGE_KEY)) {
+        setLanguage(matched)
+      }
+      return
+    }
     const saved = localStorage.getItem(STORAGE_KEY)
     if (!saved) {
       const timer = setTimeout(() => setVisible(true), 800)
       return () => clearTimeout(timer)
     }
-  }, [])
+  }, [setLanguage])
 
   useEffect(() => {
     if (visible && gridRef.current) {
