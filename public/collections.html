@@ -677,7 +677,7 @@
           const img = p.img || p.image || (Array.isArray(p.images) && p.images[0]) || "images/editorial-hero-canopy.jpg";
           const href = "piece.html?id=" + encodeURIComponent(p.id);
           return (
-            '<article class="piece-card">' +
+            '<article class="piece-card" data-piece-id="' + encodeURIComponent(p.id) + '">' +
               '<a href="' + href + '" class="piece-thumb">' +
                 '<img src="' + img + '" alt="' + (p.name || "ORLUM luminaire") + '" loading="lazy" />' +
                 '<span class="piece-tag">' + (p.cardLot || p.edition || "1 of 1") + '</span>' +

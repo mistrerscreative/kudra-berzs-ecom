@@ -2559,6 +2559,152 @@
         stroke-width: 1.5;
         fill: none;
       }
+
+      /* ── Live Limit Auction Badges on Featured Item Cards & Piece Page ── */
+      .piece-frame, .piece-thumb {
+        position: relative;
+      }
+      .orlum-card-auction-pill {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        z-index: 4;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 11px;
+        background: rgba(14, 12, 10, 0.88);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        border: 1px solid rgba(201, 146, 82, 0.55);
+        color: #f7f3ec;
+        font-size: 0.6rem;
+        font-weight: 500;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+        pointer-events: none;
+      }
+      .orlum-card-auction-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #c99252;
+        box-shadow: 0 0 0 3px rgba(201, 146, 82, 0.28);
+        flex-shrink: 0;
+      }
+      .orlum-card-auction-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-top: 10px;
+        padding-top: 10px;
+        border-top: 1px solid rgba(20, 17, 14, 0.1);
+      }
+      .orlum-card-auction-meta {
+        font-size: 0.62rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #7c6750;
+        font-variant-numeric: tabular-nums;
+      }
+      .orlum-card-auction-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 11px;
+        background: #14110e;
+        color: #f7f3ec !important;
+        font-size: 0.6rem;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background 0.2s ease, color 0.2s ease;
+        white-space: nowrap;
+      }
+      .orlum-card-auction-cta:hover {
+        background: #c99252;
+        color: #14110e !important;
+      }
+      .orlum-piece-auction-box {
+        margin: 18px 0 20px;
+        padding: 18px 20px;
+        background: #14110e;
+        color: #f7f3ec;
+        border: 1px solid rgba(201, 146, 82, 0.42);
+      }
+      .orlum-piece-auction-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .orlum-piece-auction-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 0.62rem;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: #c99252;
+      }
+      .orlum-piece-auction-clock {
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.14em;
+        font-variant-numeric: tabular-nums;
+        color: #ffffff;
+        padding: 4px 10px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+      }
+      .orlum-piece-auction-price-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 10px;
+      }
+      .orlum-piece-auction-label {
+        font-size: 0.64rem;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: rgba(247, 243, 236, 0.68);
+      }
+      .orlum-piece-auction-val {
+        font-size: 1.4rem;
+        font-weight: 300;
+        letter-spacing: 0.04em;
+        font-variant-numeric: tabular-nums;
+        color: #ffffff;
+      }
+      .orlum-piece-auction-rules {
+        font-size: 0.72rem;
+        color: rgba(247, 243, 236, 0.72);
+        margin: 0 0 14px;
+        line-height: 1.5;
+      }
+      .orlum-piece-auction-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        padding: 13px 18px;
+        background: #c99252;
+        color: #14110e !important;
+        font-size: 0.68rem;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: background 0.2s ease;
+      }
+      .orlum-piece-auction-btn:hover {
+        background: #dba769;
+      }
       .orlum-mobile-langs {
         display: flex;
         flex-wrap: nowrap;
@@ -3082,10 +3228,208 @@
     }
   });
 
+  async function initAuctionCardBadges() {
+    const hasCards = Boolean(document.querySelector("#vaultGrid, #grid, .piece-card"));
+    const isPiecePage = Boolean(document.getElementById("piecePrice") && document.querySelector(".dossier-aside"));
+    if (!hasCards && !isPiecePage) return;
+
+    let auction = null;
+    try {
+      const resp = await fetch("/api/auction?t=" + Date.now());
+      if (resp.ok) {
+        const payload = await resp.json();
+        if (payload && payload.source === "supabase") {
+          auction = payload.auction;
+        } else if (payload && payload.auction) {
+          auction = payload.auction;
+        }
+      }
+    } catch {}
+
+    try {
+      const rawOverride = localStorage.getItem("orlum_limit_auction_override_v1");
+      if (rawOverride) {
+        const localAuction = JSON.parse(rawOverride);
+        if (localAuction && typeof localAuction.show_on_homepage === "boolean") {
+          auction = localAuction.show_on_homepage ? localAuction : null;
+        }
+      }
+    } catch {}
+
+    if (auction === null) {
+      const hadExplicitHide = (() => {
+        try {
+          const o = JSON.parse(localStorage.getItem("orlum_limit_auction_override_v1") || "null");
+          return o && o.show_on_homepage === false;
+        } catch {
+          return false;
+        }
+      })();
+      if (hadExplicitHide) return;
+
+      const now = new Date();
+      const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 18, 0, 0));
+      auction = {
+        piece_id: "ceiling-xl",
+        piece_name: "Vidzeme Canopy Hanging Light · III",
+        title: "Winter 2026 Limit Auction · Lot III",
+        status: "live",
+        starts_at: new Date(now.getTime() - 3600000).toISOString(),
+        ends_at: new Date(dayStart.getTime() + 5 * 86400000).toISOString(),
+        starting_bid_cents: 380000,
+        current_bid_cents: 0,
+        bid_count: 0,
+        min_increment_cents: 20000,
+        max_bids_per_bidder: 5
+      };
+    }
+
+    if (!auction || auction.status === "draft" || !auction.piece_id) return;
+
+    const fmtEur = (cents) => "€" + Math.round((cents || 0) / 100).toLocaleString("en-IE");
+    const pad2 = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+
+    function computeClockText() {
+      const nowMs = Date.now();
+      const startMs = auction.starts_at ? new Date(auction.starts_at).getTime() : 0;
+      const endMs = auction.ends_at ? new Date(auction.ends_at).getTime() : 0;
+      if (auction.status === "ended" || (endMs && nowMs >= endMs)) {
+        return { label: "AUCTION ENDED", clock: "00D 00H 00M 00S", ended: true };
+      }
+      const upcoming = auction.status === "scheduled" || (startMs && nowMs < startMs);
+      const diff = Math.max(0, (upcoming ? startMs : endMs) - nowMs);
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      return {
+        label: upcoming ? "STARTS IN" : "LIVE AUCTION",
+        clock: pad2(d) + "D " + pad2(h) + "H " + pad2(m) + "M " + pad2(s) + "S",
+        ended: false
+      };
+    }
+
+    const hasBids = (auction.current_bid_cents || 0) > 0;
+    const displayPrice = fmtEur(hasBids ? auction.current_bid_cents : auction.starting_bid_cents);
+    const priceLabel = hasBids ? "Current Bid" : "Starting Bid";
+    const bidCountText =
+      (auction.bid_count || 0) === 1
+        ? "1 bid"
+        : (auction.bid_count || 0) > 1
+          ? auction.bid_count + " bids"
+          : "No bids yet";
+
+    function enhanceMatchingCards() {
+      const cards = document.querySelectorAll('.piece-card[data-piece-id]');
+      cards.forEach((card) => {
+        const pid = decodeURIComponent(card.getAttribute("data-piece-id") || "");
+        if (pid !== auction.piece_id) return;
+
+        // 1. Live countdown pill on the card photo
+        const frame = card.querySelector(".piece-frame, .piece-thumb");
+        if (frame && !frame.querySelector(".orlum-card-auction-pill")) {
+          const pill = document.createElement("span");
+          pill.className = "orlum-card-auction-pill";
+          pill.innerHTML =
+            '<span class="orlum-card-auction-dot" aria-hidden="true"></span>' +
+            '<span data-orlum-auction-clock>LIVE AUCTION</span>';
+          frame.appendChild(pill);
+        }
+
+        // 2. Show public current last price right on the card
+        const priceEl = card.querySelector(".piece-price");
+        if (priceEl && !priceEl.dataset.auctionPriceApplied) {
+          priceEl.textContent = (hasBids ? "Bid " : "Start ") + displayPrice;
+          priceEl.title = priceLabel + ": " + displayPrice;
+          priceEl.dataset.auctionPriceApplied = "true";
+        }
+
+        // 3. Direct Enter Limit Auction bar below card metadata
+        if (!card.querySelector(".orlum-card-auction-bar")) {
+          const bar = document.createElement("div");
+          bar.className = "orlum-card-auction-bar";
+          bar.innerHTML =
+            '<span class="orlum-card-auction-meta">' + priceLabel + " · " + bidCountText + "</span>" +
+            '<a href="/auction" class="orlum-card-auction-cta">Bid Now →</a>';
+          const link = bar.querySelector("a");
+          if (link) {
+            link.addEventListener("click", (e) => e.stopPropagation());
+          }
+          const metaHost = card.querySelector(".piece-meta") || card;
+          if (metaHost === card || metaHost.tagName === "P") {
+            card.appendChild(bar);
+          } else {
+            metaHost.appendChild(bar);
+          }
+        }
+      });
+    }
+
+    function enhancePieceDetailPage() {
+      if (!isPiecePage) return;
+      const params = new URLSearchParams(window.location.search);
+      const currentId = params.get("id") || "wall-s";
+      if (currentId !== auction.piece_id) return;
+
+      const aside = document.querySelector(".dossier-aside");
+      if (!aside || aside.querySelector(".orlum-piece-auction-box")) return;
+
+      const box = document.createElement("div");
+      box.className = "orlum-piece-auction-box";
+      box.innerHTML =
+        '<div class="orlum-piece-auction-top">' +
+          '<span class="orlum-piece-auction-kicker"><span class="orlum-card-auction-dot"></span>Limit Auction Active</span>' +
+          '<span class="orlum-piece-auction-clock" data-orlum-piece-clock>--</span>' +
+        "</div>" +
+        '<div class="orlum-piece-auction-price-row">' +
+          '<span class="orlum-piece-auction-label">' + priceLabel + " (" + bidCountText + ")</span>" +
+          '<span class="orlum-piece-auction-val">' + displayPrice + "</span>" +
+        "</div>" +
+        '<p class="orlum-piece-auction-rules">' +
+          "Public current last price · Min step +" + fmtEur(auction.min_increment_cents || 20000) +
+          " · Max " + (auction.max_bids_per_bidder || 5) + " bids / account · Registered collectors only." +
+        "</p>" +
+        '<a href="/auction" class="orlum-piece-auction-btn">Enter Limit Auction &amp; Place Bid →</a>';
+
+      const acquireBtn = aside.querySelector(".btn-acquire");
+      if (acquireBtn && acquireBtn.parentNode) {
+        acquireBtn.parentNode.insertBefore(box, acquireBtn);
+      } else {
+        aside.appendChild(box);
+      }
+    }
+
+    function updateClocks() {
+      const state = computeClockText();
+      document.querySelectorAll("[data-orlum-auction-clock]").forEach((el) => {
+        el.textContent = state.ended ? state.label : state.label + " · " + state.clock;
+      });
+      document.querySelectorAll("[data-orlum-piece-clock]").forEach((el) => {
+        el.textContent = state.ended ? "ENDED" : state.clock;
+      });
+    }
+
+    enhanceMatchingCards();
+    enhancePieceDetailPage();
+    updateClocks();
+    setInterval(updateClocks, 1000);
+
+    // Re-attach whenever Vault or Collections grid re-renders (filter/lang/wishlist)
+    const gridTargets = document.querySelectorAll("#vaultGrid, #grid");
+    gridTargets.forEach((target) => {
+      const obs = new MutationObserver(() => {
+        enhanceMatchingCards();
+        updateClocks();
+      });
+      obs.observe(target, { childList: true });
+    });
+  }
+
   function init() {
     injectStyles();
     applyTranslations();
     mountSwitchers();
+    initAuctionCardBadges();
   }
 
   window.ORLUM_I18N = {
