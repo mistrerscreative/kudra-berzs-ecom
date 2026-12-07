@@ -540,7 +540,7 @@ function GenerateModal({ invoice, onClose }: GenerateModalProps) {
 
 interface InvoiceFormModalProps {
   initial?: Invoice
-  onSave: (inv: Invoice) => void
+  onSave: (inv: Invoice) => Promise<void> | void
   onClose: () => void
   companySettings?: CompanySettings | null
   existingInvoices: Invoice[]
@@ -639,6 +639,8 @@ function InvoiceFormModal({ initial, onSave, onClose, companySettings, existingI
     initial?.items.length ? initial.items : [newLineItem()]
   )
   const [errors, setErrors] = useState<Record<string, string>>({})
+  const [saving, setSaving] = useState(false)
+  const [submitError, setSubmitError] = useState<string | null>(null)
 
   const set = (key: string) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm((p) => ({ ...p, [key]: e.target.value }))
@@ -656,8 +658,10 @@ function InvoiceFormModal({ initial, onSave, onClose, companySettings, existingI
   const vatAmount = Math.round(subtotal * form.vat_percent / 100)
   const total = subtotal + vatAmount
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
+    if (saving) return
+    setSubmitError(null)
     const errs: Record<string, string> = {}
     if (!form.client_name.trim()) errs.client_name = 'Required'
     if (!form.invoice_number.trim()) errs.invoice_number = 'Required'
@@ -667,7 +671,7 @@ function InvoiceFormModal({ initial, onSave, onClose, companySettings, existingI
       id: initial?.id ?? `inv-${Date.now()}`,
       invoice_number: form.invoice_number.trim(),
       client_id: clientId || null,
-      linked_type: linkedType || null,
+      linked_type: linkedId ? (linkedType || null) : null,
       linked_id: linkedId || null,
       client_name: form.client_name.trim(),
       client_email: form.client_email.trim(),
@@ -687,7 +691,15 @@ function InvoiceFormModal({ initial, onSave, onClose, companySettings, existingI
       lang: form.lang as InvoiceLang,
       created_at: initial?.created_at ?? new Date().toISOString(),
     }
-    onSave(inv)
+    setSaving(true)
+    try {
+      await onSave(inv)
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : (typeof err === 'object' && err && 'message' in err ? String((err as { message: unknown }).message) : 'Failed to save invoice')
+      setSubmitError(msg)
+    } finally {
+      setSaving(false)
+    }
   }
 
   const fc = (key: string) => `w-full rounded-xl border bg-white px-4 py-2.5 text-sm focus:outline-none focus:ring-2 transition-colors ${errors[key] ? 'border-red-400 focus:ring-red-400' : 'border-stone-200 focus:border-amber-500 focus:ring-amber-200'}`
@@ -915,10 +927,16 @@ function InvoiceFormModal({ initial, onSave, onClose, companySettings, existingI
             </div>
           </div>
 
+          {submitError && (
+            <div className="mx-6 mb-3 rounded-xl border border-stone-300 bg-stone-50 px-4 py-2.5 text-xs text-stone-800">
+              {submitError}
+            </div>
+          )}
+
           <div className="flex justify-end gap-2 border-t border-stone-200 px-6 py-4 shrink-0">
-            <button type="button" onClick={onClose} className="rounded-xl border border-stone-200 bg-white text-stone-600 font-medium hover:bg-stone-50 transition-colors px-4 py-2 text-sm">Cancel</button>
-            <button type="submit" className="rounded-xl bg-amber-600 text-white font-semibold hover:bg-amber-700 transition-all shadow-sm hover:shadow-md px-4 py-2 text-sm">
-              {editing ? 'Save Changes' : 'Create Invoice'}
+            <button type="button" onClick={onClose} disabled={saving} className="rounded-xl border border-stone-200 bg-white text-stone-600 font-medium hover:bg-stone-50 transition-colors px-4 py-2 text-sm disabled:opacity-50">Cancel</button>
+            <button type="submit" disabled={saving} className="rounded-xl bg-amber-600 text-white font-semibold hover:bg-amber-700 transition-all shadow-sm hover:shadow-md px-4 py-2 text-sm disabled:opacity-50">
+              {saving ? 'Saving…' : editing ? 'Save Changes' : 'Create Invoice'}
             </button>
           </div>
         </form>
@@ -1193,7 +1211,7 @@ export function InvoicesPage() {
             } catch (err) {
               showToast('Failed to create invoice', 'error')
               console.error(err)
-              return
+              throw err
             }
             setShowAdd(false)
             showToast('Invoice created', 'success')
@@ -1217,7 +1235,7 @@ export function InvoicesPage() {
             } catch (err) {
               showToast('Failed to update invoice', 'error')
               console.error(err)
-              return
+              throw err
             }
             setEditInvoice(null)
             showToast('Invoice updated', 'success')
