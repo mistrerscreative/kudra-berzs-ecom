@@ -1,4 +1,7 @@
 import { db, supabase } from './supabaseClient'
+import { createClient, findClientByEmail, updateClient } from './clients.service'
+import { createOrder, generateOrderNumber } from './orders.service'
+import type { Order } from '../types/Order.types'
 import type {
   Auction,
   AuctionBid,
@@ -354,6 +357,146 @@ export async function updateBidStatus(bidId: string, auctionId: string, status: 
 
 export function formatEurFromCents(cents: number): string {
   return `€${Math.round(cents / 100).toLocaleString('en-IE')}`
+}
+
+export interface ConvertedAuctionOrderRef {
+  orderId: string
+  orderNumber: string
+}
+
+export async function findConvertedOrdersForAuction(
+  auctionId: string,
+): Promise<Record<string, ConvertedAuctionOrderRef>> {
+  const result: Record<string, ConvertedAuctionOrderRef> = {}
+  try {
+    const { data, error } = await db()
+      .from('orders')
+      .select('id, order_number, special_requests')
+      .eq('utm_source', 'limit_auction')
+      .eq('utm_campaign', auctionId)
+
+    if (!error && Array.isArray(data)) {
+      for (const row of data as { id: string; order_number: string; special_requests: string | null }[]) {
+        const match = row.special_requests?.match(/Bid ID:\s*([^\s·]+)/)
+        if (match?.[1]) {
+          result[match[1]] = { orderId: row.id, orderNumber: row.order_number }
+        }
+      }
+    }
+  } catch {
+    // non-fatal if orders query is unavailable
+  }
+  return result
+}
+
+export async function convertWinningBidToOrder(
+  auction: Auction,
+  bid: AuctionBid,
+  options: { endAuction?: boolean } = {},
+): Promise<Order> {
+  // 1. Guard against duplicate conversion of the same bid
+  const existingMap = await findConvertedOrdersForAuction(auction.id)
+  const existingRef = existingMap[bid.id]
+  if (existingRef) {
+    const { data: existingOrder, error: existingErr } = await db()
+      .from('orders')
+      .select('*')
+      .eq('id', existingRef.orderId)
+      .single()
+    if (!existingErr && existingOrder) return existingOrder as Order
+  }
+
+  // 2. Find or create the winning collector's client record (linked to user_id so it appears in /account -> My Orders)
+  let clientId: string | null = null
+  if (bid.user_id) {
+    const { data: byUser } = await db()
+      .from('clients')
+      .select('id, status')
+      .eq('user_id', bid.user_id)
+      .limit(1)
+      .maybeSingle()
+    if (byUser?.id) {
+      clientId = byUser.id as string
+      if (byUser.status === 'lead') {
+        await updateClient(clientId, { status: 'client' }).catch(() => {})
+      }
+    }
+  }
+
+  if (!clientId) {
+    const byEmail = await findClientByEmail(bid.bidder_email)
+    if (byEmail) {
+      clientId = byEmail.id
+      const patch: Partial<{ user_id: string; status: 'client' }> = {}
+      if (!byEmail.user_id && bid.user_id) patch.user_id = bid.user_id
+      if (byEmail.status === 'lead') patch.status = 'client'
+      if (Object.keys(patch).length > 0) {
+        await updateClient(clientId, patch).catch(() => {})
+      }
+    } else {
+      const createdClient = await createClient({
+        full_name: bid.bidder_name.trim() || bid.bidder_email.split('@')[0],
+        phone: '',
+        email: bid.bidder_email.trim().toLowerCase(),
+        city: '',
+        country: '',
+        street: '',
+        postal_code: '',
+        user_id: bid.user_id || null,
+        preferred_contact: 'email',
+        source: 'other',
+        status: 'client',
+        notes: `Winning collector from Limit Auction "${auction.title}" (${bid.collector_code})`,
+      })
+      clientId = createdClient.id
+    }
+  }
+
+  // 3. Create the Admin Order with winning bid amount and piece metadata
+  const orderNumber = await generateOrderNumber()
+  const quotedPriceEur = Math.round(bid.amount_cents / 100)
+  const imageUrl = auction.piece_image
+    ? auction.piece_image.startsWith('/') || auction.piece_image.startsWith('http')
+      ? auction.piece_image
+      : `/${auction.piece_image}`
+    : null
+
+  const order = await createOrder({
+    order_number: orderNumber,
+    client_id: clientId,
+    status: 'order_confirmed',
+    wood: auction.piece_name,
+    style: 'Limit Auction (1 of 1)',
+    color: auction.piece_serial || auction.piece_id,
+    hardware: auction.piece_dimensions || 'Sculptural Luminaire',
+    decoration: 'Origin Pass + Leather-Belted Smoked-Oak Crate',
+    special_requests: `Converted from Limit Auction "${auction.title}" · Winning bid ${formatEurFromCents(bid.amount_cents)} by ${bid.bidder_name} (${bid.collector_code}) · Bid ID: ${bid.id}`,
+    design_image_url: imageUrl,
+    quoted_price: quotedPriceEur,
+    delivery_price: null,
+    vat_percent: 21,
+    utm_source: 'limit_auction',
+    utm_medium: 'auction_bid',
+    utm_campaign: auction.id,
+  })
+
+  // 4. Optionally close the auction & hide the live homepage banner
+  if (options.endAuction) {
+    try {
+      await db()
+        .from('auctions')
+        .update({ status: 'ended', show_on_homepage: false })
+        .eq('id', auction.id)
+    } catch {
+      // fall through to local override
+    }
+    const local = readLocalAuction()
+    if (local && local.id === auction.id) {
+      saveLocalAuction({ ...local, status: 'ended', show_on_homepage: false })
+    }
+  }
+
+  return order
 }
 
 function readAllLocalBids(): AuctionBid[] {

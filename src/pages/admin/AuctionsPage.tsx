@@ -1,7 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { useAdminAuctions, useCountdown } from '../../hooks/useAuction'
-import { formatEurFromCents, saveAuction, updateBidStatus } from '../../services/auction.service'
-import type { AuctionStatus } from '../../types/Auction.types'
+import {
+  convertWinningBidToOrder,
+  findConvertedOrdersForAuction,
+  formatEurFromCents,
+  saveAuction,
+  updateBidStatus,
+  type ConvertedAuctionOrderRef,
+} from '../../services/auction.service'
+import type { AuctionBid, AuctionStatus } from '../../types/Auction.types'
 
 function toLocalDateTimeValue(iso: string): string {
   const d = new Date(iso)
@@ -34,6 +42,14 @@ export const AuctionsPage = () => {
   const [rulesText, setRulesText] = useState('')
   const [saving, setSaving] = useState(false)
   const [feedback, setFeedback] = useState<string | null>(null)
+  const [convertedOrders, setConvertedOrders] = useState<Record<string, ConvertedAuctionOrderRef>>({})
+  const [convertingBidId, setConvertingBidId] = useState<string | null>(null)
+  const [endAuctionOnConvert, setEndAuctionOnConvert] = useState(true)
+  const [orderNotice, setOrderNotice] = useState<{
+    type: 'ok' | 'err'
+    text: string
+    orderRef?: ConvertedAuctionOrderRef
+  } | null>(null)
 
   useEffect(() => {
     if (!activeAuction) return
@@ -51,7 +67,42 @@ export const AuctionsPage = () => {
     setMaxTotalBids(activeAuction.max_total_bids !== null ? String(activeAuction.max_total_bids) : '')
     setAntiSnipeMinutes(String(activeAuction.anti_snipe_minutes))
     setRulesText(activeAuction.rules_text)
+    findConvertedOrdersForAuction(activeAuction.id)
+      .then(setConvertedOrders)
+      .catch(() => setConvertedOrders({}))
   }, [activeAuction])
+
+  const highestAcceptedBid = useMemo(() => {
+    const accepted = bids.filter((b) => b.status === 'accepted')
+    if (accepted.length === 0) return null
+    return accepted.reduce((best, cur) => (cur.amount_cents > best.amount_cents ? cur : best), accepted[0])
+  }, [bids])
+
+  const handleConvertBid = async (bid: AuctionBid) => {
+    if (!activeAuction) return
+    setConvertingBidId(bid.id)
+    setOrderNotice(null)
+    try {
+      const order = await convertWinningBidToOrder(activeAuction, bid, {
+        endAuction: endAuctionOnConvert,
+      })
+      const ref: ConvertedAuctionOrderRef = { orderId: order.id, orderNumber: order.order_number }
+      setConvertedOrders((prev) => ({ ...prev, [bid.id]: ref }))
+      await refresh()
+      setOrderNotice({
+        type: 'ok',
+        text: `Converted ${bid.bidder_name}'s winning bid (${formatEurFromCents(bid.amount_cents)}) into Order ${order.order_number}.`,
+        orderRef: ref,
+      })
+    } catch (err) {
+      setOrderNotice({
+        type: 'err',
+        text: err instanceof Error ? err.message : 'Could not convert winning bid into an Admin Order.',
+      })
+    } finally {
+      setConvertingBidId(null)
+    }
+  }
 
   const selectedPiece = useMemo(
     () => pieces.find((p) => p.id === pieceId) ?? null,
@@ -129,6 +180,26 @@ export const AuctionsPage = () => {
       {fromFallback && (
         <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs text-amber-900">
           Preview mode: apply <code className="font-mono font-semibold">supabase/migrations/043_limit_auctions.sql</code> in your Supabase SQL editor to persist live Limit Auction settings and registered collector bids across all visitors.
+        </div>
+      )}
+
+      {orderNotice && (
+        <div
+          className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border px-4 py-3 text-sm ${
+            orderNotice.type === 'ok'
+              ? 'border-emerald-200 bg-emerald-50 text-emerald-800'
+              : 'border-red-200 bg-red-50 text-red-700'
+          }`}
+        >
+          <span>{orderNotice.text}</span>
+          {orderNotice.orderRef && (
+            <Link
+              to={`/admin/orders/${orderNotice.orderRef.orderId}`}
+              className="rounded-lg bg-emerald-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-emerald-800"
+            >
+              Open Order {orderNotice.orderRef.orderNumber} →
+            </Link>
+          )}
         </div>
       )}
 
@@ -331,6 +402,60 @@ export const AuctionsPage = () => {
               </div>
             </div>
 
+            {highestAcceptedBid && (
+              <div className="rounded-2xl border border-amber-300 bg-amber-50/70 p-5 shadow-sm space-y-3">
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-amber-800">
+                      Current Winning Bid
+                    </p>
+                    <p className="mt-1 text-base font-semibold text-stone-900">
+                      {highestAcceptedBid.bidder_name}{' '}
+                      <span className="text-xs font-normal text-stone-500">({highestAcceptedBid.collector_code})</span>
+                    </p>
+                    <p className="text-xs text-stone-600">{highestAcceptedBid.bidder_email}</p>
+                  </div>
+                  <p className="text-xl font-bold tabular-nums text-stone-900">
+                    {formatEurFromCents(highestAcceptedBid.amount_cents)}
+                  </p>
+                </div>
+
+                {convertedOrders[highestAcceptedBid.id] ? (
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs text-emerald-800">
+                    <span>Converted to Admin Order <strong>{convertedOrders[highestAcceptedBid.id].orderNumber}</strong></span>
+                    <Link
+                      to={`/admin/orders/${convertedOrders[highestAcceptedBid.id].orderId}`}
+                      className="font-semibold underline underline-offset-2 hover:text-emerald-950"
+                    >
+                      Open Order →
+                    </Link>
+                  </div>
+                ) : (
+                  <div className="space-y-3 pt-1">
+                    <label className="flex items-center gap-2 text-xs text-stone-700 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={endAuctionOnConvert}
+                        onChange={(e) => setEndAuctionOnConvert(e.target.checked)}
+                        className="h-4 w-4 accent-amber-700"
+                      />
+                      Also mark auction as Ended &amp; hide homepage banner
+                    </label>
+                    <button
+                      type="button"
+                      disabled={convertingBidId === highestAcceptedBid.id}
+                      onClick={() => handleConvertBid(highestAcceptedBid)}
+                      className="w-full rounded-xl bg-amber-700 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:bg-amber-800 disabled:opacity-50"
+                    >
+                      {convertingBidId === highestAcceptedBid.id
+                        ? 'Creating Admin Order…'
+                        : 'Convert Winning Bid to Admin Order'}
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
             <div className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
               <div className="mb-3 flex items-center justify-between border-b border-stone-100 pb-3">
                 <h2 className="text-sm font-semibold text-stone-900">Collector Bids Ledger</h2>
@@ -343,35 +468,55 @@ export const AuctionsPage = () => {
                 </p>
               ) : (
                 <div className="divide-y divide-stone-100">
-                  {bids.map((b) => (
-                    <div key={b.id} className="flex items-center justify-between gap-3 py-3">
-                      <div className="min-w-0">
-                        <p className="truncate text-sm font-medium text-stone-900">
-                          {b.bidder_name} <span className="text-xs font-normal text-stone-400">({b.collector_code})</span>
-                        </p>
-                        <p className="truncate text-xs text-stone-500">{b.bidder_email}</p>
+                  {bids.map((b) => {
+                    const orderRef = convertedOrders[b.id]
+                    return (
+                      <div key={b.id} className="flex flex-wrap items-center justify-between gap-3 py-3">
+                        <div className="min-w-0">
+                          <p className="truncate text-sm font-medium text-stone-900">
+                            {b.bidder_name} <span className="text-xs font-normal text-stone-400">({b.collector_code})</span>
+                          </p>
+                          <p className="truncate text-xs text-stone-500">{b.bidder_email}</p>
+                        </div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-sm font-semibold tabular-nums text-stone-900">
+                            {formatEurFromCents(b.amount_cents)}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={async () => {
+                              await updateBidStatus(b.id, b.auction_id, b.status === 'accepted' ? 'rejected' : 'accepted')
+                              await refresh()
+                            }}
+                            className={`rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${
+                              b.status === 'accepted'
+                                ? 'bg-emerald-100 text-emerald-800 hover:bg-red-100 hover:text-red-700'
+                                : 'bg-red-100 text-red-700 hover:bg-emerald-100 hover:text-emerald-800'
+                            }`}
+                          >
+                            {b.status === 'accepted' ? 'Accepted' : 'Rejected'}
+                          </button>
+                          {orderRef ? (
+                            <Link
+                              to={`/admin/orders/${orderRef.orderId}`}
+                              className="rounded-md bg-stone-900 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-white hover:bg-stone-700"
+                            >
+                              {orderRef.orderNumber} →
+                            </Link>
+                          ) : b.status === 'accepted' ? (
+                            <button
+                              type="button"
+                              disabled={convertingBidId === b.id}
+                              onClick={() => handleConvertBid(b)}
+                              className="rounded-md border border-amber-300 bg-amber-50 px-2 py-1 text-[10px] font-semibold uppercase tracking-wider text-amber-800 hover:bg-amber-100 disabled:opacity-50"
+                            >
+                              {convertingBidId === b.id ? 'Creating…' : 'To Order'}
+                            </button>
+                          ) : null}
+                        </div>
                       </div>
-                      <div className="flex items-center gap-2">
-                        <span className="text-sm font-semibold tabular-nums text-stone-900">
-                          {formatEurFromCents(b.amount_cents)}
-                        </span>
-                        <button
-                          type="button"
-                          onClick={async () => {
-                            await updateBidStatus(b.id, b.auction_id, b.status === 'accepted' ? 'rejected' : 'accepted')
-                            await refresh()
-                          }}
-                          className={`rounded-md px-2 py-1 text-[10px] font-semibold uppercase tracking-wider ${
-                            b.status === 'accepted'
-                              ? 'bg-emerald-100 text-emerald-800 hover:bg-red-100 hover:text-red-700'
-                              : 'bg-red-100 text-red-700 hover:bg-emerald-100 hover:text-emerald-800'
-                          }`}
-                        >
-                          {b.status === 'accepted' ? 'Accepted' : 'Rejected'}
-                        </button>
-                      </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
               )}
             </div>
