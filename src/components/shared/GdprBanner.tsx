@@ -8,6 +8,7 @@ export function GdprBanner() {
   const [visible, setVisible] = useState(false)
 
   useEffect(() => {
+    if (window.location.pathname.startsWith('/admin')) return
     const consent = localStorage.getItem(STORAGE_KEY)
     if (!consent) {
       const timer = setTimeout(() => setVisible(true), 1500)
