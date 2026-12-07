@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gifts &amp; Sample Coffer — ORLUM · Riga Atelier</title>
+  <title>Gift Packaging &amp; Brass Engraving — ORLUM · Riga Atelier</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet" />
@@ -12,7 +12,7 @@
     :root {
       --bg-light: #fbf9f6;
       --bg-stone: #f3efe8;
-      --bg-dark: #000000;
+      --bg-dark: #110e0b;
       --ink-dark: #14110e;
       --ink-muted: #5a5248;
       --ink-subtle: #8b8175;
@@ -22,7 +22,7 @@
       --line-dark: rgba(247, 243, 236, 0.13);
       --font: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
       --ease: cubic-bezier(0.22, 1, 0.36, 1);
-      --container: 1280px;
+      --container: 1200px;
     }
 
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -87,7 +87,7 @@
       transition: background 0.25s var(--ease), color 0.25s var(--ease);
     }
     .header-cta:hover { background: var(--ink-dark); color: var(--ink-ivory); }
-    .burger-btn {
+    .burger-btn, .mobile-basket-btn {
       display: none;
       width: 44px;
       height: 44px;
@@ -98,193 +98,301 @@
       color: inherit;
       cursor: pointer;
     }
-    .burger-btn svg { width: 22px; height: 22px; stroke: currentColor; stroke-width: 1.5; fill: none; }
+    .burger-btn svg, .mobile-basket-btn svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 1.4;
+    }
 
+    /* Mobile Menu */
     .mobile-menu-panel {
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: #0b0907;
+      background: #0d0b09;
       color: var(--ink-ivory);
-      padding: 24px 28px 36px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      padding: 20px 28px 36px;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.35s var(--ease);
+      transition: opacity 0.3s var(--ease);
     }
     .mobile-menu-panel.open { opacity: 1; pointer-events: auto; }
     .mobile-menu-top { display: flex; align-items: center; justify-content: space-between; }
-    .mobile-menu-links { display: flex; flex-direction: column; gap: 22px; }
+    .mobile-menu-links { display: flex; flex-direction: column; gap: 18px; margin: auto 0; }
     .mobile-menu-links a {
-      font-size: 1.5rem;
-      font-weight: 200;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding-bottom: 14px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 1.3rem;
+      font-weight: 200;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(247, 243, 236, 0.1);
     }
-    .mobile-menu-links a span { font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em; }
-    .mobile-menu-foot { font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(247, 243, 236, 0.5); }
+    .mobile-menu-links a span:last-child { font-size: 0.7rem; color: var(--accent); letter-spacing: 0.2em; }
+    .mobile-menu-foot { font-size: 0.68rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247, 243, 236, 0.5); }
 
-    /* Split Editorial Hero */
-    .gifts-hero {
-      padding: 136px 0 92px;
-      border-bottom: 1px solid var(--line-light);
-    }
-    .gifts-hero-grid {
-      display: grid;
-      grid-template-columns: 0.95fr 1.15fr;
-      gap: 64px;
-      align-items: center;
-    }
+    /* Shared Typography & Buttons */
     .kicker {
-      font-size: 0.64rem;
+      font-size: 0.66rem;
       font-weight: 400;
-      letter-spacing: 0.3em;
+      letter-spacing: 0.28em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
-    .hero-title {
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
       font-weight: 200;
-      font-size: clamp(2rem, 3.6vw, 3.25rem);
-      line-height: 1.12;
-      letter-spacing: -0.015em;
-      margin-bottom: 20px;
+      line-height: 1.14;
+      letter-spacing: 0.02em;
     }
-    .hero-lead {
-      font-size: 0.94rem;
-      line-height: 1.82;
+    .lead-copy {
+      font-size: 0.96rem;
+      line-height: 1.85;
       color: var(--ink-muted);
-      max-width: 480px;
-      margin-bottom: 32px;
+      max-width: 52ch;
     }
-    .btn-dark {
-      display: inline-block;
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
       padding: 15px 30px;
       background: var(--ink-dark);
       color: var(--ink-ivory);
+      border: 1px solid var(--ink-dark);
+      font-family: var(--font);
       font-size: 0.68rem;
       font-weight: 400;
       letter-spacing: 0.24em;
       text-transform: uppercase;
-      border: none;
       cursor: pointer;
-      transition: background 0.3s var(--ease), color 0.3s var(--ease);
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
     }
-    .btn-dark:hover { background: var(--accent); color: #0b0907; }
+    .btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #0c0a08; }
 
+    /* 1. Simple Hero */
+    .gift-hero {
+      padding: 148px 0 96px;
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 64px;
+      align-items: center;
+    }
+    .hero-grid .lead-copy { margin: 22px 0 34px; }
     .hero-media {
-      position: relative;
-      overflow: hidden;
-      background: #ece6dc;
       aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #14110e;
+      border: 1px solid var(--line-light);
     }
-    .hero-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      transition: transform 0.9s var(--ease);
-    }
-    .hero-media:hover img { transform: scale(1.035); }
+    .hero-media img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* 3 Curated Gift Editions */
-    .gifts-tiers {
-      padding: 96px 0;
+    /* 2. Two Clear Gift Pillars (Dark Editorial Band) */
+    .gift-showcase {
+      padding: 100px 0;
       background: var(--bg-dark);
       color: var(--ink-ivory);
+      border-bottom: 1px solid var(--line-dark);
     }
-    .tiers-grid {
+    .showcase-head {
+      max-width: 640px;
+      margin-bottom: 56px;
+    }
+    .showcase-head p {
+      margin-top: 16px;
+      font-size: 0.94rem;
+      line-height: 1.8;
+      color: rgba(247, 243, 236, 0.68);
+    }
+    .pillars-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 28px;
-      margin-top: 48px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 44px;
     }
-    .tier-card {
-      border-top: 1px solid var(--line-dark);
-      padding-top: 28px;
+    .pillar-card {
+      border: 1px solid var(--line-dark);
+      background: rgba(255, 255, 255, 0.02);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 22px;
-      transition: border-color 0.35s var(--ease);
     }
-    .tier-card:hover { border-top-color: var(--accent); }
-    .tier-num { font-size: 0.62rem; letter-spacing: 0.26em; text-transform: uppercase; color: var(--accent); margin-bottom: 12px; }
-    .tier-title { font-weight: 200; font-size: 1.45rem; letter-spacing: 0.03em; margin-bottom: 12px; }
-    .tier-desc { font-size: 0.86rem; line-height: 1.75; color: rgba(247, 243, 236, 0.64); }
-    .tier-foot {
+    .pillar-media {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #080705;
+      border-bottom: 1px solid var(--line-dark);
+    }
+    .pillar-media img { width: 100%; height: 100%; object-fit: cover; }
+    .pillar-body {
+      padding: 32px;
       display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      padding-top: 18px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      flex-direction: column;
+      flex: 1;
     }
-    .tier-price { font-size: 0.92rem; letter-spacing: 0.08em; font-variant-numeric: tabular-nums; }
-    .tier-select {
-      background: none;
-      border: none;
-      color: var(--accent);
-      font-family: var(--font);
+    .pillar-num {
       font-size: 0.64rem;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.24em;
       text-transform: uppercase;
-      cursor: pointer;
+      color: var(--accent);
+      margin-bottom: 10px;
     }
+    .pillar-title {
+      font-size: 1.3rem;
+      font-weight: 300;
+      margin-bottom: 14px;
+      color: var(--ink-ivory);
+    }
+    .pillar-desc {
+      font-size: 0.88rem;
+      line-height: 1.8;
+      color: rgba(247, 243, 236, 0.72);
+      margin-bottom: 22px;
+    }
+    .pillar-list {
+      list-style: none;
+      border-top: 1px solid var(--line-dark);
+      margin-top: auto;
+    }
+    .pillar-list li {
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line-dark);
+      font-size: 0.82rem;
+      color: rgba(247, 243, 236, 0.84);
+      display: flex;
+      gap: 12px;
+    }
+    .pillar-list li::before {
+      content: "—";
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .pillar-list a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 
-    /* Gift Concierge Form */
-    .concierge-section {
-      padding: 96px 0;
+    /* 3. Simple Request a Price Section */
+    .request-section {
+      padding: 100px 0;
       background: var(--bg-stone);
     }
-    .concierge-grid {
+    .request-grid {
       display: grid;
-      grid-template-columns: 0.9fr 1.1fr;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
       gap: 64px;
       align-items: start;
     }
-    .form-box {
+    .request-info .lead-copy { margin: 20px 0 28px; }
+    .request-note {
+      padding-left: 18px;
+      border-left: 1px solid var(--accent);
+      font-size: 0.84rem;
+      line-height: 1.75;
+      color: var(--ink-muted);
+    }
+
+    .form-card {
       background: var(--bg-light);
       border: 1px solid var(--line-light);
-      padding: 40px 42px;
+      padding: 40px;
     }
-    .field { margin-bottom: 20px; }
-    .field label {
+    .form-block-label {
       display: block;
-      font-size: 0.62rem;
+      font-size: 0.64rem;
       font-weight: 500;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: var(--ink-subtle);
-      margin-bottom: 8px;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
     }
-    .field input, .field select, .field textarea {
-      width: 100%;
-      padding: 13px 14px;
+    .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .check-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 16px;
       border: 1px solid var(--line-light);
       background: #ffffff;
-      font-family: var(--font);
+      cursor: pointer;
+      transition: border-color 0.2s var(--ease);
+    }
+    .check-option:hover { border-color: var(--accent); }
+    .check-option input {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--ink-dark);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+    .check-option strong {
+      display: block;
       font-size: 0.86rem;
+      font-weight: 500;
+      color: var(--ink-dark);
+      margin-bottom: 3px;
+    }
+    .check-option span {
+      display: block;
+      font-size: 0.78rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .field { margin-bottom: 18px; }
+    .field label {
+      display: block;
+      font-size: 0.64rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 13px 14px;
+      font-family: var(--font);
+      font-size: 0.88rem;
       font-weight: 300;
       color: var(--ink-dark);
+      background: #ffffff;
+      border: 1px solid var(--line-light);
       outline: none;
+      transition: border-color 0.2s var(--ease);
     }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); }
-    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus { border-color: var(--accent); }
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
     .form-confirm {
-      margin-top: 18px;
-      font-size: 0.84rem;
-      line-height: 1.65;
-      color: var(--ink-dark);
       display: none;
-      padding: 16px;
+      margin-top: 18px;
+      padding: 16px 18px;
       border-left: 2px solid var(--accent);
       background: var(--bg-stone);
+      font-size: 0.84rem;
+      line-height: 1.7;
+      color: var(--ink-dark);
     }
     .form-confirm.show { display: block; }
 
@@ -304,287 +412,19 @@
 
     @media (max-width: 960px) {
       .nav-links, .header-cta { display: none; }
-      .burger-btn { display: inline-flex; }
-      .gifts-hero-grid, .tiers-grid, .concierge-grid { grid-template-columns: 1fr; gap: 36px; }
+      .burger-btn, .mobile-basket-btn { display: inline-flex; }
+      .hero-grid, .pillars-grid, .request-grid { grid-template-columns: 1fr; gap: 36px; }
     }
-    /* Featured Vault Pieces for Gifting */
-    .gift-vault-section { padding: 88px 0; background: var(--bg-stone); border-bottom: 1px solid var(--line-light); }
-
-    /* Bespoke Brass Plaque Studio */
-    .plaque-section {
-      padding: 96px 0;
-      background: var(--bg-light);
-      border-bottom: 1px solid var(--line-light);
-    }
-    .plaque-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 60px;
-      align-items: start;
-      margin-top: 40px;
-    }
-    .plaque-visual-stack { display: flex; flex-direction: column; gap: 22px; }
-    .plaque-photo {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      background: #14110e;
-      border: 1px solid var(--line-light);
-    }
-    .plaque-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .plaque-stage {
-      padding: 28px;
-      background:
-        repeating-linear-gradient(92deg, rgba(255,255,255,0.015) 0 2px, transparent 2px 9px),
-        linear-gradient(135deg, #211c17 0%, #15110e 55%, #1c1713 100%);
-      border: 1px solid rgba(196, 154, 108, 0.28);
-    }
-    .plaque-stage-label {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.6rem;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: rgba(247, 243, 236, 0.56);
-      margin-bottom: 18px;
-    }
-    .brass-plate {
-      position: relative;
-      padding: 28px 34px;
-      min-height: 152px;
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      background:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.04) 0 1px, transparent 1px 3px),
-        linear-gradient(125deg, #d7b77e 0%, #b99357 42%, #dfc38d 72%, #a67f44 100%);
-      box-shadow: inset 0 1px 0 rgba(255,248,228,0.55), inset 0 -1px 2px rgba(45,30,10,0.45), 0 10px 26px rgba(0,0,0,0.45);
-      color: #2b1f0f;
-      transition: background 0.35s var(--ease), color 0.35s var(--ease);
-    }
-    .brass-plate.finish-bronze {
-      background:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.03) 0 1px, transparent 1px 3px),
-        linear-gradient(125deg, #9a7449 0%, #755331 45%, #a88257 76%, #624324 100%);
-      color: #1f140a;
-    }
-    .brass-plate.finish-blackened {
-      background:
-        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px),
-        linear-gradient(125deg, #3b352f 0%, #24201c 48%, #473f36 80%, #1d1916 100%);
-      color: #d8be8f;
-      box-shadow: inset 0 1px 0 rgba(216,190,143,0.22), 0 10px 26px rgba(0,0,0,0.55);
-    }
-    .brass-pin {
-      position: absolute;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #554c43, #171411);
-      box-shadow: inset 0 1px 1px rgba(255,255,255,0.25), 0 1px 2px rgba(0,0,0,0.45);
-    }
-    .brass-pin.tl { top: 10px; left: 10px; }
-    .brass-pin.tr { top: 10px; right: 10px; }
-    .brass-pin.bl { bottom: 10px; left: 10px; }
-    .brass-pin.br { bottom: 10px; right: 10px; }
-    .brass-art {
-      flex: 0 0 64px;
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-right: 1px solid currentColor;
-      padding-right: 18px;
-      opacity: 0.85;
-    }
-    .brass-art.is-hidden { display: none; }
-    .brass-art svg { width: 46px; height: 46px; stroke: currentColor; fill: none; stroke-width: 1.25; }
-    .brass-art img {
-      max-width: 52px;
-      max-height: 52px;
-      object-fit: contain;
-      filter: grayscale(100%) contrast(155%);
-      mix-blend-mode: multiply;
-    }
-    .brass-plate.finish-blackened .brass-art img {
-      filter: grayscale(100%) invert(100%) sepia(35%) saturate(180%) brightness(95%);
-      mix-blend-mode: screen;
-    }
-    .brass-copy { min-width: 0; flex: 1; }
-    .brass-line1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 1.08rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      line-height: 1.35;
-      word-break: break-word;
-    }
-    .brass-line2 {
-      margin-top: 7px;
-      font-size: 0.68rem;
-      letter-spacing: 0.24em;
-      text-transform: uppercase;
-      opacity: 0.82;
-      word-break: break-word;
-    }
-    .brass-serial {
-      margin-top: 12px;
-      font-size: 0.56rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      opacity: 0.64;
-    }
-    .plaque-controls {
-      background: var(--bg-stone);
-      border: 1px solid var(--line-light);
-      padding: 34px;
-    }
-    .plaque-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 6px;
-    }
-    .plaque-pill {
-      padding: 8px 13px;
-      font-size: 0.66rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      border: 1px solid var(--line-light);
-      background: var(--bg-light);
-      color: var(--ink-muted);
-      cursor: pointer;
-      transition: all 0.2s var(--ease);
-    }
-    .plaque-pill:hover { border-color: var(--ink-dark); color: var(--ink-dark); }
-    .plaque-pill.active {
-      background: var(--ink-dark);
-      border-color: var(--ink-dark);
-      color: var(--ink-ivory);
-    }
-    .upload-box {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 11px 14px;
-      border: 1px dashed var(--line-light);
-      background: var(--bg-light);
-      font-size: 0.78rem;
-      color: var(--ink-muted);
-      cursor: pointer;
-    }
-    .upload-box:hover { border-color: var(--accent); color: var(--ink-dark); }
-    .upload-box input { display: none; }
-
-    /* Leather-Belted Crate & Unboxing Ritual */
-    .unboxing-section {
-      padding: 100px 0;
-      background: #120f0c;
-      color: var(--ink-ivory);
-      border-bottom: 1px solid var(--line-dark);
-    }
-    .unboxing-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 64px;
-      align-items: center;
-      margin-top: 40px;
-    }
-    .unboxing-media {
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border: 1px solid rgba(247, 243, 236, 0.12);
-      background: #0b0907;
-    }
-    .unboxing-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .unboxing-caption {
-      margin-top: 12px;
-      font-size: 0.64rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(247, 243, 236, 0.52);
-    }
-    .unboxing-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid rgba(247, 243, 236, 0.12);
-    }
-    .unboxing-item {
-      display: grid;
-      grid-template-columns: 44px minmax(0, 1fr);
-      gap: 16px;
-      padding: 20px 0;
-      border-bottom: 1px solid rgba(247, 243, 236, 0.12);
-    }
-    .unboxing-num {
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
-      color: var(--accent);
-      padding-top: 3px;
-      font-variant-numeric: tabular-nums;
-    }
-    .unboxing-item h3 {
-      font-size: 0.96rem;
-      font-weight: 400;
-      color: var(--ink-ivory);
-      margin-bottom: 6px;
-      letter-spacing: 0.03em;
-    }
-    .unboxing-item p {
-      font-size: 0.84rem;
-      line-height: 1.7;
-      color: rgba(247, 243, 236, 0.68);
-      margin: 0;
-    }
-    .unboxing-item a {
-      color: var(--accent);
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    @media (max-width: 960px) {
-      .plaque-grid, .unboxing-grid { grid-template-columns: 1fr; gap: 36px; }
-    }
-    .gift-vault-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
-    .gift-vault-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
-    .gift-piece-card {
-      display: block;
-      background: var(--bg-light);
-      border: 1px solid var(--line-light);
-      transition: border-color 0.25s var(--ease), transform 0.25s var(--ease);
-    }
-    .gift-piece-card:hover { border-color: var(--accent); transform: translateY(-3px); }
-    .gift-piece-thumb { aspect-ratio: 4 / 3; overflow: hidden; background: #14110e; position: relative; }
-    .gift-piece-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.55s var(--ease); }
-    .gift-piece-card:hover .gift-piece-thumb img { transform: scale(1.04); }
-    .gift-piece-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 5px 10px;
-      font-size: 0.58rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      background: rgba(11, 9, 7, 0.76);
-      color: var(--ink-ivory);
-    }
-    .gift-piece-body { padding: 20px 22px 22px; }
-    .gift-piece-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; }
-    .gift-piece-name { font-size: 1rem; font-weight: 400; color: var(--ink-dark); }
-    .gift-piece-price { font-size: 0.94rem; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
-    .gift-piece-meta { font-size: 0.76rem; color: var(--ink-subtle); margin-bottom: 14px; }
-    .gift-piece-cta { font-size: 0.64rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); }
-    @media (max-width: 960px) { .gift-vault-grid { grid-template-columns: 1fr; } }
-
     @media (max-width: 600px) {
       .container, .header-inner { padding: 0 22px; }
-      .form-box { padding: 26px 22px; }
+      .gift-hero { padding: 116px 0 72px; }
+      .gift-showcase, .request-section { padding: 72px 0; }
+      .pillar-body, .form-card { padding: 24px 20px; }
       .field-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body data-business-category="lighting-atelier" data-i18n-title="gifts.title">
+<body data-business-category="lighting-atelier">
   <header class="site-header">
     <div class="header-inner">
       <a href="kudra-landing.html" class="brand-wordmark">ORLUM</a>
@@ -594,8 +434,8 @@
         <a href="passport.html" data-i18n="nav.passport">Passport</a>
         <a href="gifts.html" class="active" data-i18n="nav.gifts">Gifts</a>
       </nav>
-      <a href="kudra-landing.html#trade" class="header-cta" data-i18n="nav.cta">Private Viewing</a>
-      <button type="button" class="burger-btn" id="burgerBtn" aria-label="Open menu" data-i18n-aria="nav.openMenu" aria-expanded="false">
+      <a href="#request-price" class="header-cta">Request a Price</a>
+      <button type="button" class="burger-btn" id="burgerBtn" aria-label="Open menu" aria-expanded="false">
         <svg viewBox="0 0 24 24"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
       </button>
       <a href="kudra-landing.html#cart" class="mobile-basket-btn" aria-label="Open acquisition portfolio" title="Basket">
@@ -607,339 +447,177 @@
   <div class="mobile-menu-panel" id="mobileMenu" aria-hidden="true">
     <div class="mobile-menu-top">
       <a href="kudra-landing.html" class="brand-wordmark">ORLUM</a>
-      <button type="button" class="burger-btn" id="closeMobileBtn" aria-label="Close menu" data-i18n-aria="nav.closeMenu" style="display:inline-flex;">
+      <button type="button" class="burger-btn" id="closeMobileBtn" aria-label="Close menu" style="display:inline-flex;">
         <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
       </button>
     </div>
     <nav class="mobile-menu-links" aria-label="Mobile navigation">
-      <a href="kudra-landing.html"><span data-i18n="nav.home" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Home</span> <span>00</span></a>
-      <a href="about.html"><span data-i18n="nav.about" style="color:inherit;font-size:inherit;letter-spacing:inherit;">About</span> <span>01</span></a>
-      <a href="collections.html"><span data-i18n="nav.collections" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Collections</span> <span>02</span></a>
-      <a href="passport.html"><span data-i18n="nav.passport" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Passport</span> <span>03</span></a>
-      <a href="gifts.html"><span data-i18n="nav.gifts" style="color:inherit;font-size:inherit;letter-spacing:inherit;">Gifts</span> <span>04</span></a>
-      <a href="kudra-landing.html#saved"><span style="color:inherit;font-size:inherit;letter-spacing:inherit;">Favorites</span> <span>♥</span></a>
+      <a href="kudra-landing.html"><span>Home</span> <span>00</span></a>
+      <a href="about.html"><span>About</span> <span>01</span></a>
+      <a href="collections.html"><span>Collections</span> <span>02</span></a>
+      <a href="passport.html"><span>Passport</span> <span>03</span></a>
+      <a href="gifts.html"><span>Gifts</span> <span>04</span></a>
+      <a href="kudra-landing.html#saved"><span>Favorites</span> <span>♥</span></a>
     </nav>
-    <div class="mobile-menu-foot"><span data-i18n="mobile.foot">Riga · Latvia · atelier@orlum.lv</span></div>
+    <div class="mobile-menu-foot"><span>Riga · Latvia · atelier@orlum.lv</span></div>
   </div>
 
   <main>
-    <section class="gifts-hero">
+    <!-- 1. Clear Hero -->
+    <section class="gift-hero">
       <div class="container">
-        <div class="gifts-hero-grid">
+        <div class="hero-grid">
           <div>
-            <p class="kicker" data-i18n="gifts.hero.kicker">Atelier Gifting · Riga</p>
-            <h1 class="hero-title" data-i18n-html="gifts.hero.title">Give a Living<br />Work of Art.</h1>
-            <p class="hero-lead" data-i18n="gifts.hero.lead">
-              Whether marking a new home, an architectural milestone, or a private collection, ORLUM gifts arrive in hand-finished smoked oak and wax-sealed cotton paper — never generic packaging.
+            <p class="kicker">Atelier Gift Packaging · Riga</p>
+            <h1 class="section-title">Any ORLUM Piece,<br />Prepared as a Gift.</h1>
+            <p class="lead-copy">
+              Every 1-of-1 sculpture in our collection can be presented inside a bespoke smoked-oak crate bound with full-grain leather belts, fitted charcoal protective foam, complete provenance documentation, and an engraved solid brass plaque.
             </p>
-            <a href="#gift-request" class="btn-dark" data-i18n="gifts.hero.cta">Arrange a Gift →</a>
+            <a href="#request-price" class="btn-primary">Request a Price →</a>
           </div>
           <div class="hero-media">
-            <img src="images/gifts-coffer-box.jpg" alt="ORLUM smoked-oak Timber Sample Coffer lined in Belgian linen with bog oak, silver birch, ash samples, brass hardware, beeswax balm, and wax-sealed gift certificate" />
+            <img src="images/gifts-leather-crate.jpg" alt="ORLUM smoked-oak gift crate bound with full-grain saddle-leather belts and brushed brass buckles, revealing custom protective foam, Origin Pass, Installation Manual, and wax-sealed Founder Thank-You Letter" />
           </div>
         </div>
       </div>
     </section>
 
-    <section class="gifts-tiers">
+    <!-- 2. Two Clear Gift Pillars -->
+    <section class="gift-showcase" id="gift-packaging">
       <div class="container">
-        <p class="kicker" data-i18n="gifts.tiers.kicker">Three Gifting Formats</p>
-        <h2 class="hero-title" style="color:var(--ink-ivory);margin-bottom:0;" data-i18n="gifts.tiers.title">Curated for Collectors &amp; New Spaces.</h2>
+        <div class="showcase-head">
+          <p class="kicker">What Arrives Inside</p>
+          <h2 class="section-title" style="color:var(--ink-ivory);">Built to Be Unbuckled, Kept &amp; Remembered.</h2>
+          <p>
+            No disposable cardboard or generic gift wrap. Choose our signature leather-belted presentation crate, add a custom-engraved brass plaque, and let our Riga studio tailor any extra detail.
+          </p>
+        </div>
 
-        <div class="tiers-grid">
-          <article class="tier-card">
-            <div>
-              <p class="tier-num" data-i18n="gifts.t1.num">01 · Tactile Preview</p>
-              <h3 class="tier-title" data-i18n="gifts.t1.title">The Timber Sample Coffer</h3>
-              <p class="tier-desc" data-i18n="gifts.t1.desc">
-                A smoked-oak presentation box lined in raw Belgian linen holding hand-waxed blocks of bog oak, silver birch, and Baltic ash, solid brushed brass hardware, and beeswax care balm. Full €120 value is credited toward any luminaire.
-              </p>
+        <div class="pillars-grid">
+          <article class="pillar-card">
+            <div class="pillar-media">
+              <img src="images/gifts-leather-crate.jpg" alt="Smoked-oak presentation box secured with full-grain leather straps, custom charcoal foam, Origin Pass, installation manual, and Founder thank-you letter" loading="lazy" />
             </div>
-            <div class="tier-foot">
-              <span class="tier-price" data-i18n="gifts.t1.price">€120 · EU Courier</span>
-              <button type="button" class="tier-select" data-pick-gift="Timber Sample Coffer (€120)" data-i18n="gifts.select">Select →</button>
+            <div class="pillar-body">
+              <p class="pillar-num">01 · Special Gift Packaging</p>
+              <h3 class="pillar-title">Leather-Belted Smoked-Oak Crate</h3>
+              <p class="pillar-desc">
+                Your chosen piece travels inside a hand-finished wooden presentation box secured by heavy full-grain saddle-leather belts and solid brass buckles, holding precision-cut charcoal foam tailored to the exact branch silhouette.
+              </p>
+              <ul class="pillar-list">
+                <li>Full-grain leather belts with brushed brass buckles</li>
+                <li>Custom-milled protective foam fitted to your piece</li>
+                <li>Blockchain-verified <a href="passport.html">Origin Pass</a> with harvest coordinates</li>
+                <li>Illustrated installation &amp; timber care manual</li>
+                <li>Hand-signed, wax-sealed thank-you letter from the founder</li>
+              </ul>
             </div>
           </article>
 
-          <article class="tier-card">
-            <div>
-              <p class="tier-num" data-i18n="gifts.t2.num">02 · Wood-Bound Folio</p>
-              <h3 class="tier-title" data-i18n="gifts.t2.title">Private Commission Certificate</h3>
-              <p class="tier-desc" data-i18n="gifts.t2.desc">
-                Issued inside our real smoked-oak &amp; archival cotton paper folio sealed with bronze wax. Lets the recipient choose their own 1-of-1 piece from Winter 2026 or reserve first preview of Autumn 2026 with custom cord drop.
+          <article class="pillar-card">
+            <div class="pillar-media">
+              <img src="images/gifts-brass-plate.jpg" alt="Solid brushed-brass plaque inlaid into dark bog oak with engraved oak-leaf illustration and personal dedication" loading="lazy" />
+            </div>
+            <div class="pillar-body">
+              <p class="pillar-num">02 · Personal Inscription</p>
+              <h3 class="pillar-title">Custom Engraved Brass Plaque</h3>
+              <p class="pillar-desc">
+                Add a solid brushed-brass plaque flush-inlaid onto the luminaire or inside the crate lid—engraved with your personal dedication, date, coordinates, monogram, or any custom illustration.
               </p>
-            </div>
-            <div class="tier-foot">
-              <span class="tier-price" data-i18n="gifts.t2.price">From €1,450</span>
-              <button type="button" class="tier-select" data-pick-gift="Private Commission Certificate (From €1,450)" data-i18n="gifts.select">Select →</button>
-            </div>
-          </article>
-
-          <article class="tier-card">
-            <div>
-              <p class="tier-num" data-i18n="gifts.t3.num">03 · Bespoke Dedication</p>
-              <h3 class="tier-title" data-i18n="gifts.t3.title">Brass Engraving &amp; Crating</h3>
-              <p class="tier-desc" data-i18n="gifts.t3.desc">
-                Complimentary with any gifted luminaire: private initials or date discreetly engraved on the reverse of the solid brass serial plate, handwritten cotton note, and scheduled insured white-glove delivery.
-              </p>
-            </div>
-            <div class="tier-foot">
-              <span class="tier-price" data-i18n="gifts.t3.price">Complimentary</span>
-              <button type="button" class="tier-select" data-pick-gift="Gifted Luminaire + Private Brass Engraving" data-i18n="gifts.select">Select →</button>
+              <ul class="pillar-list">
+                <li>Solid 2 mm brushed brass fixed with blackened micro-pins</li>
+                <li>Custom text, initials, date, or GPS coordinates</li>
+                <li>Any custom line-art illustration, emblem, or family crest</li>
+                <li>Digital engraving proof sent for approval before crafting</li>
+                <li>Optional handwritten cotton card sealed in bronze wax</li>
+              </ul>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="plaque-section" id="brass-engraving">
+    <!-- 3. Simple Price & Custom Request Form -->
+    <section class="request-section" id="request-price">
       <div class="container">
-        <p class="kicker">Bespoke Atelier Personalization</p>
-        <h2 class="hero-title" style="margin-bottom:0;">Custom Brass Plaque &amp; Illustration Engraving.</h2>
-        <p class="hero-lead" style="margin-top:16px;margin-bottom:0;max-width:62ch;">
-          Every gifted ORLUM luminaire can carry a solid 2 mm brushed-brass dedication plaque flush-inlaid into the timber or presentation crate—deep-engraved with your inscription, coordinates, family crest, or any custom line-art illustration.
-        </p>
+        <div class="request-grid">
+          <div class="request-info">
+            <p class="kicker">Bespoke Quote</p>
+            <h2 class="section-title">Request a Price</h2>
+            <p class="lead-copy">
+              Select the gift packaging options you want for your piece and tell us about any engraving, illustration, or additional request. Our Riga atelier replies within 24 hours with an exact price and timeline.
+            </p>
+            <p class="request-note">
+              Looking for a specific luminaire first? Browse all nine 1-of-1 editions in the <a href="collections.html" style="text-decoration:underline;text-underline-offset:3px;">Winter 2026 Collection</a> or let us recommend one for your occasion.
+            </p>
+          </div>
 
-        <div class="plaque-grid">
-          <div class="plaque-visual-stack">
-            <div class="plaque-stage">
-              <div class="plaque-stage-label">
-                <span>Live Plaque Preview · Flush Bog-Oak Inlay</span>
-                <span id="plaqueFinishLabel">Brushed Satin Brass</span>
-              </div>
-              <div class="brass-plate" id="brassPlatePreview">
-                <span class="brass-pin tl" aria-hidden="true"></span>
-                <span class="brass-pin tr" aria-hidden="true"></span>
-                <span class="brass-pin bl" aria-hidden="true"></span>
-                <span class="brass-pin br" aria-hidden="true"></span>
-                <div class="brass-art" id="brassArtSlot" aria-hidden="true"></div>
-                <div class="brass-copy">
-                  <div class="brass-line1" id="brassPreviewLine1">FOR ANNA &amp; MARCUS</div>
-                  <div class="brass-line2" id="brassPreviewLine2">RIGA · 56.95°N 24.11°E · 2026</div>
-                  <div class="brass-serial">ORLUM ATELIER · EDITION 1 OF 1</div>
+          <form class="form-card" id="giftPriceForm">
+            <span class="form-block-label">Select What We Agreed On</span>
+            <div class="check-group">
+              <label class="check-option">
+                <input type="checkbox" name="giftOptions" value="Leather-Belted Smoked-Oak Crate (belts, custom foam, Origin Pass, installation manual & Founder letter)" checked />
+                <div>
+                  <strong>Leather-Belted Presentation Crate</strong>
+                  <span>Full-grain leather belts, custom protective foam, Origin Pass, installation manual &amp; founder's thank-you letter.</span>
                 </div>
-              </div>
-            </div>
+              </label>
 
-            <div class="plaque-photo">
-              <img src="images/gifts-brass-plate.jpg" alt="Macro view of solid brushed-brass engraved plaque inset into dark bog oak with oak leaf botanical illustration and blackened corner pins" loading="lazy" />
-            </div>
-          </div>
+              <label class="check-option">
+                <input type="checkbox" name="giftOptions" value="Custom Engraved Brass Plaque (text &/or illustration)" checked />
+                <div>
+                  <strong>Custom Engraved Brass Plaque</strong>
+                  <span>Solid brass plate with your dedication, date, coordinates, or custom illustration.</span>
+                </div>
+              </label>
 
-          <div class="plaque-controls">
-            <div class="field">
-              <label>Brass Finish</label>
-              <div class="plaque-pills" id="finishPills" role="group" aria-label="Choose brass finish">
-                <button type="button" class="plaque-pill active" data-finish="satin">Brushed Satin Brass</button>
-                <button type="button" class="plaque-pill" data-finish="bronze">Aged Antique Bronze</button>
-                <button type="button" class="plaque-pill" data-finish="blackened">Blackened Patina</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label>Engraved Illustration or Emblem</label>
-              <div class="plaque-pills" id="motifPills" role="group" aria-label="Choose engraved motif">
-                <button type="button" class="plaque-pill active" data-motif="oak">Baltic Oak Leaf</button>
-                <button type="button" class="plaque-pill" data-motif="compass">Forest Coordinates</button>
-                <button type="button" class="plaque-pill" data-motif="crest">Heritage Crest</button>
-                <button type="button" class="plaque-pill" data-motif="star">North Star</button>
-                <button type="button" class="plaque-pill" data-motif="none">Text Only</button>
-              </div>
-            </div>
-
-            <div class="field">
-              <label for="customArtworkInput">Or Upload Your Own Illustration / Monogram</label>
-              <label class="upload-box" for="customArtworkInput">
-                <span id="customArtworkName">Upload SVG, PNG, or JPG line art (optional)</span>
-                <span style="font-size:0.64rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);">Browse ↑</span>
-                <input id="customArtworkInput" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" />
+              <label class="check-option">
+                <input type="checkbox" name="giftOptions" value="Wax-Sealed Handwritten Gift Card" />
+                <div>
+                  <strong>Wax-Sealed Handwritten Gift Card</strong>
+                  <span>Personal message written on heavyweight cotton paper inside a bronze-sealed envelope.</span>
+                </div>
               </label>
             </div>
 
             <div class="field">
-              <label for="engravingLine1">Primary Inscription</label>
-              <input id="engravingLine1" type="text" maxlength="42" value="FOR ANNA &amp; MARCUS" placeholder="e.g. For Anna &amp; Marcus" />
-            </div>
-
-            <div class="field">
-              <label for="engravingLine2">Date, Place, or Coordinates</label>
-              <input id="engravingLine2" type="text" maxlength="46" value="RIGA · 56.95°N 24.11°E · 2026" placeholder="e.g. Housewarming · Stockholm 2026" />
-            </div>
-
-            <div class="field">
-              <label>Placement</label>
-              <div class="plaque-pills" id="placementPills" role="group" aria-label="Choose plaque placement">
-                <button type="button" class="plaque-pill active" data-place="Flush-inlaid on the timber luminaire">On the Timber Piece</button>
-                <button type="button" class="plaque-pill" data-place="Inside the smoked-oak presentation crate lid">Inside Crate Lid</button>
-                <button type="button" class="plaque-pill" data-place="Both luminaire and presentation crate">Both (+€90)</button>
-              </div>
-            </div>
-
-            <button type="button" class="btn-dark" id="applyPlaqueBtn" style="width:100%;margin-top:8px;">
-              Attach Engraving to Gift Request →
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="unboxing-section" id="unboxing-ritual">
-      <div class="container">
-        <p class="kicker" style="color:var(--accent);">The Unboxing Ritual · Riga Atelier Packaging</p>
-        <h2 class="hero-title" style="color:var(--ink-ivory);margin-bottom:0;">Leather-Belted Smoked Oak &amp; Archival Dossier.</h2>
-
-        <div class="unboxing-grid">
-          <div>
-            <div class="unboxing-media">
-              <img src="images/gifts-leather-crate.jpg" alt="ORLUM smoked-oak presentation box secured with full-grain espresso saddle-leather belts and brushed brass buckles, opened to reveal custom charcoal foam cradling the lamp, Origin Passport, Installation Manual, and wax-sealed Founder Thank-You Letter" loading="lazy" />
-            </div>
-            <p class="unboxing-caption">Hand-built Riga smoked-oak crate · Full-grain saddle leather belts · Custom-milled charcoal foam</p>
-          </div>
-
-          <ol class="unboxing-list">
-            <li class="unboxing-item">
-              <span class="unboxing-num">01</span>
-              <div>
-                <h3>Full-Grain Saddle Leather Belts &amp; Brass Buckles</h3>
-                <p>Two heavy vegetable-tanned espresso leather straps with hand-stitched keepers and solid brushed-brass buckles bind the smoked-oak presentation box and secure the internal foam cradle—crafted to be kept for archival storage or future moves.</p>
-              </div>
-            </li>
-            <li class="unboxing-item">
-              <span class="unboxing-num">02</span>
-              <div>
-                <h3>Custom-Milled Charcoal Protective Foam</h3>
-                <p>Every 1-of-1 sculpture sits inside precision-cut high-density charcoal acoustic-velvet foam shaped to the exact silhouette of its branches, roots, and brass canopy—zero movement in EU or global air transit.</p>
-              </div>
-            </li>
-            <li class="unboxing-item">
-              <span class="unboxing-num">03</span>
-              <div>
-                <h3>Blockchain-Verified Origin Pass</h3>
-                <p>Our trifold smoked-oak and waxed-linen provenance passport recording exact Latvian forest GPS coordinates, harvest date, timber species, and permanent on-chain ownership verification (<a href="passport.html">explore Origin Pass</a>).</p>
-              </div>
-            </li>
-            <li class="unboxing-item">
-              <span class="unboxing-num">04</span>
-              <div>
-                <h3>Linen-Bound Installation &amp; Care Manual</h3>
-                <p>An illustrated architectural booklet covering wall standoff, ceiling aircraft-cable, or table setup, European DALI/Triac dimming schematics, 110–240V wiring notes, and cold-pressed beeswax timber care.</p>
-              </div>
-            </li>
-            <li class="unboxing-item">
-              <span class="unboxing-num">05</span>
-              <div>
-                <h3>Wax-Sealed Thank-You Letter from the Founder</h3>
-                <p>Personally signed in Riga on 350gsm blind-debossed cotton paper and sealed in bronze atelier wax—expressing gratitude from the studio and carrying your optional private dedication message.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <section class="gift-vault-section" id="featured-gifts">
-      <div class="container">
-        <div class="gift-vault-head">
-          <div>
-            <p class="kicker">Winter 2026 Vault · Ready to Gift</p>
-            <h2 class="hero-title" style="margin-bottom:0;">Featured 1-of-1 Editions</h2>
-          </div>
-          <a href="collections.html" class="header-cta">Explore All 9 Pieces →</a>
-        </div>
-        <div class="gift-vault-grid">
-          <a href="piece.html?id=ceiling-s" class="gift-piece-card">
-            <div class="gift-piece-thumb">
-              <img src="images/interior-ceiling-s-01-nordic.jpg" alt="Daugava Mist Hanging Light · I in a warm Nordic dining room" loading="lazy" />
-              <span class="gift-piece-tag">LOT I / IX · 1 OF 1</span>
-            </div>
-            <div class="gift-piece-body">
-              <div class="gift-piece-top">
-                <h3 class="gift-piece-name">Daugava Mist Hanging Light · I</h3>
-                <span class="gift-piece-price">€1,450</span>
-              </div>
-              <p class="gift-piece-meta">75 cm Silver Birch &amp; Ash · 4 Interior Views &amp; Provenance Map</p>
-              <span class="gift-piece-cta">Open Full Dossier →</span>
-            </div>
-          </a>
-
-          <a href="piece.html?id=ceiling-m" class="gift-piece-card">
-            <div class="gift-piece-thumb">
-              <img src="images/interior-ceiling-m-01-nordic.jpg" alt="Gauja Ravine Hanging Light · II suspended over a warm minimalist dining table" loading="lazy" />
-              <span class="gift-piece-tag">LOT II / IX · 1 OF 1</span>
-            </div>
-            <div class="gift-piece-body">
-              <div class="gift-piece-top">
-                <h3 class="gift-piece-name">Gauja Ravine Hanging Light · II</h3>
-                <span class="gift-piece-price">€2,450</span>
-              </div>
-              <p class="gift-piece-meta">115 cm Bog Oak &amp; Birch · 4 Interior Views &amp; Provenance Map</p>
-              <span class="gift-piece-cta">Open Full Dossier →</span>
-            </div>
-          </a>
-
-          <a href="piece.html?id=ceiling-xl" class="gift-piece-card">
-            <div class="gift-piece-thumb">
-              <img src="images/interior-ceiling-xl-01-nordic.jpg" alt="Vidzeme Canopy Hanging Light · III flagship chandelier with 5 Edison bulbs" loading="lazy" />
-              <span class="gift-piece-tag">LOT III / IX · FLAGSHIP</span>
-            </div>
-            <div class="gift-piece-body">
-              <div class="gift-piece-top">
-                <h3 class="gift-piece-name">Vidzeme Canopy Hanging Light · III</h3>
-                <span class="gift-piece-price">€4,400</span>
-              </div>
-              <p class="gift-piece-meta">165 cm Trio + 5× Edison · 4 Interior Views &amp; Provenance Map</p>
-              <span class="gift-piece-cta">Open Full Dossier →</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="concierge-section" id="gift-request">
-      <div class="container">
-        <div class="concierge-grid">
-          <div>
-            <p class="kicker" data-i18n="gifts.form.kicker">Atelier Gift Desk</p>
-            <h2 class="hero-title" style="margin-bottom:16px;" data-i18n="gifts.form.title">Prepare a Private Gift Dispatch</h2>
-            <p class="hero-lead" data-i18n="gifts.form.lead">
-              Our Riga studio responds within 24 hours with dispatch timing, custom wax-sealed wording proof, and direct invoice — delivered across the EU within 4 business days for Coffers and Certificates.
-            </p>
-          </div>
-
-          <form class="form-box" id="giftForm">
-            <div class="field">
-              <label for="giftOption" data-i18n="gifts.form.format">Gift Format</label>
-              <select id="giftOption" name="giftOption">
-                <option value="Timber Sample Coffer (€120)" data-i18n="gifts.form.opt1">Timber Sample Coffer (€120 · Credited)</option>
-                <option value="Private Commission Certificate (From €1,450)" data-i18n="gifts.form.opt2">Private Commission Certificate (From €1,450)</option>
-                <option value="Gifted Luminaire + Private Brass Engraving" data-i18n="gifts.form.opt3">Gifted Luminaire + Private Brass Engraving</option>
+              <label for="giftPiece">Which Piece Is This For?</label>
+              <select id="giftPiece" name="giftPiece">
+                <option value="Not decided yet — please advise">Not decided yet — please advise</option>
+                <option value="Daugava Mist Limb · I (Wall)">Daugava Mist Limb · I (Wall)</option>
+                <option value="Gauja Ravine Arch · II (Ceiling)">Gauja Ravine Arch · II (Ceiling)</option>
+                <option value="Vidzeme Canopy · III (Ceiling)">Vidzeme Canopy · III (Ceiling)</option>
+                <option value="Sigulda Hollow Halo · IV (Table)">Sigulda Hollow Halo · IV (Table)</option>
+                <option value="Jūrmala Solstice Drift · V (Table)">Jūrmala Solstice Drift · V (Table)</option>
+                <option value="Cēsis Sanctuary Limb · VI (Wall)">Cēsis Sanctuary Limb · VI (Wall)</option>
+                <option value="Pierīga Root-Crown · VII (Ceiling / Wall)">Pierīga Root-Crown · VII (Ceiling / Wall)</option>
+                <option value="Ķemeri Bog Root-Arch · VIII (Table)">Ķemeri Bog Root-Arch · VIII (Table)</option>
+                <option value="Kurzeme Primeval Root-Tree · IX (Wall)">Kurzeme Primeval Root-Tree · IX (Wall)</option>
               </select>
             </div>
+
             <div class="field-row">
               <div class="field">
-                <label for="senderName" data-i18n="gifts.form.senderName">Your Name</label>
-                <input id="senderName" type="text" required placeholder="Full name" data-i18n-placeholder="gifts.form.senderNamePh" />
+                <label for="clientName">Your Name</label>
+                <input id="clientName" type="text" required placeholder="Full name" />
               </div>
               <div class="field">
-                <label for="senderEmail" data-i18n="gifts.form.senderEmail">Your Email</label>
-                <input id="senderEmail" type="email" required placeholder="name@domain.com" data-i18n-placeholder="gifts.form.senderEmailPh" />
+                <label for="clientEmail">Your Email</label>
+                <input id="clientEmail" type="email" required placeholder="name@domain.com" />
               </div>
             </div>
-            <div class="field-row">
-              <div class="field">
-                <label for="recipientName" data-i18n="gifts.form.recipientName">Recipient Name</label>
-                <input id="recipientName" type="text" placeholder="Optional" data-i18n-placeholder="gifts.form.recipientNamePh" />
-              </div>
-              <div class="field">
-                <label for="deliveryCity" data-i18n="gifts.form.deliveryCity">Delivery City &amp; Country</label>
-                <input id="deliveryCity" type="text" placeholder="e.g. Riga, Latvia / Stockholm" data-i18n-placeholder="gifts.form.deliveryCityPh" />
-              </div>
-            </div>
+
             <div class="field">
-              <label for="giftNote" data-i18n="gifts.form.note">Dedication Note or Engraving Date</label>
-              <textarea id="giftNote" rows="3" placeholder="Handwritten cotton card message or date to engrave on the brass plate" data-i18n-placeholder="gifts.form.notePh"></textarea>
+              <label for="deliveryCity">Delivery City &amp; Country</label>
+              <input id="deliveryCity" type="text" placeholder="e.g. Riga, Latvia / Stockholm / Zurich" />
             </div>
-            <button type="submit" class="btn-dark" style="width:100%;" data-i18n="gifts.form.submit">Request Private Gift Dossier</button>
+
+            <div class="field">
+              <label for="additionalNotes">Engraving Text, Illustration &amp; Additional Requests</label>
+              <textarea id="additionalNotes" rows="4" placeholder="Write the text or date for the brass plate, let us know if you have a custom illustration/monogram to engrave, or ask for anything additional (delivery date, gift card wording, etc.)."></textarea>
+            </div>
+
+            <button type="submit" class="btn-primary" style="width:100%;">Request a Price</button>
             <div class="form-confirm" id="giftConfirm" role="status" aria-live="polite"></div>
           </form>
         </div>
@@ -981,162 +659,36 @@
       if (burger) burger.addEventListener("click", () => toggle(true));
       if (closeBtn) closeBtn.addEventListener("click", () => toggle(false));
 
-      const selectEl = document.getElementById("giftOption");
-      document.querySelectorAll("[data-pick-gift]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (selectEl) selectEl.value = btn.dataset.pickGift;
-          const target = document.getElementById("gift-request");
-          if (target) target.scrollIntoView({ behavior: "smooth" });
-        });
-      });
-
-      // Live Bespoke Brass Plaque Studio
-      const MOTIFS = {
-        oak: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 43V11M24 11c-4 1-7 4-6 8-3 1-5 4-3 7-3 2-3 6 0 8 3 2 6 1 9 2 3-1 6 0 9-2 3-2 3-6 0-8 2-3 0-6-3-7 1-4-2-7-6-8z"/><path d="M24 22l-5-3M24 28l6-3M24 33l-6-2"/></svg>',
-        compass: '<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6"/><polygon points="24,11 28,24 24,37 20,24"/></svg>',
-        crest: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 10h28v15c0 9-6 15-14 18-8-3-14-9-14-18V10z"/><path d="M17 18h14M24 18v15M19 26h10"/></svg>',
-        star: '<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l3.5 14.5L42 24l-14.5 3.5L24 42l-3.5-14.5L6 24l14.5-3.5z"/><circle cx="24" cy="24" r="2.2"/></svg>'
-      };
-      const FINISH_NAMES = {
-        satin: "Brushed Satin Brass",
-        bronze: "Aged Antique Bronze",
-        blackened: "Blackened Patina Brass"
-      };
-      const plateEl = document.getElementById("brassPlatePreview");
-      const artSlot = document.getElementById("brassArtSlot");
-      const finishLabelEl = document.getElementById("plaqueFinishLabel");
-      const line1Input = document.getElementById("engravingLine1");
-      const line2Input = document.getElementById("engravingLine2");
-      const line1Prev = document.getElementById("brassPreviewLine1");
-      const line2Prev = document.getElementById("brassPreviewLine2");
-      const uploadInput = document.getElementById("customArtworkInput");
-      const uploadNameEl = document.getElementById("customArtworkName");
-
-      const plaqueState = {
-        finish: "satin",
-        motif: "oak",
-        customFile: "",
-        customDataUrl: "",
-        placement: "Flush-inlaid on the timber luminaire"
-      };
-
-      const renderPlaque = () => {
-        if (!plateEl || !artSlot) return;
-        plateEl.classList.remove("finish-bronze", "finish-blackened");
-        if (plaqueState.finish === "bronze") plateEl.classList.add("finish-bronze");
-        if (plaqueState.finish === "blackened") plateEl.classList.add("finish-blackened");
-        if (finishLabelEl) finishLabelEl.textContent = FINISH_NAMES[plaqueState.finish] || "Brushed Satin Brass";
-
-        if (plaqueState.customDataUrl) {
-          artSlot.classList.remove("is-hidden");
-          artSlot.innerHTML = "";
-          const img = document.createElement("img");
-          img.src = plaqueState.customDataUrl;
-          img.alt = "Custom uploaded engraving artwork";
-          artSlot.appendChild(img);
-        } else if (plaqueState.motif === "none") {
-          artSlot.classList.add("is-hidden");
-          artSlot.innerHTML = "";
-        } else {
-          artSlot.classList.remove("is-hidden");
-          artSlot.innerHTML = MOTIFS[plaqueState.motif] || MOTIFS.oak;
-        }
-
-        if (line1Prev && line1Input) line1Prev.textContent = (line1Input.value.trim() || "YOUR DEDICATION").toUpperCase();
-        if (line2Prev && line2Input) line2Prev.textContent = (line2Input.value.trim() || "RIGA · 2026").toUpperCase();
-      };
-
-      document.querySelectorAll("#finishPills [data-finish]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#finishPills .plaque-pill").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          plaqueState.finish = btn.dataset.finish;
-          renderPlaque();
-        });
-      });
-
-      document.querySelectorAll("#motifPills [data-motif]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#motifPills .plaque-pill").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          plaqueState.motif = btn.dataset.motif;
-          plaqueState.customDataUrl = "";
-          plaqueState.customFile = "";
-          if (uploadNameEl) uploadNameEl.textContent = "Upload SVG, PNG, or JPG line art (optional)";
-          if (uploadInput) uploadInput.value = "";
-          renderPlaque();
-        });
-      });
-
-      document.querySelectorAll("#placementPills [data-place]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          document.querySelectorAll("#placementPills .plaque-pill").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          plaqueState.placement = btn.dataset.place;
-        });
-      });
-
-      if (uploadInput) {
-        uploadInput.addEventListener("change", (e) => {
-          const file = e.target.files && e.target.files[0];
-          if (!file) return;
-          const reader = new FileReader();
-          reader.onload = () => {
-            plaqueState.customDataUrl = String(reader.result || "");
-            plaqueState.customFile = file.name;
-            if (uploadNameEl) uploadNameEl.textContent = "Uploaded: " + file.name;
-            document.querySelectorAll("#motifPills .plaque-pill").forEach((b) => b.classList.remove("active"));
-            renderPlaque();
-          };
-          reader.readAsDataURL(file);
-        });
-      }
-
-      if (line1Input) line1Input.addEventListener("input", renderPlaque);
-      if (line2Input) line2Input.addEventListener("input", renderPlaque);
-      renderPlaque();
-
-      const applyPlaqueBtn = document.getElementById("applyPlaqueBtn");
-      const noteEl = document.getElementById("giftNote");
-      if (applyPlaqueBtn) {
-        applyPlaqueBtn.addEventListener("click", () => {
-          if (selectEl) selectEl.value = "Gifted Luminaire + Private Brass Engraving";
-          const artworkLabel = plaqueState.customFile
-            ? "Custom uploaded illustration (" + plaqueState.customFile + ")"
-            : (plaqueState.motif === "none" ? "Text only" : plaqueState.motif + " motif");
-          const spec = [
-            "Brass Plaque Specification:",
-            "- Finish: " + (FINISH_NAMES[plaqueState.finish] || plaqueState.finish),
-            "- Illustration: " + artworkLabel,
-            "- Line 1: " + (line1Input ? line1Input.value.trim() : ""),
-            "- Line 2: " + (line2Input ? line2Input.value.trim() : ""),
-            "- Placement: " + plaqueState.placement,
-            "- Packaging: Leather-belted smoked-oak crate, custom charcoal foam, Origin Pass, Installation Manual & Founder Letter"
-          ].join("\n");
-          if (noteEl) noteEl.value = spec;
-          const target = document.getElementById("gift-request");
-          if (target) target.scrollIntoView({ behavior: "smooth" });
-        });
-      }
-
-      const form = document.getElementById("giftForm");
+      const form = document.getElementById("giftPriceForm");
       const confirmEl = document.getElementById("giftConfirm");
       const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
       if (form) {
         form.addEventListener("submit", (e) => {
           e.preventDefault();
-          const optText = selectEl && selectEl.options[selectEl.selectedIndex] ? selectEl.options[selectEl.selectedIndex].textContent : "ORLUM Gift";
-          const name = document.getElementById("senderName").value.trim();
-          const email = document.getElementById("senderEmail").value.trim();
-          const tr = (k, v) => (window.ORLUM_I18N ? window.ORLUM_I18N.t(k, v) : k);
+          const name = document.getElementById("clientName").value.trim();
+          const email = document.getElementById("clientEmail").value.trim();
+          const city = document.getElementById("deliveryCity").value.trim();
+          const piece = document.getElementById("giftPiece").value;
+          const notes = document.getElementById("additionalNotes").value.trim();
+          const selected = Array.from(form.querySelectorAll('input[name="giftOptions"]:checked')).map((el) => el.value);
+
+          const bodyLines = [
+            "Piece: " + piece,
+            "Selected gift packaging: " + (selected.length ? selected.join("; ") : "Standard consultation"),
+            city ? "Delivery: " + city : "",
+            notes ? "Additional / Engraving notes: " + notes : ""
+          ].filter(Boolean).join("\n");
+
+          const mailHref = "mailto:atelier@orlum.lv?subject=" + encodeURIComponent("ORLUM Gift Packaging Price Request — " + piece) + "&body=" + encodeURIComponent(bodyLines);
+
           if (confirmEl) {
             confirmEl.innerHTML =
-              "<strong>" + esc(tr("gifts.form.confirmTitle", { name })) + "</strong><br />" +
-              esc(tr("gifts.form.confirmBody", { opt: optText, email })) + " " +
-              '<a href="mailto:atelier@orlum.lv?subject=' + encodeURIComponent("Gift Request — " + optText) + '" style="text-decoration:underline;">' + esc(tr("gifts.form.confirmMail")) + "</a>";
+              "<strong>Thank you, " + esc(name || "Guest") + ".</strong><br />" +
+              "Your price request for <strong>" + esc(piece) + "</strong> has been prepared for our Riga atelier (reply to " + esc(email) + " within 24 hours). " +
+              '<a href="' + mailHref + '" style="text-decoration:underline;text-underline-offset:3px;">Send directly via email →</a>';
             confirmEl.classList.add("show");
           }
-          form.reset();
         });
       }
     })();
