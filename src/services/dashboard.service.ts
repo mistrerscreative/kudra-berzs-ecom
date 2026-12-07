@@ -259,7 +259,7 @@ async function fetchVelocity(invoiceTotals: Map<string, number>): Promise<{
 
   const [statusHistoryRes, paidInvoicesRes, overdueInvoicesRes, staleOrdersDataRes] = await Promise.all([
     db().from('order_status_history').select('order_id, from_status, to_status, created_at').order('created_at', { ascending: true }),
-    db().from('invoices').select('issue_date, updated_at').eq('status', 'paid'),
+    db().from('invoices').select('issue_date, created_at').eq('status', 'paid'),
     db().from('invoices').select('id, invoice_number, client_name, due_date, status').eq('status', 'overdue').order('due_date', { ascending: true }).limit(5),
     db().from('orders').select('id, order_number, status, updated_at').not('status', 'in', '("received","shipped","problem")').lt('updated_at', sevenDaysAgo).order('updated_at', { ascending: true }).limit(5),
   ])
@@ -322,10 +322,10 @@ async function fetchVelocity(invoiceTotals: Map<string, number>): Promise<{
   }))
 
   // Avg days to payment
-  const paidInvoices = (paidInvoicesRes.data ?? []) as { issue_date: string; updated_at: string }[]
+  const paidInvoices = (paidInvoicesRes.data ?? []) as { issue_date: string; created_at: string }[]
   let avgDaysToPayment: number | null = null
   if (paidInvoices.length > 0) {
-    const totalDays = paidInvoices.reduce((sum, inv) => sum + daysBetween(inv.issue_date, inv.updated_at), 0)
+    const totalDays = paidInvoices.reduce((sum, inv) => sum + daysBetween(inv.issue_date, inv.created_at), 0)
     avgDaysToPayment = Math.round((totalDays / paidInvoices.length) * 10) / 10
   }
 
