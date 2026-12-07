@@ -55,8 +55,9 @@ const navCategories: NavCategory[] = [
   {
     label: 'Store',
     items: [
-      { label: 'Items',       path: '/admin/items',        pageKey: 'items',     Icon: IconItems },
-      { label: 'Collections', path: '/admin/collections', Icon: IconCollections },
+      { label: 'Items',         path: '/admin/items',       pageKey: 'items',     Icon: IconItems },
+      { label: 'Limit Auction', path: '/admin/auctions',    Icon: IconInvoices },
+      { label: 'Collections',   path: '/admin/collections', Icon: IconCollections },
       { label: 'Clients',   path: '/admin/clients',    pageKey: 'clients',   Icon: IconClients },
       { label: 'Purchases',   path: '/admin/purchases',   pageKey: 'purchases', badgeKey: 'purchases', Icon: IconPurchases },
       { label: 'Blog',        path: '/admin/blog',        Icon: IconBlog },

@@ -3772,6 +3772,147 @@
         transform: none !important;
       }
     }
+
+    /* ── Limit Auction Editorial Banner (placed right after Vault items) ── */
+    .auction-banner-section {
+      padding: 64px 0 88px;
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--line-light);
+    }
+    .auction-banner-section.is-hidden { display: none; }
+    .auction-banner-card {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      background: #0e0c0a;
+      color: var(--ink-ivory);
+      border: 1px solid rgba(20, 17, 14, 0.14);
+      overflow: hidden;
+    }
+    .auction-banner-media {
+      position: relative;
+      min-height: 340px;
+      background: #080706;
+      overflow: hidden;
+    }
+    .auction-banner-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .auction-banner-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 13px;
+      background: rgba(14, 12, 10, 0.86);
+      border: 1px solid rgba(247, 243, 236, 0.22);
+      font-size: 0.6rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-ivory);
+    }
+    .auction-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      flex-shrink: 0;
+    }
+    .auction-banner-body {
+      padding: 46px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 18px;
+    }
+    .auction-banner-kicker {
+      font-size: 0.64rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+    .auction-banner-title {
+      font-size: clamp(1.6rem, 3vw, 2.45rem);
+      font-weight: 200;
+      line-height: 1.16;
+      letter-spacing: 0.02em;
+      color: var(--ink-ivory);
+      margin: 0;
+    }
+    .auction-banner-desc {
+      font-size: 0.88rem;
+      line-height: 1.75;
+      color: rgba(247, 243, 236, 0.72);
+      max-width: 52ch;
+      margin: 0;
+    }
+    .auction-banner-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 28px;
+      padding: 14px 0;
+      border-top: 1px solid rgba(247, 243, 236, 0.12);
+      border-bottom: 1px solid rgba(247, 243, 236, 0.12);
+      font-variant-numeric: tabular-nums;
+    }
+    .auction-meta-col span {
+      display: block;
+      font-size: 0.56rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(247, 243, 236, 0.52);
+      margin-bottom: 4px;
+    }
+    .auction-meta-col strong {
+      font-size: 0.96rem;
+      font-weight: 400;
+      color: var(--ink-ivory);
+    }
+    .auction-timer-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      align-self: flex-start;
+      margin-top: 4px;
+      padding: 15px 24px;
+      background: #ffffff;
+      color: #0e0c0a;
+      border: 1px solid #ffffff;
+      font-family: var(--font);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      font-variant-numeric: tabular-nums;
+      transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease);
+    }
+    .auction-timer-btn:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #0e0c0a;
+    }
+    .auction-timer-pill {
+      padding: 4px 10px;
+      background: #0e0c0a;
+      color: #ffffff;
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+    }
+    @media (max-width: 900px) {
+      .auction-banner-card { grid-template-columns: 1fr; }
+      .auction-banner-media { min-height: 250px; aspect-ratio: 4 / 3; }
+      .auction-banner-body { padding: 32px 24px; }
+    }
+    @media (max-width: 600px) {
+      .auction-banner-section { padding: 48px 0 64px; }
+      .auction-timer-btn { width: 100%; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    }
   </style>
 </head>
 <body data-business-category="lighting-atelier" data-i18n-title="home.title">
@@ -4006,6 +4147,47 @@
         </div>
 
         <div class="vault-grid" id="vaultGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Limit Auction Banner (1 Featured Lot Controlled from Admin) -->
+    <section class="auction-banner-section" id="limitAuctionBanner" aria-label="Featured Limit Auction">
+      <div class="container">
+        <div class="auction-banner-card">
+          <div class="auction-banner-media">
+            <img id="auctionBannerImg" src="images/branch-ceiling-xl-edison.jpg" alt="Vidzeme Canopy Hanging Light · III — Limit Auction Lot" loading="lazy" />
+            <span class="auction-banner-badge">
+              <span class="auction-live-dot" aria-hidden="true"></span>
+              <span id="auctionBannerStatus">Limit Auction Live</span>
+            </span>
+          </div>
+          <div class="auction-banner-body">
+            <p class="auction-banner-kicker" id="auctionBannerKicker">Winter 2026 Limit Auction · Registered Bidders Only</p>
+            <h2 class="auction-banner-title" id="auctionBannerTitle">Vidzeme Canopy Hanging Light · III</h2>
+            <p class="auction-banner-desc" id="auctionBannerDesc">
+              A time-limited private auction with predefined bidding rules for one singular 1-of-1 sculpture. Registered ORLUM collector account required to bid.
+            </p>
+            <div class="auction-banner-meta">
+              <div class="auction-meta-col">
+                <span id="auctionBannerBidLabel">Starting Bid</span>
+                <strong id="auctionBannerBidValue">€3,800</strong>
+              </div>
+              <div class="auction-meta-col">
+                <span>Min Step</span>
+                <strong id="auctionBannerStep">+€200</strong>
+              </div>
+              <div class="auction-meta-col">
+                <span>Limit Rules</span>
+                <strong id="auctionBannerLimit">Max 5 Bids / Account</strong>
+              </div>
+            </div>
+            <a href="/auction" class="auction-timer-btn" id="auctionTimerBtn">
+              <span>Enter Limit Auction</span>
+              <span class="auction-timer-pill" id="auctionBannerTimer">05D 00H 00M 00S</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -5680,6 +5862,121 @@
             renderV2Pieces();
           }
         } catch {}
+      })();
+
+      // ── Live Limit Auction Banner Loader & Countdown ──
+      (async function initLimitAuctionBanner() {
+        const section = document.getElementById("limitAuctionBanner");
+        if (!section) return;
+
+        let auction = null;
+        try {
+          const resp = await fetch("/api/auction?t=" + Date.now());
+          if (resp.ok) {
+            const payload = await resp.json();
+            if (payload && payload.source === "supabase") {
+              auction = payload.auction; // null means admin hid banner
+            } else if (payload && payload.auction) {
+              auction = payload.auction;
+            }
+          }
+        } catch {}
+
+        // Support local admin preview override when Supabase migration is pending
+        try {
+          const rawOverride = localStorage.getItem("orlum_limit_auction_override_v1");
+          if (rawOverride) {
+            const localAuction = JSON.parse(rawOverride);
+            if (localAuction && typeof localAuction.show_on_homepage === "boolean") {
+              auction = localAuction.show_on_homepage ? localAuction : null;
+            }
+          }
+        } catch {}
+
+        if (auction === null) {
+          // If explicitly disabled by admin, hide the banner; if unreachable offline, keep default Vidzeme Canopy lot
+          const now = new Date();
+          const dayStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate(), 18, 0, 0));
+          const hadExplicitHide = (() => {
+            try {
+              const o = JSON.parse(localStorage.getItem("orlum_limit_auction_override_v1") || "null");
+              return o && o.show_on_homepage === false;
+            } catch { return false; }
+          })();
+          if (hadExplicitHide) {
+            section.classList.add("is-hidden");
+            return;
+          }
+          auction = {
+            piece_name: "Vidzeme Canopy Hanging Light · III",
+            piece_image: "images/branch-ceiling-xl-edison.jpg",
+            title: "Winter 2026 Limit Auction · Lot III",
+            description: "A time-limited private auction with predefined bidding rules for one singular 1-of-1 sculpture. Registered ORLUM collector account required to bid.",
+            status: "live",
+            starts_at: new Date(now.getTime() - 3600000).toISOString(),
+            ends_at: new Date(dayStart.getTime() + 5 * 86400000).toISOString(),
+            starting_bid_cents: 380000,
+            current_bid_cents: 0,
+            min_increment_cents: 20000,
+            max_bids_per_bidder: 5
+          };
+        }
+
+        if (auction.status === "draft") {
+          section.classList.add("is-hidden");
+          return;
+        }
+
+        const fmtEur = (cents) => "€" + Math.round((cents || 0) / 100).toLocaleString("en-IE");
+        const imgEl = document.getElementById("auctionBannerImg");
+        const kickerEl = document.getElementById("auctionBannerKicker");
+        const titleEl = document.getElementById("auctionBannerTitle");
+        const descEl = document.getElementById("auctionBannerDesc");
+        const bidLabelEl = document.getElementById("auctionBannerBidLabel");
+        const bidValEl = document.getElementById("auctionBannerBidValue");
+        const stepEl = document.getElementById("auctionBannerStep");
+        const limitEl = document.getElementById("auctionBannerLimit");
+        const statusEl = document.getElementById("auctionBannerStatus");
+        const timerEl = document.getElementById("auctionBannerTimer");
+
+        if (imgEl && auction.piece_image) imgEl.src = auction.piece_image;
+        if (kickerEl) kickerEl.textContent = (auction.title || "Limit Auction") + " · Registered Account Required";
+        if (titleEl && auction.piece_name) titleEl.textContent = auction.piece_name;
+        if (descEl && auction.description) descEl.textContent = auction.description;
+        if (bidLabelEl) bidLabelEl.textContent = auction.current_bid_cents > 0 ? "Current Bid" : "Starting Bid";
+        if (bidValEl) bidValEl.textContent = fmtEur(auction.current_bid_cents > 0 ? auction.current_bid_cents : auction.starting_bid_cents);
+        if (stepEl) stepEl.textContent = "+" + fmtEur(auction.min_increment_cents || 20000);
+        if (limitEl) limitEl.textContent = "Max " + (auction.max_bids_per_bidder || 5) + " Bids / Account";
+
+        const pad2 = (n) => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+        const tick = () => {
+          const nowMs = Date.now();
+          const startMs = auction.starts_at ? new Date(auction.starts_at).getTime() : 0;
+          const endMs = auction.ends_at ? new Date(auction.ends_at).getTime() : 0;
+          const beforeStart = startMs > nowMs;
+          const diff = Math.max(0, (beforeStart ? startMs : endMs) - nowMs);
+
+          if (statusEl) {
+            statusEl.textContent = auction.status === "ended" || (!beforeStart && diff <= 0)
+              ? "Auction Ended"
+              : beforeStart
+                ? "Opens Soon"
+                : "Limit Auction Live";
+          }
+          if (timerEl) {
+            if (auction.status === "ended" || (!beforeStart && diff <= 0)) {
+              timerEl.textContent = "ENDED";
+            } else {
+              const d = Math.floor(diff / 86400000);
+              const h = Math.floor((diff % 86400000) / 3600000);
+              const m = Math.floor((diff % 3600000) / 60000);
+              const s = Math.floor((diff % 60000) / 1000);
+              timerEl.textContent = pad2(d) + "D " + pad2(h) + "H " + pad2(m) + "M " + pad2(s) + "S";
+            }
+          }
+        };
+        tick();
+        setInterval(tick, 1000);
       })();
     })();
   </script>

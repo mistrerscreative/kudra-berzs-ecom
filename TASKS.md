@@ -70,6 +70,7 @@
 - [x] Add multimodal Nano Banana 2 (`gemini-3.1-flash-image-preview`) branch-to-lamp pipeline in `src/services/aiGeneration.service.ts` + server fallback `api/generate-lamp-photo.js`
 - [x] Create `src/components/admin/LampPhotoStudioModal.tsx` (camera/library upload, antique lightbulbs + count, LED strip length + suspension cord length, white/transparent PNG cutout, multi-angle studio generation)
 - [x] Wire AI Photo Studio launch buttons on every item card, list row, and Images section in `src/pages/admin/ItemsPage.tsx`
+- [x] Build Limit Auction system (`supabase/migrations/043_limit_auctions.sql`, `src/services/auction.service.ts`, `/auction` Limit Auction Room with registered account gate, `/admin/auctions` single-product manager, `api/auction.js`, and main page banner after items in `public/kudra-landing.html`)
 
 ## Phase 8 — Polish
 - [ ] Loading skeletons for all lists
