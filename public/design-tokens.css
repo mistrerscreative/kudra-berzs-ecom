@@ -240,3 +240,12 @@ html.orlum-motion .orlum-anim.is-settled {
     will-change: auto !important;
   }
 }
+
+/* Mobile UI/UX ergonomics across all pages: prevent iOS Safari auto-zoom on form fields */
+@media (max-width: 768px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+  select,
+  textarea {
+    font-size: 16px !important;
+  }
+}
