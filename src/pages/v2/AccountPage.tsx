@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '../../stores/useAuthStore'
 import { useCustomerStore } from '../../stores/useCustomerStore'
@@ -7,6 +7,7 @@ import { ProfileTab } from '../../components/account/ProfileTab'
 import { DeliveryTab } from '../../components/account/DeliveryTab'
 import { OrderCard } from '../../components/account/OrderCard'
 import { LibraryTab } from '../../components/account/LibraryTab'
+import { OrlumHeader } from '../../components/layout/OrlumHeader'
 import type { Purchase } from '../../types/Purchase.types'
 import { AuthGate } from '../../components/account/AuthGate'
 import { getPurchasesByEmail } from '../../services/purchases.service'
@@ -178,6 +179,8 @@ function PurchaseCard({ purchase, t: tFn }: { purchase: Purchase; t: (key: strin
 
 export const AccountPage = () => {
   const { t } = useTranslation()
+  const [searchParams] = useSearchParams()
+  const initialAuthTab = searchParams.get('mode') === 'register' ? 'register' : 'signin'
   const { user, isCustomer, isLoading: authLoading, initialize, logout } = useAuthStore()
   const { orders, statusHistory, isLoading, client } = useCustomerStore()
   const [activeTab, setActiveTab] = useState<Tab>('orders')
@@ -199,16 +202,20 @@ export const AccountPage = () => {
 
   if (authLoading) {
     return (
-      <div className="min-h-screen pt-[7.25rem] bg-[#F8F7F4] flex items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#1F1F1F] border-t-transparent" />
+      <div className="min-h-screen bg-[#fbf9f6]">
+        <OrlumHeader activePage="account" isSignedIn={false} />
+        <div className="flex items-center justify-center py-36">
+          <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#1F1F1F] border-t-transparent" />
+        </div>
       </div>
     )
   }
 
   if (!user || !isCustomer) {
     return (
-      <div className="min-h-screen pt-[7.25rem] bg-[#F8F7F4]">
-        <div className="max-w-md mx-auto px-6 py-16 md:py-24">
+      <div className="min-h-screen bg-[#fbf9f6]">
+        <OrlumHeader activePage="account" isSignedIn={false} />
+        <div className="max-w-md mx-auto px-6 py-14 md:py-20">
           <div className="text-center mb-10">
             <p className="text-[11px] font-sans tracking-[0.3em] uppercase text-[#8A8582] mb-3">{t('accountPage.myAccount')}</p>
             <h1 className="text-3xl md:text-4xl font-serif font-light tracking-wide text-[#1F1F1F] mb-2">
@@ -217,7 +224,7 @@ export const AccountPage = () => {
             <p className="font-serif text-sm text-[#8A8582]">{t('accountPage.signInPrompt')}</p>
           </div>
           <div className="border border-[#E5E2DC] bg-white p-6 md:p-8">
-            <AuthGate />
+            <AuthGate initialTab={initialAuthTab} />
           </div>
         </div>
       </div>
@@ -225,21 +232,35 @@ export const AccountPage = () => {
   }
 
   return (
-    <div className="min-h-screen pt-[7.25rem] bg-[#F8F7F4]">
-      <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-16 md:py-24">
-        <div className="flex items-center justify-between mb-12">
+    <div className="min-h-screen bg-[#fbf9f6]">
+      <OrlumHeader
+        activePage="account"
+        isSignedIn={true}
+        userEmail={user.email}
+        onSignOut={async () => { await logout() }}
+      />
+      <div className="max-w-[1200px] mx-auto px-6 md:px-12 py-12 md:py-16">
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
           <div>
             <p className="text-[11px] font-sans tracking-[0.3em] uppercase text-[#8A8582] mb-2">{t('accountPage.myAccount')}</p>
             <h1 className="text-3xl md:text-4xl font-serif font-light tracking-wide text-[#1F1F1F]">
-              {t('accountPage.welcomeName', { name: client?.full_name || user.name || 'Customer' })}
+              {t('accountPage.welcomeName', { name: client?.full_name || user.name || 'Collector' })}
             </h1>
           </div>
-          <button
-            onClick={async () => { await logout(); }}
-            className="border border-[#E5E2DC] px-6 py-3 text-[11px] font-sans tracking-[0.2em] uppercase text-[#8A8582] hover:border-[#1F1F1F] hover:text-[#1F1F1F] transition-colors"
-          >
-            {t('accountPage.signOut')}
-          </button>
+          <div className="flex items-center gap-3">
+            <a
+              href="/auction"
+              className="border border-[#1F1F1F] bg-[#1F1F1F] px-5 py-3 text-[11px] font-sans tracking-[0.2em] uppercase text-white hover:bg-[#333] transition-colors"
+            >
+              Limit Auction →
+            </a>
+            <button
+              onClick={async () => { await logout(); }}
+              className="border border-[#E5E2DC] px-6 py-3 text-[11px] font-sans tracking-[0.2em] uppercase text-[#8A8582] hover:border-[#1F1F1F] hover:text-[#1F1F1F] transition-colors"
+            >
+              {t('accountPage.signOut')}
+            </button>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-8 md:gap-12">
@@ -287,12 +308,12 @@ export const AccountPage = () => {
                     </svg>
                     <p className="font-serif text-sm text-[#1F1F1F] mb-1">{t('accountPage.noOrdersYet')}</p>
                     <p className="text-[11px] text-[#8A8582] mb-6">{t('accountPage.ordersAppearHere')}</p>
-                    <Link
-                      to="/v2/mon-monogram"
+                    <a
+                      href="/collections.html"
                       className="inline-block border border-[#E5E2DC] px-6 py-3 text-[11px] font-sans tracking-[0.2em] uppercase text-[#1F1F1F] hover:border-[#1F1F1F] transition-colors"
                     >
-                      {t('accountPage.buildChest')}
-                    </Link>
+                      Explore Vault Collection
+                    </a>
                   </div>
                 ) : (
                   <div className="space-y-4">
@@ -322,12 +343,12 @@ export const AccountPage = () => {
                     </svg>
                     <p className="font-serif text-sm text-[#1F1F1F] mb-1">{t('accountPage.noPurchasesYet')}</p>
                     <p className="text-[11px] text-[#8A8582] mb-6">{t('accountPage.purchasesAppearHere')}</p>
-                    <Link
-                      to="/v2/collection"
+                    <a
+                      href="/collections.html"
                       className="inline-block border border-[#E5E2DC] px-6 py-3 text-[11px] font-sans tracking-[0.2em] uppercase text-[#1F1F1F] hover:border-[#1F1F1F] transition-colors"
                     >
                       {t('accountPage.browseCollection')}
-                    </Link>
+                    </a>
                   </div>
                 ) : (
                   <div className="space-y-5">

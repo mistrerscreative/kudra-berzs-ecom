@@ -7,13 +7,14 @@ type ActiveTab = 'signin' | 'register'
 type FormStatus = 'idle' | 'loading' | 'success' | 'registered'
 
 interface AuthGateProps {
+  initialTab?: ActiveTab
   onSuccess?: () => void
   onRegistered?: () => void
 }
 
-export function AuthGate({ onSuccess, onRegistered }: AuthGateProps) {
+export function AuthGate({ initialTab = 'signin', onSuccess, onRegistered }: AuthGateProps) {
   const { t } = useTranslation()
-  const [tab, setTab] = useState<ActiveTab>('signin')
+  const [tab, setTab] = useState<ActiveTab>(initialTab)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [confirmPassword, setConfirmPassword] = useState('')

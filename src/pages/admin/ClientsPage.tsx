@@ -29,6 +29,7 @@ export function ClientsPage() {
 
   const [viewMode, setViewMode] = useState<ViewMode>('table')
   const [search, setSearch] = useState('')
+  const [onlyRegistered, setOnlyRegistered] = useState(false)
   const [showFilterModal, setShowFilterModal] = useState(false)
   // Applied filters
   const [filterCountry, setFilterCountry] = useState('')
@@ -48,12 +49,18 @@ export function ClientsPage() {
     [clients],
   )
 
-  const activeFilterCount = [filterCountry, filterStatus, filterDateFrom, filterDateTo, search].filter(Boolean).length
+  const registeredCount = useMemo(
+    () => clients.filter((c) => Boolean(c.user_id)).length,
+    [clients],
+  )
+
+  const activeFilterCount = [filterCountry, filterStatus, filterDateFrom, filterDateTo, search, onlyRegistered ? 'reg' : ''].filter(Boolean).length
 
   // Filtered clients
   const filtered = useMemo(() => {
     const q = search.toLowerCase().trim()
     return clients.filter((c) => {
+      if (onlyRegistered && !c.user_id) return false
       // Search
       if (q) {
         const match =
@@ -71,7 +78,7 @@ export function ClientsPage() {
       if (filterDateTo && c.created_at > filterDateTo + 'T23:59:59') return false
       return true
     })
-  }, [clients, search, filterCountry, filterStatus, filterDateFrom, filterDateTo])
+  }, [clients, search, onlyRegistered, filterCountry, filterStatus, filterDateFrom, filterDateTo])
 
   function openFilterModal() {
     setDraftSearch(search)
@@ -102,7 +109,21 @@ export function ClientsPage() {
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-xl sm:text-2xl font-bold text-stone-800">Clients</h1>
+        <div className="flex flex-wrap items-center gap-3">
+          <h1 className="text-xl sm:text-2xl font-bold text-stone-800">Clients</h1>
+          <button
+            type="button"
+            onClick={() => setOnlyRegistered((prev) => !prev)}
+            className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-xs font-medium transition-colors ${
+              onlyRegistered
+                ? 'border-emerald-600 bg-emerald-600 text-white'
+                : 'border-emerald-200 bg-emerald-50 text-emerald-800 hover:bg-emerald-100'
+            }`}
+          >
+            <span className={`h-1.5 w-1.5 rounded-full ${onlyRegistered ? 'bg-white' : 'bg-emerald-500'}`} />
+            Registered Accounts ({registeredCount})
+          </button>
+        </div>
 
         <div className="flex items-center gap-2 flex-1 justify-end">
           {/* Filter button */}
@@ -256,12 +277,19 @@ export function ClientsPage() {
                     className="border-b border-stone-100 hover:bg-amber-50/30 transition-colors"
                   >
                     <td className="whitespace-nowrap px-6 py-4 font-medium text-stone-900">
-                      <Link
-                        to={`/admin/clients/${client.id}`}
-                        className="text-amber-700 underline-offset-2 hover:underline"
-                      >
-                        {client.full_name}
-                      </Link>
+                      <div className="flex items-center gap-2">
+                        <Link
+                          to={`/admin/clients/${client.id}`}
+                          className="text-amber-700 underline-offset-2 hover:underline"
+                        >
+                          {client.full_name}
+                        </Link>
+                        {client.user_id && (
+                          <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-200">
+                            Account
+                          </span>
+                        )}
+                      </div>
                     </td>
                     <td className="whitespace-nowrap px-6 py-4">
                       <Badge variant={client.status}>
@@ -345,7 +373,14 @@ export function ClientsPage() {
                   className="flex flex-col gap-3 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm transition-all hover:shadow-md"
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="font-semibold text-stone-800">{client.full_name}</span>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-semibold text-stone-800">{client.full_name}</span>
+                      {client.user_id && (
+                        <span className="inline-flex items-center rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-emerald-700 ring-1 ring-emerald-200">
+                          Account
+                        </span>
+                      )}
+                    </div>
                     <Badge variant={client.status}>
                       {client.status.charAt(0).toUpperCase() + client.status.slice(1)}
                     </Badge>

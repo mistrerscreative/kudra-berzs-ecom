@@ -3,6 +3,7 @@ import { useCountdown, useFeaturedAuction } from '../../hooks/useAuction'
 import { formatEurFromCents, placeAuctionBid } from '../../services/auction.service'
 import { getSession, onAuthStateChange, signOut } from '../../services/auth.service'
 import { AuctionAuthGate } from '../../components/auction/AuctionAuthGate'
+import { OrlumHeader } from '../../components/layout/OrlumHeader'
 
 interface AuthUserSummary {
   id: string
@@ -110,42 +111,15 @@ export const AuctionPage = () => {
 
   return (
     <div className="min-h-screen bg-[#fbf9f6] text-[#14110e]" style={{ fontFamily: "'Montserrat', -apple-system, sans-serif" }}>
-      {/* Editorial Header */}
-      <header className="sticky top-0 z-40 border-b border-stone-200 bg-[#fbf9f6]/95 backdrop-blur-md">
-        <div className="mx-auto flex h-[74px] max-w-[1260px] items-center justify-between px-5 sm:px-9">
-          <a href="/kudra-landing.html" className="text-base font-light uppercase tracking-[0.34em] text-[#14110e]">
-            ORLUM
-          </a>
-          <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
-            <a href="/about.html" className="text-[11px] uppercase tracking-[0.22em] text-stone-600 hover:text-[#14110e]">About</a>
-            <a href="/collections.html" className="text-[11px] uppercase tracking-[0.22em] text-stone-600 hover:text-[#14110e]">Collections</a>
-            <a href="/passport.html" className="text-[11px] uppercase tracking-[0.22em] text-stone-600 hover:text-[#14110e]">Passport</a>
-            <a href="/gifts.html" className="text-[11px] uppercase tracking-[0.22em] text-stone-600 hover:text-[#14110e]">Gifts</a>
-            <a href="/auction" className="border-b border-[#c99252] pb-1 text-[11px] uppercase tracking-[0.22em] text-[#14110e]">Auction</a>
-          </nav>
-          <div className="flex items-center gap-3">
-            {user ? (
-              <div className="flex items-center gap-3">
-                <span className="hidden text-[11px] tracking-wide text-stone-600 sm:inline">{user.email}</span>
-                <button
-                  type="button"
-                  onClick={async () => { await signOut(); setUser(null) }}
-                  className="border border-stone-300 px-3 py-1.5 text-[10px] uppercase tracking-[0.2em] text-stone-700 hover:border-[#14110e] hover:text-[#14110e]"
-                >
-                  Sign Out
-                </button>
-              </div>
-            ) : (
-              <a
-                href="/kudra-landing.html#collection"
-                className="border border-[#14110e] px-3.5 py-2 text-[10px] uppercase tracking-[0.2em] text-[#14110e] hover:bg-[#14110e] hover:text-white"
-              >
-                Back to Vault
-              </a>
-            )}
-          </div>
-        </div>
-      </header>
+      <OrlumHeader
+        activePage="auction"
+        isSignedIn={Boolean(user)}
+        userEmail={user?.email}
+        onSignOut={async () => {
+          await signOut()
+          setUser(null)
+        }}
+      />
 
       <main className="mx-auto max-w-[1260px] px-5 py-10 sm:px-9 sm:py-14">
         {isLoading ? (
