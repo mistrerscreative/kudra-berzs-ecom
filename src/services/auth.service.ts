@@ -1,4 +1,5 @@
 import { supabase, supabaseAdmin, db } from './supabaseClient'
+import { ensureCustomerClient } from './customer.service'
 import type { RoleName } from '../types/Roles.types'
 
 export interface Profile {
@@ -27,6 +28,10 @@ export async function signUp(email: string, password: string, name: string) {
       .from('profiles')
       .update({ name })
       .eq('id', data.user.id)
+    // Ensure a client record exists immediately so the registrant is visible in Admin -> Clients
+    await ensureCustomerClient(data.user.id, email.trim(), name.trim()).catch((err) =>
+      console.warn('ensureCustomerClient on signUp failed:', err),
+    )
   }
   return data
 }

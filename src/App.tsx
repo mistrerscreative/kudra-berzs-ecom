@@ -133,7 +133,6 @@ const router = createBrowserRouter([
       { path: 'terms', element: wrap(TermsPage) },
       { path: 'shipping-returns', element: wrap(ShippingReturnsPage) },
       { path: 'care-repairs', element: wrap(CareRepairsPage) },
-      { path: 'account', element: wrap(AccountPage) },
       { path: 'v2/design-gallery', element: wrap(DesignGalleryPage) },
       { path: 'v2/checkout/:slug', element: wrap(CheckoutPage) },
       { path: 'v2/checkout', element: wrap(EcommerceCheckoutPage) },
@@ -141,6 +140,10 @@ const router = createBrowserRouter([
       { path: 'v2/our-story', element: wrap(OurStoryPage) },
       { path: '*', element: wrap(NotFoundPage) },
     ],
+  },
+  {
+    path: '/account',
+    element: wrap(AccountPage),
   },
   {
     path: '/auction',

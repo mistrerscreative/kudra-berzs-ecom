@@ -2499,6 +2499,66 @@
         align-items: center;
         gap: 14px;
       }
+      .orlum-account-btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 999px;
+        border: 1px solid currentColor;
+        border-color: color-mix(in srgb, currentColor 24%, transparent);
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+        flex-shrink: 0;
+      }
+      .orlum-account-btn:hover {
+        border-color: color-mix(in srgb, currentColor 60%, transparent);
+      }
+      .orlum-account-btn svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        fill: none;
+      }
+      .orlum-account-dot {
+        position: absolute;
+        top: 6px;
+        right: 6px;
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #c99252;
+      }
+      .orlum-mobile-auth-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        min-height: 48px;
+        margin-bottom: 10px;
+        padding: 13px 20px;
+        background: transparent;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.34);
+        border-radius: 6px;
+        font-size: 0.68rem;
+        font-weight: 500;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+      .orlum-mobile-auth-btn svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        stroke-width: 1.5;
+        fill: none;
+      }
       .orlum-mobile-langs {
         display: flex;
         flex-wrap: nowrap;
@@ -2704,6 +2764,7 @@
       }
       @media (max-width: 900px) {
         .site-header .orlum-lang-wrap { display: none !important; }
+        .site-header .orlum-account-btn { display: none !important; }
         .site-header .orlum-header-right { display: contents !important; }
         .site-header .orlum-header-right .header-cta { display: none !important; }
         .site-header .header-inner {
@@ -2800,8 +2861,28 @@
     );
   }
 
+  function isCustomerSignedIn() {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i) || "";
+        if (key.startsWith("sb-") && key.endsWith("-auth-token") && !key.includes("admin")) {
+          const raw = localStorage.getItem(key);
+          if (raw && raw.includes("access_token")) return true;
+        }
+      }
+    } catch {}
+    return false;
+  }
+
+  const ACCOUNT_ICON_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />' +
+    "</svg>";
+
   function mountSwitchers() {
-    // 1. Desktop / Header switcher
+    const signedIn = isCustomerSignedIn();
+
+    // 1. Desktop / Header switcher + human Account icon
     let host = document.querySelector(".orlum-lang-wrap");
     if (!host) {
       host = document.createElement("div");
@@ -2825,6 +2906,27 @@
       }
     }
     host.innerHTML = buildDropdownHtml();
+
+    // Mount desktop human Account icon once
+    const headerContainer =
+      document.querySelector(".site-header .header-tools") ||
+      document.querySelector(".site-header .orlum-header-right");
+    if (headerContainer) {
+      let accBtn = headerContainer.querySelector(".orlum-account-btn");
+      if (!accBtn) {
+        accBtn = document.createElement("a");
+        accBtn.className = "orlum-account-btn";
+        accBtn.href = "/account";
+        const cta = headerContainer.querySelector(".header-cta");
+        const burger = headerContainer.querySelector(".burger-btn");
+        const anchor = cta || burger || null;
+        headerContainer.insertBefore(accBtn, anchor);
+      }
+      const accLabel = signedIn ? "My Account" : "Sign In / Register";
+      accBtn.setAttribute("aria-label", accLabel);
+      accBtn.setAttribute("title", accLabel);
+      accBtn.innerHTML = ACCOUNT_ICON_SVG + (signedIn ? '<span class="orlum-account-dot" aria-hidden="true"></span>' : "");
+    }
 
     const trigger = host.querySelector(".orlum-lang-trigger");
     if (trigger) {
@@ -2869,6 +2971,17 @@
             }
           }
         });
+        if (!menuPanel.querySelector(".orlum-mobile-auth-btn")) {
+          const authBtn = document.createElement("a");
+          authBtn.className = "orlum-mobile-auth-btn";
+          authBtn.href = "/account";
+          authBtn.innerHTML = ACCOUNT_ICON_SVG + "<span>" + (signedIn ? "My Account" : "Sign In / Register") + "</span>";
+          authBtn.addEventListener("click", () => {
+            const closeBtn = document.getElementById("closeMobileBtn");
+            if (closeBtn) closeBtn.click();
+          });
+          mobileFoot.parentNode.insertBefore(authBtn, mobileFoot);
+        }
         if (!menuPanel.querySelector(".orlum-mobile-cta")) {
           const cta = document.createElement("a");
           cta.className = "orlum-mobile-cta";
