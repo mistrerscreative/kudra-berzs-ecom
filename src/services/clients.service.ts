@@ -75,6 +75,8 @@ export async function findOrCreateClient(contact: {
 }
 
 export async function deleteClient(id: string): Promise<void> {
+  // Detach any e-commerce orders referencing this client (FK has no ON DELETE SET NULL)
+  await db().from('ecommerce_orders').update({ client_id: null }).eq('client_id', id)
   const { error } = await db()
     .from('clients')
     .delete()

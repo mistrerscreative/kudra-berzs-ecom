@@ -515,7 +515,7 @@ function AddUserModal({ currentUserId, onAdd, onClose }: AddUserModalProps) {
     try {
       const newUserId = await createUserWithRole(email.trim(), password, name.trim(), role)
       if (currentUserId) {
-        await logActivity(currentUserId, newUserId, 'user_created', '', role)
+        await logActivity(currentUserId, newUserId, 'user_created', '', role).catch(() => {})
       }
       onAdd()
     } catch (err) {
@@ -543,7 +543,7 @@ function AddUserModal({ currentUserId, onAdd, onClose }: AddUserModalProps) {
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-stone-500">Email</label>
-            <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setError('') }} placeholder="john@sundun.com" className="w-full rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-colors" />
+            <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setError('') }} placeholder="name@orlum.lv" className="w-full rounded-xl border border-stone-200 bg-white px-4 py-2.5 text-sm focus:border-amber-500 focus:ring-2 focus:ring-amber-200 focus:outline-none transition-colors" />
           </div>
           <div>
             <label className="mb-1 block text-xs font-medium text-stone-500">Password</label>
@@ -725,6 +725,8 @@ function UsersTab() {
   const [users, setUsers] = useState<RoleUser[]>([])
   const [loading, setLoading] = useState(true)
   const [showAddUser, setShowAddUser] = useState(false)
+  const [confirmDeleteUser, setConfirmDeleteUser] = useState<RoleUser | null>(null)
+  const [deletingUserId, setDeletingUserId] = useState<string | null>(null)
   const [passwordUserId, setPasswordUserId] = useState<string | null>(null)
   const [newPassword, setNewPassword] = useState('')
   const [savingPassword, setSavingPassword] = useState(false)
@@ -752,18 +754,23 @@ function UsersTab() {
 
   useEffect(() => { loadUsers() }, [loadUsers])
 
-  async function handleDeleteUser(id: string) {
-    if (!window.confirm('Remove this user?')) return
-    const target = users.find((u) => u.id === id)
+  async function handleConfirmDeleteUser() {
+    if (!confirmDeleteUser) return
+    const target = confirmDeleteUser
+    setDeletingUserId(target.id)
     try {
-      await deleteProfile(id)
-      if (currentUserId && target) {
-        await logActivity(currentUserId, id, 'user_deleted', target.role, target.name)
+      await deleteProfile(target.id)
+      // Remove immediately from UI before non-fatal audit logging
+      setUsers((prev) => prev.filter((u) => u.id !== target.id))
+      setConfirmDeleteUser(null)
+      if (currentUserId) {
+        logActivity(currentUserId, null, 'user_deleted', target.role, `${target.name} (${target.email})`).catch(() => {})
       }
-      setUsers((prev) => prev.filter((u) => u.id !== id))
       showToast('User deleted successfully', 'success')
     } catch (err) {
       showToast(err instanceof Error ? err.message : 'Failed to delete user', 'error')
+    } finally {
+      setDeletingUserId(null)
     }
   }
 
@@ -772,7 +779,7 @@ function UsersTab() {
     try {
       await updateProfileRole(userId, newRole)
       if (currentUserId) {
-        await logActivity(currentUserId, userId, 'role', oldRole, newRole)
+        logActivity(currentUserId, userId, 'role', oldRole, newRole).catch(() => {})
       }
       setUsers((prev) => prev.map((u) => u.id === userId ? { ...u, role: newRole } : u))
       showToast('Role updated successfully', 'success')
@@ -790,7 +797,7 @@ function UsersTab() {
     try {
       await setUserPassword(userId, newPassword)
       if (currentUserId) {
-        await logActivity(currentUserId, userId, 'password_reset', '', 'changed')
+        logActivity(currentUserId, userId, 'password_reset', '', 'changed').catch(() => {})
       }
       showToast('Password updated', 'success')
       setPasswordUserId(null)
@@ -902,7 +909,7 @@ function UsersTab() {
                         </button>
                       )}
                       {user.id !== currentUserId && (
-                        <DeleteBtn onClick={() => handleDeleteUser(user.id)} />
+                        <DeleteBtn onClick={() => setConfirmDeleteUser(user)} />
                       )}
                     </div>
                   </td>
@@ -919,6 +926,41 @@ function UsersTab() {
           onAdd={() => { loadUsers(); setShowAddUser(false); showToast('User created successfully', 'success') }}
           onClose={() => setShowAddUser(false)}
         />
+      )}
+
+      {confirmDeleteUser && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4"
+          onClick={() => !deletingUserId && setConfirmDeleteUser(null)}
+        >
+          <div
+            className="w-full max-w-sm rounded-xl border border-zinc-200 bg-white p-6 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-base font-semibold text-black">Remove team user?</h3>
+            <p className="mt-2 text-sm text-zinc-600">
+              Remove <strong>{confirmDeleteUser.name}</strong> ({confirmDeleteUser.email})? This permanently revokes their admin access.
+            </p>
+            <div className="mt-5 flex items-center justify-end gap-2">
+              <button
+                type="button"
+                disabled={!!deletingUserId}
+                onClick={() => setConfirmDeleteUser(null)}
+                className="rounded-lg border border-zinc-300 px-4 py-2 text-sm font-medium text-zinc-700 hover:bg-zinc-100 disabled:opacity-50"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={!!deletingUserId}
+                onClick={handleConfirmDeleteUser}
+                className="rounded-lg bg-black px-4 py-2 text-sm font-semibold text-white hover:bg-zinc-800 disabled:opacity-50"
+              >
+                {deletingUserId ? 'Removing...' : 'Remove User'}
+              </button>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   )
@@ -953,7 +995,7 @@ function ActivityTab() {
         setLog(entries.map((e) => ({
           id: e.id,
           changed_by: e.changed_by_name ?? e.changed_by ?? 'Unknown',
-          target_user: e.target_user_name ?? e.target_user ?? 'Unknown',
+          target_user: e.target_user_name ?? (e.field === 'user_deleted' ? e.to_value : e.target_user ?? '—'),
           field: e.field,
           from_value: e.from_value,
           to_value: e.to_value,
