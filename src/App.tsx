@@ -129,7 +129,6 @@ const router = createBrowserRouter([
       { path: 'v2/products/cabin-chest', element: wrap(CabinBagV2) },
       { path: 'v2/products/:slug', element: wrap(ProductPageV2) },
       { path: 'v2/mon-monogram', element: wrap(MonMonogramV2) },
-      { path: 'privacy', element: wrap(PrivacyPage) },
       { path: 'terms', element: wrap(TermsPage) },
       { path: 'shipping-returns', element: wrap(ShippingReturnsPage) },
       { path: 'care-repairs', element: wrap(CareRepairsPage) },
@@ -140,6 +139,10 @@ const router = createBrowserRouter([
       { path: 'v2/our-story', element: wrap(OurStoryPage) },
       { path: '*', element: wrap(NotFoundPage) },
     ],
+  },
+  {
+    path: '/privacy',
+    element: wrap(PrivacyPage),
   },
   {
     path: '/account',

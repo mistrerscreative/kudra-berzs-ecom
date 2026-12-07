@@ -34,7 +34,7 @@ export function GdprBanner() {
         <div className="flex-1">
           <p className="font-serif text-sm leading-relaxed text-white/80">
             {t('gdpr.message')}{' '}
-            <a href="/privacy" className="underline text-white hover:text-white/60 transition-colors">{t('gdpr.privacyPolicy')}</a>.
+            <a href="/#page-privacy" className="underline text-white hover:text-white/60 transition-colors">{t('gdpr.privacyPolicy')}</a>.
           </p>
         </div>
         <div className="flex items-center gap-3 shrink-0">
