@@ -68,13 +68,13 @@ CREATE POLICY "Admin full access auctions"
   USING (
     EXISTS (
       SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid() AND p.role IN ('owner', 'admin', 'manager')
+      WHERE p.id = auth.uid() AND p.role::text IN ('owner', 'admin', 'manager')
     )
   )
   WITH CHECK (
     EXISTS (
       SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid() AND p.role IN ('owner', 'admin', 'manager')
+      WHERE p.id = auth.uid() AND p.role::text IN ('owner', 'admin', 'manager')
     )
   );
 
@@ -96,13 +96,13 @@ CREATE POLICY "Admin manage auction bids"
   USING (
     EXISTS (
       SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid() AND p.role IN ('owner', 'admin', 'manager')
+      WHERE p.id = auth.uid() AND p.role::text IN ('owner', 'admin', 'manager')
     )
   )
   WITH CHECK (
     EXISTS (
       SELECT 1 FROM public.profiles p
-      WHERE p.id = auth.uid() AND p.role IN ('owner', 'admin', 'manager')
+      WHERE p.id = auth.uid() AND p.role::text IN ('owner', 'admin', 'manager')
     )
   );
 
