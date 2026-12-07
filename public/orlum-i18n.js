@@ -3229,7 +3229,7 @@
   });
 
   async function initAuctionCardBadges() {
-    const hasCards = Boolean(document.querySelector("#vaultGrid, #grid, .piece-card"));
+    const hasCards = Boolean(document.querySelector("#vaultGrid, #winterCatalogGrid, #grid, .piece-card"));
     const isPiecePage = Boolean(document.getElementById("piecePrice") && document.querySelector(".dossier-aside"));
     if (!hasCards && !isPiecePage) return;
 
@@ -3400,6 +3400,12 @@
     }
 
     function updateClocks() {
+      if (hasCards && !document.querySelector(".orlum-card-auction-pill")) {
+        enhanceMatchingCards();
+      }
+      if (isPiecePage && !document.querySelector(".orlum-piece-auction-box")) {
+        enhancePieceDetailPage();
+      }
       const state = computeClockText();
       document.querySelectorAll("[data-orlum-auction-clock]").forEach((el) => {
         el.textContent = state.ended ? state.label : state.label + " · " + state.clock;
@@ -3415,7 +3421,7 @@
     setInterval(updateClocks, 1000);
 
     // Re-attach whenever Vault or Collections grid re-renders (filter/lang/wishlist)
-    const gridTargets = document.querySelectorAll("#vaultGrid, #grid");
+    const gridTargets = document.querySelectorAll("#vaultGrid, #winterCatalogGrid, #grid");
     gridTargets.forEach((target) => {
       const obs = new MutationObserver(() => {
         enhanceMatchingCards();
