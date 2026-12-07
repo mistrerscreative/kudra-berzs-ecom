@@ -492,7 +492,7 @@ export async function convertWinningBidToOrder(
     }
     const local = readLocalAuction()
     if (local && local.id === auction.id) {
-      saveLocalAuction({ ...local, status: 'ended', show_on_homepage: false })
+      writeLocalAuction({ ...local, status: 'ended', show_on_homepage: false })
     }
   }
 
