@@ -7,15 +7,23 @@ import { ProfileTab } from '../../components/account/ProfileTab'
 import { DeliveryTab } from '../../components/account/DeliveryTab'
 import { OrderCard } from '../../components/account/OrderCard'
 import { LibraryTab } from '../../components/account/LibraryTab'
+import { AuctionBidsTab } from '../../components/account/AuctionBidsTab'
+import { ReviewsTab } from '../../components/account/ReviewsTab'
 import { OrlumHeader } from '../../components/layout/OrlumHeader'
 import type { Purchase } from '../../types/Purchase.types'
+import type { Review } from '../../types/Review.types'
+import type { UserAuctionBid } from '../../types/Auction.types'
 import { AuthGate } from '../../components/account/AuthGate'
 import { getPurchasesByEmail } from '../../services/purchases.service'
+import { listUserAuctionBids } from '../../services/auction.service'
+import { getCustomerReviewsByEmail } from '../../services/reviews.service'
 
-type Tab = 'orders' | 'purchases' | 'library' | 'profile' | 'delivery'
+type Tab = 'orders' | 'bids' | 'reviews' | 'purchases' | 'library' | 'profile' | 'delivery'
 
-const TAB_KEYS: { key: Tab; labelKey: string; icon: string }[] = [
+const TAB_KEYS: { key: Tab; labelKey: string; fallbackLabel?: string; icon: string }[] = [
   { key: 'orders', labelKey: 'accountPage.myOrders', icon: 'M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z' },
+  { key: 'bids', labelKey: 'accountPage.auctionBids', fallbackLabel: 'Auction Bids', icon: 'M12 6v6h4.5m4.5 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z' },
+  { key: 'reviews', labelKey: 'accountPage.myReviews', fallbackLabel: 'My Reviews', icon: 'M11.48 3.499a.562.562 0 0 1 1.04 0l2.125 5.111a.563.563 0 0 0 .475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 0 0-.182.557l1.285 5.385a.562.562 0 0 1-.84.61l-4.725-2.885a.562.562 0 0 0-.586 0L6.982 20.54a.562.562 0 0 1-.84-.61l1.285-5.386a.562.562 0 0 0-.182-.557l-4.204-3.602a.562.562 0 0 1 .321-.988l5.518-.442a.563.563 0 0 0 .475-.345L11.48 3.5Z' },
   { key: 'purchases', labelKey: 'account.purchases', icon: 'M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 0 0-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 0 0-16.536-1.84M7.5 14.25 5.106 5.272M6 20.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm12.75 0a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Z' },
   { key: 'library', labelKey: 'accountPage.myLibrary', icon: 'm2.25 15.75 5.159-5.159a2.25 2.25 0 0 1 3.182 0l5.159 5.159m-1.5-1.5 1.409-1.409a2.25 2.25 0 0 1 3.182 0l2.909 2.909M3.75 21h16.5A2.25 2.25 0 0 0 22.5 18.75V5.25A2.25 2.25 0 0 0 20.25 3H3.75A2.25 2.25 0 0 0 1.5 5.25v13.5A2.25 2.25 0 0 0 3.75 21Z' },
   { key: 'profile', labelKey: 'accountPage.profile', icon: 'M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z' },
@@ -181,11 +189,19 @@ export const AccountPage = () => {
   const { t } = useTranslation()
   const [searchParams] = useSearchParams()
   const initialAuthTab = searchParams.get('mode') === 'register' ? 'register' : 'signin'
+  const requestedTab = searchParams.get('tab') as Tab | null
+  const validTabs: Tab[] = ['orders', 'bids', 'reviews', 'purchases', 'library', 'profile', 'delivery']
   const { user, isCustomer, isLoading: authLoading, initialize, logout } = useAuthStore()
   const { orders, statusHistory, isLoading, client } = useCustomerStore()
-  const [activeTab, setActiveTab] = useState<Tab>('orders')
+  const [activeTab, setActiveTab] = useState<Tab>(
+    requestedTab && validTabs.includes(requestedTab) ? requestedTab : 'orders',
+  )
   const [purchases, setPurchases] = useState<Purchase[]>([])
   const [purchasesLoading, setPurchasesLoading] = useState(false)
+  const [auctionBids, setAuctionBids] = useState<UserAuctionBid[]>([])
+  const [bidsLoading, setBidsLoading] = useState(false)
+  const [reviews, setReviews] = useState<Review[]>([])
+  const [reviewsLoading, setReviewsLoading] = useState(false)
 
   useEffect(() => {
     if (!user) initialize()
@@ -199,6 +215,25 @@ export const AccountPage = () => {
       .catch(() => setPurchases([]))
       .finally(() => setPurchasesLoading(false))
   }, [client?.email])
+
+  useEffect(() => {
+    if (!user?.id) return
+    setBidsLoading(true)
+    listUserAuctionBids(user.id)
+      .then(setAuctionBids)
+      .catch(() => setAuctionBids([]))
+      .finally(() => setBidsLoading(false))
+  }, [user?.id])
+
+  useEffect(() => {
+    const email = client?.email || user?.email
+    if (!email) return
+    setReviewsLoading(true)
+    getCustomerReviewsByEmail(email)
+      .then(setReviews)
+      .catch(() => setReviews([]))
+      .finally(() => setReviewsLoading(false))
+  }, [client?.email, user?.email])
 
   if (authLoading) {
     return (
@@ -278,10 +313,20 @@ export const AccountPage = () => {
                 <svg className="w-4 h-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                   <path strokeLinecap="round" strokeLinejoin="round" d={tab.icon} />
                 </svg>
-                {t(tab.labelKey)}
+                {tab.fallbackLabel ?? t(tab.labelKey)}
                 {tab.key === 'orders' && orders.length > 0 && (
                   <span className={`ml-auto text-[10px] px-1.5 py-0.5 rounded-full ${activeTab === tab.key ? 'bg-white/20' : 'bg-[#EDEAE5]'}`}>
                     {orders.length}
+                  </span>
+                )}
+                {tab.key === 'bids' && auctionBids.length > 0 && (
+                  <span className={`ml-auto text-[10px] px-1.5 py-0.5 rounded-full ${activeTab === tab.key ? 'bg-white/20' : 'bg-[#EDEAE5]'}`}>
+                    {auctionBids.length}
+                  </span>
+                )}
+                {tab.key === 'reviews' && reviews.length > 0 && (
+                  <span className={`ml-auto text-[10px] px-1.5 py-0.5 rounded-full ${activeTab === tab.key ? 'bg-white/20' : 'bg-[#EDEAE5]'}`}>
+                    {reviews.length}
                   </span>
                 )}
                 {tab.key === 'purchases' && purchases.length > 0 && (
@@ -326,6 +371,34 @@ export const AccountPage = () => {
                     ))}
                   </div>
                 )}
+              </div>
+            )}
+
+            {activeTab === 'bids' && (
+              <div>
+                <h2 className="text-[11px] font-sans tracking-[0.3em] uppercase text-[#8A8582] mb-6">
+                  My Auction Bids
+                </h2>
+                <AuctionBidsTab bids={auctionBids} loading={bidsLoading} />
+              </div>
+            )}
+
+            {activeTab === 'reviews' && (
+              <div>
+                <h2 className="text-[11px] font-sans tracking-[0.3em] uppercase text-[#8A8582] mb-6">
+                  My Reviews
+                </h2>
+                <ReviewsTab
+                  reviews={reviews}
+                  loading={reviewsLoading}
+                  customerName={client?.full_name || user.name || 'Collector'}
+                  customerEmail={client?.email || user.email}
+                  customerPhone={client?.phone || user.phone || null}
+                  country={client?.country || null}
+                  orders={orders}
+                  purchases={purchases}
+                  onReviewCreated={(created) => setReviews((prev) => [created, ...prev])}
+                />
               </div>
             )}
 

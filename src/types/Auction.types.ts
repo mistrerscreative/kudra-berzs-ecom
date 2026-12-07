@@ -79,3 +79,10 @@ export interface CatalogPieceSummary {
   mount: string
   region: string
 }
+
+export interface UserAuctionBid {
+  bid: AuctionBid
+  auction: Auction | null
+  isLeading: boolean
+  auctionEnded: boolean
+}

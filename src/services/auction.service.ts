@@ -5,6 +5,7 @@ import type {
   AuctionBidStatus,
   CatalogPieceSummary,
   SaveAuctionInput,
+  UserAuctionBid,
 } from '../types/Auction.types'
 
 const LOCAL_AUCTION_KEY = 'orlum_limit_auction_override_v1'
@@ -353,4 +354,88 @@ export async function updateBidStatus(bidId: string, auctionId: string, status: 
 
 export function formatEurFromCents(cents: number): string {
   return `€${Math.round(cents / 100).toLocaleString('en-IE')}`
+}
+
+function readAllLocalBids(): AuctionBid[] {
+  try {
+    const raw = window.localStorage.getItem(LOCAL_BIDS_KEY)
+    return raw ? (JSON.parse(raw) as AuctionBid[]) : []
+  } catch {
+    return []
+  }
+}
+
+export async function listUserAuctionBids(userId: string): Promise<UserAuctionBid[]> {
+  let bids: AuctionBid[] = []
+  const auctionMap = new Map<string, Auction>()
+
+  try {
+    const { data, error } = await supabase
+      .from('auction_bids')
+      .select('*')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false })
+
+    if (!error && Array.isArray(data)) {
+      bids = data as AuctionBid[]
+      const auctionIds = [...new Set(bids.map((b) => b.auction_id))]
+      if (auctionIds.length > 0) {
+        const { data: auctionsData } = await supabase
+          .from('auctions')
+          .select('*')
+          .in('id', auctionIds)
+        if (Array.isArray(auctionsData)) {
+          for (const a of auctionsData as Auction[]) {
+            auctionMap.set(a.id, a)
+          }
+        }
+      }
+    }
+  } catch {
+    // fallback handled below
+  }
+
+  // Merge any local fallback bids (when 043_limit_auctions.sql is not yet applied)
+  const localBids = readAllLocalBids().filter((b) => b.user_id === userId)
+  if (localBids.length > 0) {
+    const fallbackAuction = readLocalAuction() ?? buildDefaultFeaturedAuction()
+    auctionMap.set(fallbackAuction.id, fallbackAuction)
+    const seen = new Set(bids.map((b) => b.id))
+    for (const lb of localBids) {
+      if (!seen.has(lb.id)) bids.push(lb)
+    }
+    bids.sort((a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime())
+  }
+
+  // Track highest accepted bid id per auction so only the top bid shows Leading
+  const highestAcceptedByAuction = new Map<string, string>()
+  for (const b of bids) {
+    if (b.status !== 'accepted') continue
+    const prevId = highestAcceptedByAuction.get(b.auction_id)
+    if (!prevId) {
+      highestAcceptedByAuction.set(b.auction_id, b.id)
+    } else {
+      const prev = bids.find((x) => x.id === prevId)
+      if (prev && b.amount_cents > prev.amount_cents) {
+        highestAcceptedByAuction.set(b.auction_id, b.id)
+      }
+    }
+  }
+
+  const now = Date.now()
+  return bids.map((bid) => {
+    const auction = auctionMap.get(bid.auction_id) ?? null
+    const auctionEnded = auction
+      ? auction.status === 'ended' || now >= new Date(auction.ends_at).getTime()
+      : false
+    const isTopForUser = highestAcceptedByAuction.get(bid.auction_id) === bid.id
+    const isLeading = Boolean(
+      auction &&
+        bid.status === 'accepted' &&
+        isTopForUser &&
+        auction.current_bid_cents > 0 &&
+        bid.amount_cents >= auction.current_bid_cents,
+    )
+    return { bid, auction, isLeading, auctionEnded }
+  })
 }

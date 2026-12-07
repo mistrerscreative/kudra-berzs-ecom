@@ -326,10 +326,22 @@ export const AuctionPage = () => {
                     </p>
                   )}
                   {bidSuccess && (
-                    <p className="mt-3 border-l-2 border-emerald-600 bg-emerald-50 px-3 py-2 text-xs text-emerald-800" role="status">
-                      {bidSuccess}
-                    </p>
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-l-2 border-emerald-600 bg-emerald-50 px-3 py-2 text-xs text-emerald-800" role="status">
+                      <span>{bidSuccess}</span>
+                      <a href="/account?tab=bids" className="font-medium underline underline-offset-2 hover:text-emerald-950">
+                        View in My Account →
+                      </a>
+                    </div>
                   )}
+
+                  <div className="mt-4 flex justify-end border-t border-stone-100 pt-3">
+                    <a
+                      href="/account?tab=bids"
+                      className="text-[10px] uppercase tracking-[0.2em] text-stone-500 underline-offset-4 hover:text-[#14110e] hover:underline"
+                    >
+                      View My Bids, Orders & Reviews →
+                    </a>
+                  </div>
                 </form>
               )}
 
