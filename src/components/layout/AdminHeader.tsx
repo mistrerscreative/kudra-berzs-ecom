@@ -24,8 +24,8 @@ export const AdminHeader = () => {
   return (
     <>
       <header
-        className={`fixed top-0 right-0 z-30 flex h-14 items-center justify-between border-b border-zinc-200 bg-white/95 px-3 sm:px-6 backdrop-blur-md transition-[left] duration-300 ease-in-out left-0 ${
-          sidebarOpen ? 'md:left-64' : 'md:left-0'
+        className={`fixed top-0 right-0 z-30 flex h-14 items-center justify-between border-b border-zinc-200 bg-white/95 px-3 sm:px-6 backdrop-blur-md transition-[left] duration-300 ease-in-out ${
+          sidebarOpen ? 'left-0 md:left-64' : 'left-0'
         }`}
       >
         <div className="flex items-center gap-3">

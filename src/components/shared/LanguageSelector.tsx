@@ -11,8 +11,8 @@ export function LanguageSelector() {
 
   useEffect(() => {
     const path = window.location.pathname
-    // Never block ORLUM /account or /auction flows with a fullscreen popup; sync from orlum_lang silently
-    if (path.startsWith('/account') || path.startsWith('/auction')) {
+    // Never block ORLUM /account, /auction, or /admin flows with a fullscreen popup; sync from orlum_lang silently
+    if (path.startsWith('/account') || path.startsWith('/auction') || path.startsWith('/admin')) {
       const orlumLang = (localStorage.getItem('orlum_lang') || 'en').toLowerCase()
       const matched = LANGUAGES.find((l) => l.code === orlumLang)?.code ?? 'en'
       if (!localStorage.getItem(STORAGE_KEY)) {
