@@ -5871,14 +5871,16 @@
 
         let auction = null;
         try {
-          const resp = await fetch("/api/auction?t=" + Date.now());
-          if (resp.ok) {
-            const payload = await resp.json();
-            if (payload && payload.source === "supabase") {
-              auction = payload.auction; // null means admin hid banner
-            } else if (payload && payload.auction) {
-              auction = payload.auction;
-            }
+          const promise =
+            window.__ORLUM_AUCTION_PROMISE ||
+            (window.__ORLUM_AUCTION_PROMISE = fetch("/api/auction?t=" + Date.now(), { priority: "high" })
+              .then((r) => (r.ok ? r.json() : null))
+              .catch(() => null));
+          const payload = await promise;
+          if (payload && payload.source === "supabase") {
+            auction = payload.auction; // null means admin hid banner
+          } else if (payload && payload.auction) {
+            auction = payload.auction;
           }
         } catch {}
 
