@@ -3320,9 +3320,11 @@
           : "No bids yet";
 
     function enhanceMatchingCards() {
-      const cards = document.querySelectorAll('.piece-card[data-piece-id]');
+      const cards = document.querySelectorAll('.piece-card[data-piece-id], .piece-card[data-id]');
       cards.forEach((card) => {
-        const pid = decodeURIComponent(card.getAttribute("data-piece-id") || "");
+        const pid = decodeURIComponent(
+          card.getAttribute("data-piece-id") || card.getAttribute("data-id") || ""
+        );
         if (pid !== auction.piece_id) return;
 
         // 1. Live countdown pill on the card photo
