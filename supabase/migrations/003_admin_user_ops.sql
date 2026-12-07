@@ -42,6 +42,9 @@ BEGIN
     RAISE EXCEPTION 'Cannot delete yourself';
   END IF;
 
+  -- Detach any winning-auction pointer before deleting auth user
+  UPDATE public.auctions SET winner_user_id = NULL WHERE winner_user_id = target_id;
+
   -- Delete from auth.users — cascades to profiles via FK
   DELETE FROM auth.users WHERE id = target_id;
 END;

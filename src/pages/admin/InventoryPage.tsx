@@ -1691,7 +1691,7 @@ export function InventoryPage() {
                           <DeleteBtn onClick={async () => {
                             try {
                               await deleteInventoryItem(item.id)
-                              await logInventoryAction(item.id, item.item, 'delete', authUser?.id).catch(() => {})
+                              await logInventoryAction(null, item.item, 'delete', authUser?.id).catch(() => {})
                               setInvItems((p) => p.filter((i) => i.id !== item.id))
                               addLog('inventory', 'delete', item.item)
                               showToast('Item removed', 'info')
