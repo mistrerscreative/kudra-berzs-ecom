@@ -107,16 +107,13 @@ export async function logActivity(
   if (error) throw error
 }
 
-/** Admin: set a user's password via edge function. */
+/** Admin: set a user's password via SECURITY DEFINER RPC. */
 export async function setUserPassword(targetId: string, newPassword: string): Promise<void> {
-  const { data: { session } } = await db().auth.getSession()
-  if (!session) throw new Error('Not authenticated')
-
-  const res = await db().functions.invoke('admin-users', {
-    body: { action: 'set_password', user_id: targetId, password: newPassword },
+  const { error } = await db().rpc('fn_admin_set_password', {
+    target_id: targetId,
+    new_password: newPassword,
   })
-  if (res.error) throw new Error(res.error.message)
-  if (res.data && !res.data.success) throw new Error(res.data.error || 'Failed to set password')
+  if (error) throw error
 }
 
 /** Convenience alias kept for backwards compat with existing call sites. */

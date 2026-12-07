@@ -26,13 +26,13 @@ CREATE OR REPLACE FUNCTION fn_admin_delete_user(target_id uuid)
 RETURNS void
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
   caller_role text;
 BEGIN
   -- Verify caller is admin
-  SELECT role INTO caller_role FROM profiles WHERE id = auth.uid();
+  SELECT role::text INTO caller_role FROM profiles WHERE id = auth.uid();
   IF caller_role IS NULL OR caller_role != 'admin' THEN
     RAISE EXCEPTION 'Admin access required';
   END IF;
@@ -57,40 +57,47 @@ CREATE OR REPLACE FUNCTION fn_admin_create_user(
 RETURNS uuid
 LANGUAGE plpgsql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = public, extensions
 AS $$
 DECLARE
   caller_role text;
   new_user_id uuid;
   first_name text;
   last_name text;
+  clean_email text := lower(trim(user_email));
 BEGIN
   -- Verify caller is admin
-  SELECT role INTO caller_role FROM profiles WHERE id = auth.uid();
+  SELECT role::text INTO caller_role FROM profiles WHERE id = auth.uid();
   IF caller_role IS NULL OR caller_role != 'admin' THEN
     RAISE EXCEPTION 'Admin access required';
   END IF;
 
+  IF length(coalesce(user_password, '')) < 6 THEN
+    RAISE EXCEPTION 'Password must be at least 6 characters';
+  END IF;
+
   -- Check for duplicate email
-  IF EXISTS (SELECT 1 FROM auth.users WHERE email = user_email) THEN
+  IF EXISTS (SELECT 1 FROM auth.users WHERE lower(email) = clean_email) THEN
     RAISE EXCEPTION 'User with this email already exists';
   END IF;
 
   new_user_id := gen_random_uuid();
 
-  -- Insert into auth.users (pgcrypto for password hashing)
+  -- Insert into auth.users (pgcrypto for password hashing + non-null GoTrue token strings)
   INSERT INTO auth.users (
     id, instance_id, email, encrypted_password,
     email_confirmed_at, created_at, updated_at,
+    confirmation_token, recovery_token, email_change_token_new, email_change,
     raw_app_meta_data, raw_user_meta_data,
     aud, role
   ) VALUES (
     new_user_id,
     '00000000-0000-0000-0000-000000000000',
-    user_email,
-    crypt(user_password, gen_salt('bf')),
+    clean_email,
+    extensions.crypt(user_password, extensions.gen_salt('bf')),
     now(), now(), now(),
-    '{"provider":"email","providers":["email"]}',
+    '', '', '', '',
+    jsonb_build_object('provider', 'email', 'providers', jsonb_build_array('email'), 'role', user_role),
     jsonb_build_object('name', user_name),
     'authenticated',
     'authenticated'
@@ -101,18 +108,17 @@ BEGIN
     id, user_id, provider_id, provider, identity_data,
     last_sign_in_at, created_at, updated_at
   ) VALUES (
-    gen_random_uuid(), new_user_id, user_email, 'email',
+    gen_random_uuid(), new_user_id, clean_email, 'email',
     jsonb_build_object(
       'sub', new_user_id::text,
-      'email', user_email,
+      'email', clean_email,
       'email_verified', true,
       'phone_verified', false
     ),
     now(), now(), now()
   );
 
-  -- The trigger fn_create_profile auto-creates a profile row.
-  -- Now update it with the correct name, surname, and role.
+  -- Upsert profile row with name, surname, and role
   first_name := split_part(trim(user_name), ' ', 1);
   last_name := CASE
     WHEN position(' ' in trim(user_name)) > 0
@@ -120,9 +126,12 @@ BEGIN
     ELSE ''
   END;
 
-  UPDATE profiles
-  SET name = first_name, surname = last_name, role = user_role::role_name
-  WHERE id = new_user_id;
+  INSERT INTO profiles (id, email, name, surname, role)
+  VALUES (new_user_id, clean_email, first_name, last_name, user_role::role_name)
+  ON CONFLICT (id) DO UPDATE
+    SET name = EXCLUDED.name,
+        surname = EXCLUDED.surname,
+        role = EXCLUDED.role;
 
   RETURN new_user_id;
 END;

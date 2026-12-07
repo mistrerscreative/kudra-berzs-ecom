@@ -381,3 +381,134 @@ html {
 }
 .blog-content strong { color: #1F1F1F; font-weight: 600; }
 .blog-content em { font-style: italic; }
+
+/* ── Admin Panel Monochrome Black & White Theme ─────────────────────────── */
+.admin-mono {
+  --color-stone-50: #fafafa;
+  --color-stone-100: #f4f4f5;
+  --color-stone-200: #e4e4e7;
+  --color-stone-300: #d4d4d8;
+  --color-stone-400: #71717a;
+  --color-stone-500: #52525b;
+  --color-stone-600: #3f3f46;
+  --color-stone-700: #27272a;
+  --color-stone-800: #18181b;
+  --color-stone-900: #0a0a0a;
+  --color-stone-950: #000000;
+
+  --color-amber-50: #f4f4f5;
+  --color-amber-100: #e4e4e7;
+  --color-amber-200: #d4d4d8;
+  --color-amber-300: #a1a1aa;
+  --color-amber-400: #52525b;
+  --color-amber-500: #18181b;
+  --color-amber-600: #0a0a0a;
+  --color-amber-700: #000000;
+  --color-amber-800: #0a0a0a;
+  --color-amber-900: #0a0a0a;
+  --color-amber-950: #000000;
+
+  --color-yellow-50: #f4f4f5;
+  --color-yellow-100: #e4e4e7;
+  --color-yellow-200: #d4d4d8;
+  --color-yellow-400: #27272a;
+  --color-yellow-500: #18181b;
+  --color-yellow-600: #0a0a0a;
+  --color-yellow-700: #0a0a0a;
+  --color-yellow-800: #0a0a0a;
+
+  --color-orange-50: #f4f4f5;
+  --color-orange-100: #e4e4e7;
+  --color-orange-200: #d4d4d8;
+  --color-orange-500: #18181b;
+  --color-orange-600: #0a0a0a;
+  --color-orange-700: #0a0a0a;
+  --color-orange-800: #0a0a0a;
+
+  --color-emerald-50: #f4f4f5;
+  --color-emerald-100: #e4e4e7;
+  --color-emerald-200: #d4d4d8;
+  --color-emerald-400: #52525b;
+  --color-emerald-500: #18181b;
+  --color-emerald-600: #0a0a0a;
+  --color-emerald-700: #0a0a0a;
+  --color-emerald-800: #0a0a0a;
+
+  --color-green-50: #f4f4f5;
+  --color-green-100: #e4e4e7;
+  --color-green-200: #d4d4d8;
+  --color-green-500: #18181b;
+  --color-green-600: #0a0a0a;
+  --color-green-700: #0a0a0a;
+  --color-green-800: #0a0a0a;
+
+  --color-teal-50: #f4f4f5;
+  --color-teal-100: #e4e4e7;
+  --color-teal-200: #d4d4d8;
+  --color-teal-600: #0a0a0a;
+  --color-teal-700: #0a0a0a;
+
+  --color-cyan-50: #f4f4f5;
+  --color-cyan-100: #e4e4e7;
+  --color-cyan-600: #0a0a0a;
+  --color-cyan-700: #0a0a0a;
+
+  --color-sky-50: #f4f4f5;
+  --color-sky-100: #e4e4e7;
+  --color-sky-600: #0a0a0a;
+  --color-sky-700: #0a0a0a;
+
+  --color-blue-50: #f4f4f5;
+  --color-blue-100: #e4e4e7;
+  --color-blue-200: #d4d4d8;
+  --color-blue-500: #18181b;
+  --color-blue-600: #0a0a0a;
+  --color-blue-700: #0a0a0a;
+  --color-blue-800: #0a0a0a;
+
+  --color-indigo-50: #f4f4f5;
+  --color-indigo-100: #e4e4e7;
+  --color-indigo-200: #d4d4d8;
+  --color-indigo-600: #0a0a0a;
+  --color-indigo-700: #0a0a0a;
+  --color-indigo-800: #0a0a0a;
+
+  --color-violet-50: #f4f4f5;
+  --color-violet-100: #e4e4e7;
+  --color-violet-600: #0a0a0a;
+  --color-violet-700: #0a0a0a;
+
+  --color-purple-50: #f4f4f5;
+  --color-purple-100: #e4e4e7;
+  --color-purple-200: #d4d4d8;
+  --color-purple-600: #0a0a0a;
+  --color-purple-700: #0a0a0a;
+  --color-purple-800: #0a0a0a;
+
+  --color-pink-50: #f4f4f5;
+  --color-pink-100: #e4e4e7;
+  --color-pink-600: #0a0a0a;
+  --color-pink-700: #0a0a0a;
+
+  --color-rose-50: #f4f4f5;
+  --color-rose-100: #e4e4e7;
+  --color-rose-200: #d4d4d8;
+  --color-rose-600: #0a0a0a;
+  --color-rose-700: #0a0a0a;
+
+  --color-red-50: #f4f4f5;
+  --color-red-100: #e4e4e7;
+  --color-red-200: #d4d4d8;
+  --color-red-300: #a1a1aa;
+  --color-red-400: #52525b;
+  --color-red-500: #18181b;
+  --color-red-600: #0a0a0a;
+  --color-red-700: #000000;
+  --color-red-800: #000000;
+  --color-red-900: #0a0a0a;
+}
+
+.admin-mono input[type="checkbox"],
+.admin-mono input[type="radio"] {
+  accent-color: #0a0a0a;
+}

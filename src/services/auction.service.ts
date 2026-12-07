@@ -452,9 +452,8 @@ export async function convertWinningBidToOrder(
     }
   }
 
-  // 3. Create the Admin Order with winning bid amount and piece metadata
+  // 3. Create the Admin Order with winning bid amount (in cents) and valid enum values
   const orderNumber = await generateOrderNumber()
-  const quotedPriceEur = Math.round(bid.amount_cents / 100)
   const imageUrl = auction.piece_image
     ? auction.piece_image.startsWith('/') || auction.piece_image.startsWith('http')
       ? auction.piece_image
@@ -465,14 +464,21 @@ export async function convertWinningBidToOrder(
     order_number: orderNumber,
     client_id: clientId,
     status: 'order_confirmed',
-    wood: auction.piece_name,
-    style: 'Limit Auction (1 of 1)',
-    color: auction.piece_serial || auction.piece_id,
-    hardware: auction.piece_dimensions || 'Sculptural Luminaire',
-    decoration: 'Origin Pass + Leather-Belted Smoked-Oak Crate',
-    special_requests: `Converted from Limit Auction "${auction.title}" · Winning bid ${formatEurFromCents(bid.amount_cents)} by ${bid.bidder_name} (${bid.collector_code}) · Bid ID: ${bid.id}`,
+    wood: 'oak',
+    style: 'custom',
+    color: 'custom',
+    hardware: 'brass',
+    decoration: 'custom',
+    special_requests: [
+      `Limit Auction Winner · ${auction.piece_name}${auction.piece_serial ? ` (${auction.piece_serial})` : ''}`,
+      auction.piece_dimensions ? `Dimensions: ${auction.piece_dimensions}` : null,
+      `Auction: "${auction.title}" · Winning bid ${formatEurFromCents(bid.amount_cents)} by ${bid.bidder_name} (${bid.collector_code})`,
+      `Includes Origin Pass + Leather-Belted Smoked-Oak Crate · Bid ID: ${bid.id}`,
+    ]
+      .filter(Boolean)
+      .join(' · '),
     design_image_url: imageUrl,
-    quoted_price: quotedPriceEur,
+    quoted_price: bid.amount_cents,
     delivery_price: null,
     vat_percent: 21,
     utm_source: 'limit_auction',

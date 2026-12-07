@@ -45,9 +45,9 @@ export const AdminLayout = () => {
     if (!isLoading && user) fetchCounts()
   }, [isLoading, user, location.pathname, fetchCounts])
 
-  // Scroll admin main area to top on navigation
+  // Scroll admin view to top on navigation
   useEffect(() => {
-    mainRef.current?.scrollTo(0, 0)
+    window.scrollTo(0, 0)
   }, [location.pathname])
 
   // Enforce role-based page access
@@ -64,13 +64,13 @@ export const AdminLayout = () => {
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-stone-50">
+      <div className="admin-mono flex min-h-screen items-center justify-center bg-white">
         <div className="flex flex-col items-center gap-3">
-          <svg className="h-8 w-8 animate-spin text-amber-600" fill="none" viewBox="0 0 24 24">
-            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+          <svg className="h-8 w-8 animate-spin text-black" fill="none" viewBox="0 0 24 24">
+            <circle className="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+            <path className="opacity-85" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
           </svg>
-          <p className="text-sm font-medium text-stone-400">Loading...</p>
+          <p className="text-sm font-medium text-zinc-500">Loading...</p>
         </div>
       </div>
     )
@@ -79,18 +79,22 @@ export const AdminLayout = () => {
   if (!user) return null
 
   return (
-    <div className="flex h-screen overflow-hidden bg-stone-100/80">
+    <div className="admin-mono min-h-screen bg-[#f5f5f5] text-[#0a0a0a]">
       {/* Mobile sidebar backdrop */}
       {sidebarOpen && (
         <div
-          className="fixed inset-0 z-30 bg-black/50 md:hidden"
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-[1px] md:hidden"
           onClick={() => setSidebarOpen(false)}
         />
       )}
       <AdminSidebar />
-      <div className="flex flex-1 flex-col overflow-hidden">
-        <AdminHeader />
-        <main ref={mainRef} className="flex-1 overflow-y-auto p-3 sm:p-6">
+      <AdminHeader />
+      <div
+        className={`min-h-screen pt-14 transition-[padding-left] duration-300 ease-in-out ${
+          sidebarOpen ? 'md:pl-64' : 'md:pl-0'
+        }`}
+      >
+        <main ref={mainRef} className="p-3 sm:p-6">
           <Outlet />
         </main>
       </div>

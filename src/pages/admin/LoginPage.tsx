@@ -28,27 +28,33 @@ export const LoginPage = () => {
 
   return (
     <>
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-amber-950 via-amber-900 to-stone-900">
-        {/* Subtle pattern overlay */}
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+      <div className="admin-mono relative flex min-h-screen items-center justify-center bg-[#0a0a0a]">
+        {/* Subtle monochrome grid overlay */}
+        <div
+          className="absolute inset-0 opacity-10"
+          style={{
+            backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(255,255,255,0.22) 1px, transparent 0)',
+            backgroundSize: '36px 36px',
+          }}
+        />
 
         <div className="relative z-10 w-full max-w-md px-3 sm:px-4" style={{ animation: 'modalIn 0.3s ease-out' }}>
           {/* Brand */}
           <div className="mb-8 text-center">
-            <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-amber-700/40 shadow-lg shadow-amber-900/20 backdrop-blur-sm">
-              <svg className="h-7 w-7 text-amber-300" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+            <div className="mb-4 inline-flex h-14 w-14 items-center justify-center rounded-xl border border-white/20 bg-white text-[#0a0a0a] shadow-lg">
+              <svg className="h-7 w-7" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" d="m20.25 7.5-.625 10.632a2.25 2.25 0 0 1-2.247 2.118H6.622a2.25 2.25 0 0 1-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125Z" />
               </svg>
             </div>
-            <h1 className="text-2xl font-bold text-white">ORLUM Admin</h1>
-            <p className="mt-1 text-sm text-amber-300/60">Latvia Mystery Forest · Atelier &amp; Store Management</p>
+            <h1 className="text-2xl font-semibold tracking-[0.2em] text-white uppercase">ORLUM Admin</h1>
+            <p className="mt-1.5 text-xs uppercase tracking-[0.18em] text-zinc-400">Atelier &amp; Store Management</p>
           </div>
 
           {/* Card */}
-          <div className="rounded-2xl border border-white/10 bg-white/95 p-5 sm:p-8 shadow-2xl backdrop-blur-sm">
+          <div className="rounded-xl border border-zinc-800 bg-white p-5 sm:p-8 shadow-2xl">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div>
-                <label className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-stone-400">Email</label>
+                <label className="mb-1.5 block text-xs font-medium uppercase tracking-widest text-zinc-500">Email</label>
                 <input
                   type="email"
                   value={email}
@@ -56,11 +62,11 @@ export const LoginPage = () => {
                   required
                   autoComplete="email"
                   placeholder="your@email.com"
-                  className="w-full rounded-xl border border-stone-200 bg-stone-50/50 px-4 py-2.5 text-sm text-stone-800 transition-colors placeholder:text-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
+                  className="w-full rounded-lg border border-zinc-300 bg-zinc-50 px-4 py-2.5 text-sm text-black transition-colors placeholder:text-zinc-400 focus:border-black focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-300"
                 />
               </div>
               <div>
-                <label className="mb-1.5 block text-xs font-medium uppercase tracking-wide text-stone-400">Password</label>
+                <label className="mb-1.5 block text-xs font-medium uppercase tracking-widest text-zinc-500">Password</label>
                 <input
                   type="password"
                   value={password}
@@ -68,21 +74,21 @@ export const LoginPage = () => {
                   required
                   autoComplete="current-password"
                   placeholder="Enter your password"
-                  className="w-full rounded-xl border border-stone-200 bg-stone-50/50 px-4 py-2.5 text-sm text-stone-800 transition-colors placeholder:text-stone-400 focus:border-amber-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-200"
+                  className="w-full rounded-lg border border-zinc-300 bg-zinc-50 px-4 py-2.5 text-sm text-black transition-colors placeholder:text-zinc-400 focus:border-black focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-300"
                 />
               </div>
               {error && (
-                <div className="flex items-center gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5">
-                  <svg className="h-4 w-4 shrink-0 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                <div className="flex items-center gap-2 rounded-lg border border-zinc-900 bg-zinc-100 px-4 py-2.5">
+                  <svg className="h-4 w-4 shrink-0 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9 3.75h.008v.008H12v-.008Z" />
                   </svg>
-                  <p className="text-xs font-medium text-red-600">{error}</p>
+                  <p className="text-xs font-medium text-black">{error}</p>
                 </div>
               )}
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full rounded-xl bg-amber-600 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-amber-700 hover:shadow-md active:scale-[0.98] disabled:opacity-50"
+                className="w-full rounded-lg bg-[#0a0a0a] py-2.5 text-xs font-semibold uppercase tracking-[0.2em] text-white shadow-sm transition-all hover:bg-zinc-800 active:scale-[0.98] disabled:opacity-50"
               >
                 {loading ? (
                   <span className="flex items-center justify-center gap-2">
@@ -94,9 +100,9 @@ export const LoginPage = () => {
             </form>
           </div>
 
-          <p className="mt-6 text-center text-xs text-amber-400/50">
+          <p className="mt-6 text-center text-xs text-zinc-500">
             ORLUM · Atelier Admin Panel ·{' '}
-            <a href="/" className="underline hover:text-amber-200">
+            <a href="/" className="text-zinc-300 underline hover:text-white">
               Back to Storefront
             </a>
           </p>

@@ -18,21 +18,21 @@ export function PersonalAccountModal({ onClose }: { onClose: () => void }) {
   })
 
   const roleBadge: Record<string, string> = {
-    admin: 'bg-amber-100 text-amber-800',
-    master: 'bg-purple-100 text-purple-800',
-    warehouse: 'bg-blue-100 text-blue-800',
+    admin: 'bg-black text-white',
+    master: 'bg-zinc-200 text-black',
+    warehouse: 'bg-zinc-100 text-zinc-700',
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4" onClick={onClose}>
       <div
-        className="flex h-[92vh] w-full max-w-2xl flex-col rounded-2xl bg-white shadow-2xl overflow-hidden mx-auto"
+        className="flex h-[92vh] w-full max-w-2xl flex-col rounded-xl border border-zinc-200 bg-white shadow-2xl overflow-hidden mx-auto"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-stone-200 px-4 sm:px-6 py-4 shrink-0">
+        <div className="flex items-center justify-between border-b border-zinc-200 px-4 sm:px-6 py-4 shrink-0">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-amber-100 text-amber-700">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-black text-white">
               <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
               </svg>
