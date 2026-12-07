@@ -73,6 +73,7 @@
 - [x] Build Limit Auction system (`supabase/migrations/043_limit_auctions.sql`, `src/services/auction.service.ts`, `/auction` Limit Auction Room with registered account gate, `/admin/auctions` single-product manager, `api/auction.js`, and main page banner after items in `public/kudra-landing.html`)
 - [x] Add desktop human Account icon & monochrome mobile Sign In / Register button across all ORLUM pages (`public/orlum-i18n.js`, `src/components/layout/OrlumHeader.tsx`), move `/account` to native ORLUM layout, ensure `signUp` creates a `clients` row immediately, and highlight registered accounts in `/admin/clients`
 - [x] Add **My Auction Bids** (`AuctionBidsTab.tsx`) and **My Reviews** (`ReviewsTab.tsx`) tabs to `/account` with live status pills, customer review submission straight to `/admin/reviews`, and `044_customer_own_reviews_select.sql` RLS policy
+- [x] Add live Limit Auction countdown pill, public current last bid price, and direct **Bid Now →** CTA onto the featured piece card in `public/kudra-landing.html`, `public/collections.html`, and `public/piece.html` via `public/orlum-i18n.js`
 
 ## Phase 8 — Polish
 - [ ] Loading skeletons for all lists
