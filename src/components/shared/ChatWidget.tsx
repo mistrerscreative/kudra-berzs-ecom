@@ -49,7 +49,7 @@ export function ChatWidget() {
                 <path d="M11.5 19C12 20 16 20 16.5 19" stroke="currentColor" strokeWidth="1" strokeLinecap="round" fill="none" />
               </svg>
               <div>
-                <p className="text-[12px] font-sans tracking-[0.15em] uppercase">Jackoré Concierge</p>
+                <p className="text-[12px] font-sans tracking-[0.15em] uppercase">ORLUM Atelier Concierge</p>
                 <p className="text-[10px] text-white/50">Typically replies within an hour</p>
               </div>
             </div>
@@ -69,7 +69,7 @@ export function ChatWidget() {
               <>
                 <div className="bg-white p-4 mb-4 border border-[#E5E2DC]">
                   <p className="font-serif text-sm text-[#1F1F1F]/70 leading-relaxed">
-                    Welcome to Jackoré. How can we assist you today? Leave your message and we&apos;ll get back to you shortly.
+                    Welcome to ORLUM. How can we assist you today? Leave your message and we&apos;ll get back to you shortly.
                   </p>
                 </div>
                 <form

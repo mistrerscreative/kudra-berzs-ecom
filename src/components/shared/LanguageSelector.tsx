@@ -60,7 +60,7 @@ export function LanguageSelector() {
         <div className="px-8 pt-10 pb-8 sm:px-10 sm:pt-12 sm:pb-10">
           {/* Header */}
           <div className="text-center mb-8">
-            <span className="block font-serif text-lg tracking-[0.15em] text-[#1F1F1F] mb-1">JACKORÉ</span>
+            <span className="block font-serif text-lg tracking-[0.15em] text-[#1F1F1F] mb-1">ORLUM</span>
             <div className="w-8 h-[1px] bg-[#E5E2DC] mx-auto mb-6" />
             <h2 className="font-serif text-2xl font-light tracking-wide text-[#1F1F1F] mb-2">
               Select Your Language
