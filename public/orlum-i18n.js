@@ -2515,9 +2515,9 @@
         min-width: 44px;
         min-height: 36px;
         border-radius: 999px;
-        background: rgba(247, 243, 236, 0.04);
-        border: 1px solid rgba(247, 243, 236, 0.16);
-        color: rgba(247, 243, 236, 0.72);
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        color: rgba(255, 255, 255, 0.72);
         font-family: inherit;
         font-size: 0.64rem;
         font-weight: 400;
@@ -2528,13 +2528,13 @@
         transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
       }
       .orlum-mobile-lang-btn.active {
-        background: #c99252;
-        border-color: #c99252;
-        color: #0b0907;
+        background: #ffffff;
+        border-color: #ffffff;
+        color: #0a0a0a;
         font-weight: 500;
       }
 
-      /* ── Unified Haute-Luxury Mobile Menu Overlay (All Pages) ── */
+      /* ── Unified Monochrome Black & White Mobile Menu Overlay (All Pages) ── */
       .mobile-menu-panel {
         position: fixed !important;
         inset: 0 !important;
@@ -2547,10 +2547,8 @@
         flex-direction: column !important;
         justify-content: space-between !important;
         padding: max(18px, env(safe-area-inset-top)) 24px max(28px, env(safe-area-inset-bottom)) !important;
-        background:
-          radial-gradient(circle at 88% 8%, rgba(201, 146, 82, 0.16), transparent 46%),
-          linear-gradient(180deg, #15110d 0%, #0b0907 100%) !important;
-        color: #f7f3ec !important;
+        background: #0a0a0a !important;
+        color: #ffffff !important;
         overflow-y: auto !important;
         -webkit-overflow-scrolling: touch !important;
         overscroll-behavior: contain !important;
@@ -2573,11 +2571,11 @@
         align-items: center !important;
         justify-content: space-between !important;
         padding-bottom: 18px !important;
-        border-bottom: 1px solid rgba(247, 243, 236, 0.1) !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.14) !important;
         flex-shrink: 0 !important;
       }
       .mobile-menu-panel .mobile-menu-top .brand-wordmark {
-        color: #f7f3ec !important;
+        color: #ffffff !important;
         font-size: 0.96rem !important;
         letter-spacing: 0.36em !important;
       }
@@ -2585,9 +2583,9 @@
         width: 42px !important;
         height: 42px !important;
         border-radius: 999px !important;
-        border: 1px solid rgba(247, 243, 236, 0.18) !important;
-        background: rgba(247, 243, 236, 0.04) !important;
-        color: #f7f3ec !important;
+        border: 1px solid rgba(255, 255, 255, 0.24) !important;
+        background: transparent !important;
+        color: #ffffff !important;
       }
       .mobile-menu-panel .mobile-menu-links {
         display: flex !important;
@@ -2605,42 +2603,46 @@
         min-height: 54px !important;
         padding: 12px 14px !important;
         border: none !important;
-        border-bottom: 1px solid rgba(247, 243, 236, 0.08) !important;
-        border-radius: 10px !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1) !important;
+        border-radius: 8px !important;
         background: transparent !important;
         font-family: inherit !important;
         font-size: 1.04rem !important;
         font-weight: 300 !important;
         letter-spacing: 0.16em !important;
         text-transform: uppercase !important;
-        color: rgba(247, 243, 236, 0.88) !important;
+        color: rgba(255, 255, 255, 0.86) !important;
         text-align: left !important;
         cursor: pointer !important;
         transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
       }
       .mobile-menu-panel .mobile-menu-links a:active,
       .mobile-menu-panel .mobile-menu-links a.is-current {
-        background: rgba(201, 146, 82, 0.12) !important;
-        border-bottom-color: rgba(201, 146, 82, 0.35) !important;
-        color: #f7f3ec !important;
+        background: rgba(255, 255, 255, 0.1) !important;
+        border-bottom-color: rgba(255, 255, 255, 0.35) !important;
+        color: #ffffff !important;
       }
       .mobile-menu-panel .mobile-menu-links a.is-current::before {
         content: "";
         width: 6px;
         height: 6px;
         border-radius: 50%;
-        background: #c99252;
+        background: #ffffff;
         margin-right: 12px;
         flex-shrink: 0;
       }
-      .mobile-menu-panel .mobile-menu-links a > span:first-child {
+      .mobile-menu-panel .mobile-menu-links a > span:first-child,
+      .mobile-menu-panel .mobile-menu-links button > span:first-child {
         margin-right: auto;
       }
-      .mobile-menu-panel .mobile-menu-links a > span:last-child {
-        font-size: 0.66rem !important;
-        letter-spacing: 0.22em !important;
-        color: #c99252 !important;
-        opacity: 0.9 !important;
+      .mobile-menu-panel .mobile-menu-links a > span:last-child,
+      .mobile-menu-panel .mobile-menu-links button > span:last-child {
+        font-size: 0.72rem !important;
+        letter-spacing: 0.18em !important;
+        color: rgba(255, 255, 255, 0.72) !important;
+      }
+      .mobile-menu-panel .mobile-menu-links .orlum-nav-num {
+        display: none !important;
       }
       .orlum-mobile-cta {
         display: flex;
@@ -2651,8 +2653,8 @@
         min-height: 48px;
         margin-bottom: 18px;
         padding: 13px 20px;
-        background: #c99252;
-        color: #0b0907 !important;
+        background: #ffffff;
+        color: #0a0a0a !important;
         border-radius: 6px;
         font-size: 0.68rem;
         font-weight: 500;
@@ -2666,11 +2668,11 @@
         align-items: stretch !important;
         gap: 0 !important;
         padding-top: 18px !important;
-        border-top: 1px solid rgba(247, 243, 236, 0.1) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.12) !important;
         font-size: 0.64rem !important;
         letter-spacing: 0.2em !important;
         text-transform: uppercase !important;
-        color: rgba(247, 243, 236, 0.54) !important;
+        color: rgba(255, 255, 255, 0.56) !important;
         flex-shrink: 0 !important;
       }
       .orlum-mobile-lang-label {
@@ -2678,7 +2680,7 @@
         margin-top: 14px;
         font-size: 0.58rem;
         letter-spacing: 0.24em;
-        color: rgba(247, 243, 236, 0.44);
+        color: rgba(255, 255, 255, 0.44);
       }
       .mobile-basket-btn {
         display: none;
@@ -2855,10 +2857,17 @@
       const menuPanel = mobileFoot.closest(".mobile-menu-panel");
       if (menuPanel) {
         const curFile = (window.location.pathname.split("/").pop() || "kudra-landing.html").toLowerCase();
-        menuPanel.querySelectorAll(".mobile-menu-links a").forEach((a) => {
-          const href = (a.getAttribute("href") || "").split("#")[0].toLowerCase();
+        menuPanel.querySelectorAll(".mobile-menu-links a, .mobile-menu-links button").forEach((el) => {
+          const href = (el.getAttribute("href") || "").split("#")[0].toLowerCase();
           const isMatch = href && (href === curFile || (curFile === "" && href === "kudra-landing.html"));
-          a.classList.toggle("is-current", Boolean(isMatch));
+          el.classList.toggle("is-current", Boolean(isMatch));
+          const spans = el.querySelectorAll("span");
+          if (spans.length > 1) {
+            const tail = spans[spans.length - 1];
+            if (/^\d+$/.test((tail.textContent || "").trim())) {
+              tail.classList.add("orlum-nav-num");
+            }
+          }
         });
         if (!menuPanel.querySelector(".orlum-mobile-cta")) {
           const cta = document.createElement("a");
